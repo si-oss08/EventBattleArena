@@ -1,12 +1,28 @@
 # Orkestrator — Bangun Proyek dari Satu Judul
 
-**Judul proyek:** `{{JUDUL_PROYEK}}`
-**Deskripsi singkat (opsional):** `{{DESKRIPSI_SINGKAT}}`
-**Target hosting (opsional):** `{{TARGET_HOSTING}}`
-**Nama kelompok / penyusun (opsional):** `{{NAMA_KELOMPOK}}` — `{{ANGGOTA}}`
+**Judul proyek:** `BattleArena`
+**Deskripsi singkat:** `Platform manajemen turnamen esports Mobile Legends: Bang Bang (MLBB) berbasis web: pembuatan turnamen, pendaftaran tim, manajemen pemain, bracket, jadwal, skor, klasemen, dan laporan.`
+**Target hosting:** `Laravel Cloud`
+**Nama kelompok / penyusun (opsional):** `—`
 
-> Cara pakai: ganti `{{JUDUL_PROYEK}}`, lalu kirim seluruh isi file ini ke agent.
-> Jika hanya judul yang tersedia, agent menurunkan detail lain dan mencatat asumsi.
+> Cara pakai: kirim seluruh isi file ini ke agent. Konteks di bawah sudah diisi
+> dari deskripsi proyek; agent tidak perlu menebak domain.
+
+---
+
+## Konteks proyek
+
+- **Domain:** penyelenggaraan turnamen esports Mobile Legends: Bang Bang (MLBB).
+- **Peran:** pengunjung publik; Administrator; Kapten Tim; Anggota Tim.
+- **Publik:** beranda (turnamen terbaru, sedang berlangsung, pengumuman,
+  statistik), daftar turnamen, detail turnamen, bracket, hasil dan klasemen.
+- **Peserta:** registrasi/login, profil, membuat tim dan logo, mengelola anggota
+  (kapten, pemain utama, cadangan, ID dan nickname MLBB), mendaftarkan tim,
+  memantau status pendaftaran, jadwal, riwayat pertandingan, notifikasi.
+- **Administrator:** dasbor statistik dan grafik, CRUD turnamen, verifikasi tim,
+  bracket otomatis, jadwal, input skor, penentuan pemenang, laporan dan export.
+- **Format:** Single Elimination, Double Elimination, Round Robin, Group Stage.
+- **Teknologi:** Laravel, Database firebase, Tailwind CSS, JavaScript, Chart.js.
 
 ---
 
@@ -40,15 +56,16 @@ Jalankan tahap berurutan:
 | 06    | `prompts/06-aplikasi-final.md`        | Build produksi, deploy, verifikasi            |
 | 07    | `prompts/07-laporan-akhir.md`         | Panduan penggunaan, konsistensi akhir         |
 
-Perlakukan setiap file sebagai instruksi lengkap. Saat membacanya, ganti
-`{{JUDUL_PROYEK}}` dengan judul di atas; placeholder opsional boleh dibiarkan
-kosong dan diisi dengan default standar. Ikuti output dan checklist setiap tahap.
+Perlakukan setiap file sebagai instruksi lengkap. Placeholder pada tahap ini sudah
+diisi dengan konteks BattleArena; ikuti output dan checklist setiap tahap. Jika
+ada nilai opsional yang masih kosong, isi dengan default standar.
 Jangan melompati tahap. Jika output tahap sebelumnya belum ada, selesaikan dulu.
 
 ## Aturan eksekusi
 
-- **Satu judul cukup.** Turunkan domain, tiga peran, fitur, dan entitas. Jangan
-  bertanya untuk hal yang bisa diputuskan dengan default standar.
+- **Satu judul cukup.** Gunakan domain, tiga peran (Administrator, Kapten Tim,
+  Anggota Tim), fitur, dan entitas yang sudah ditetapkan. Jangan bertanya untuk
+  hal yang bisa diputuskan dengan default standar.
 - **Catat asumsi.** Tulis di bagian Asumsi dokumen 01 dan di laporan akhir.
 - **Bahasa Indonesia** untuk UI, dokumen, dan pesan. Istilah teknis boleh Inggris.
 - **Jangan menambah dependency** Composer/npm tanpa persetujuan.

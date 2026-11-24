@@ -1,10 +1,10 @@
 # 07 — Laporan Akhir dan Panduan Penggunaan
 
-**Judul proyek:** `{{JUDUL_PROYEK}}`
+**Judul proyek:** `BattleArena`
 
-> Cara pakai: ganti placeholder, lalu kirim seluruh isi file ini ke agent.
-> Tahap ini adalah penutup: panduan penggunaan yang benar-benar cocok dengan
-> aplikasi, plus pemeriksaan konsistensi seluruh dokumen.
+> Cara pakai: kirim seluruh isi file ini ke agent. Tahap ini adalah penutup:
+> panduan penggunaan yang benar-benar cocok dengan aplikasi, plus pemeriksaan
+> konsistensi seluruh dokumen.
 
 ---
 
@@ -35,9 +35,9 @@ awam, bukan dokumentasi kode.
 Sebelum menulis, buka aplikasi dan lakukan:
 
 - Login dengan tiga akun demo.
-- Selesaikan alur inti sebagai pengguna biasa.
-- Buat/ubah data sebagai pengelola.
-- Moderasi data sebagai admin.
+- Selesaikan alur pendaftaran tim sebagai kapten.
+- Lihat jadwal dan riwayat sebagai anggota tim.
+- Verifikasi tim, buat bracket, dan input hasil sebagai admin.
 - Coba akses yang ditolak (403) dan halaman tidak ditemukan (404).
 - Periksa label tombol, menu, dan pesan yang benar-benar tampil.
 
@@ -49,10 +49,11 @@ Ikuti kerangka di `prompts/referensi/format-dokumen.md` bagian 9:
 
 1. Tentang aplikasi — fitur, peran, kebutuhan perangkat.
 2. Memulai — URL, akun demo, login, logout, registrasi.
-3. Panduan pengunjung publik — beranda, pencarian, filter, detail.
-4. Panduan peran pengguna — dasbor, alur inti, riwayat, pembatalan, tiket.
-5. Panduan peran pengelola — dasbor, CRUD, peserta, verifikasi.
-6. Panduan administrator — dasbor, moderasi, kategori, pengguna, laporan.
+3. Panduan pengunjung publik — beranda, daftar turnamen, detail, bracket, klasemen.
+4. Panduan kapten tim — dasbor, membuat tim, anggota, pendaftaran, jadwal.
+5. Panduan anggota tim — dasbor, jadwal, riwayat, notifikasi.
+6. Panduan administrator — dasbor, turnamen, verifikasi, bracket, hasil, pemenang,
+   laporan.
 7. Pengelolaan profil.
 8. Arti status dan istilah.
 9. Penanganan masalah umum.

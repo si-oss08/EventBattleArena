@@ -1,12 +1,11 @@
 # 00 — Inisialisasi Proyek
 
-**Judul proyek:** `{{JUDUL_PROYEK}}`
-**Deskripsi singkat (opsional):** `{{DESKRIPSI_SINGKAT}}`
-**Slug (opsional):** `{{SLUG}}`
+**Judul proyek:** `BattleArena`
+**Deskripsi singkat:** `Platform manajemen turnamen esports Mobile Legends: Bang Bang (MLBB) berbasis web.`
+**Slug:** `battlearena`
 
-> Cara pakai: ganti placeholder di atas, lalu kirim seluruh isi file ini ke agent.
-> Jika hanya judul yang tersedia, agent menurunkan detail lain dan mencatatnya
-> sebagai asumsi.
+> Cara pakai: kirim seluruh isi file ini ke agent. Identitas proyek di bawah sudah
+> ditetapkan; agent tidak perlu menebak domain.
 
 ---
 
@@ -23,20 +22,22 @@ proyek yang bersih, konsisten, dan siap dikembangkan.
 
 Dari judul, tentukan:
 
-| Aspek         | Isi                                    |
-| ------------- | -------------------------------------- |
-| Nama tampilan | Nama yang enak dibaca, bukan slug      |
-| Slug          | Huruf kecil, tanpa spasi/tanda baca    |
-| Tagline       | Satu baris, maksimal 10 kata           |
-| Deskripsi     | 2–3 kalimat: masalah, solusi, pengguna |
-| Domain        | Bidang masalah yang diselesaikan       |
-| Peran         | Pengunjung + 3 peran terautentikasi    |
-| Entitas inti  | 4–7 entitas domain                     |
+| Aspek         | Isi                                                                 |
+| ------------- | ------------------------------------------------------------------- |
+| Nama tampilan | BattleArena                                                         |
+| Slug          | `battlearena`                                                       |
+| Tagline       | Platform Manajemen Turnamen Esports Berbasis Web                    |
+| Deskripsi     | Platform pengelolaan turnamen MLBB: pendaftaran tim, data pemain, bracket, jadwal, skor, klasemen, pemenang, dan laporan. |
+| Domain        | Manajemen turnamen esports Mobile Legends: Bang Bang                |
+| Peran         | Pengunjung + Administrator, Kapten Tim, Anggota Tim                 |
+| Entitas inti  | User, Team, TeamMember, Tournament, Registration, Match             |
 
 Aturan:
 
-- Peran mengikuti domain. Contoh: marketplace → admin, penjual, pembeli;
-  perpustakaan → admin, pustakawan, anggota; event → admin, penyelenggara, peserta.
+- Peran mengikuti domain. Untuk BattleArena: administrator mengelola seluruh
+  turnamen; kapten tim mengelola tim, anggota, dan pendaftaran; anggota tim
+  melihat data timnya. Pembatasan diterapkan berlapis (middleware peran, policy
+  kepemilikan, validasi).
 - Jangan memakai nama peran generik `user1`, `user2`, `role_a`.
 - Jika judul bisa berarti dua domain yang sangat berbeda, berhenti dan tanyakan.
 - Selain itu, lanjut dengan asumsi paling wajar dan catat di dokumen 01.
@@ -57,19 +58,19 @@ Aturan:
 Sesuaikan `.env` dan `.env.example`:
 
 ```dotenv
-APP_NAME="Nama Proyek"
+APP_NAME="BattleArena"
 APP_ENV=local
 APP_DEBUG=true
-APP_URL=http://{slug}.test
+APP_URL=http://battlearena.test
 APP_TIMEZONE=Asia/Jakarta
 APP_LOCALE=id
 APP_FALLBACK_LOCALE=en
 APP_FAKER_LOCALE=id_ID
 
-DB_CONNECTION=mysql
+DB_CONNECTION=Database firebase
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE={slug}
+DB_DATABASE=battlearena
 DB_USERNAME=root
 DB_PASSWORD=
 
@@ -81,8 +82,7 @@ FILESYSTEM_DISK=local
 
 Langkah:
 
-1. Buat database `{slug}`. Gunakan Herd/MySQL CLI. Jika MySQL tidak tersedia,
-   gunakan SQLite untuk lokal dan catat di laporan bahwa produksi memakai MySQL.
+1. Buat database `battlearena`. Gunakan Database firebase
 2. Jalankan `php artisan key:generate`.
 3. Jalankan `php artisan storage:link`.
 4. Pastikan `phpunit.xml` memakai SQLite in-memory untuk test.
@@ -139,7 +139,9 @@ Buat kerangka dengan bagian:
 8. Pengujian (perintah).
 9. Struktur dokumentasi (tautan ke `docs/`).
 
-Jangan mengisi klaim fitur yang belum dibuat.
+Jangan mengisi klaim fitur yang belum dibuat. Gunakan stack proyek: PHP 8.4,
+Laravel 13, Database firebase, Blade + Tailwind CSS 4, JavaScript, dan Chart.js untuk grafik
+dasbor.
 
 ## 7. Verifikasi
 
@@ -153,7 +155,8 @@ npm install
 npm run build
 ```
 
-Buka `http://{slug}.test` dan pastikan halaman default Laravel tampil tanpa error.
+Buka `http://battlearena.test` dan pastikan halaman default Laravel tampil tanpa
+error.
 
 ## 8. Laporkan
 

@@ -32,9 +32,10 @@ Catat penyimpangan di bagian **Asumsi** dokumen tahap terkait.
 | Bahasa               | PHP 8.4                                   |
 | Framework            | Laravel 13.x                              |
 | Tampilan             | Blade + Tailwind CSS 4                    |
-| Basis data aplikasi  | MySQL 8 (lokal via Herd)                  |
+| Basis data aplikasi  | firebase                  |
 | Basis data pengujian | SQLite in-memory                          |
 | Pengujian            | PHPUnit 12                                |
+| Grafik               | Chart.js (disetujui untuk dasbor)         |
 | Formatter            | Laravel Pint                              |
 | Build aset           | Vite 8 atau script build proyek           |
 | Lokal                | Laravel Herd, domain `http://{slug}.test` |
@@ -53,9 +54,9 @@ Aturan:
 
 | Aspek            | Default                                                    |
 | ---------------- | ---------------------------------------------------------- |
-| Nama aplikasi    | Judul proyek                                               |
-| Slug             | Huruf kecil, tanpa spasi/tanda baca, contoh `event-sphere` |
-| URL lokal        | `http://{slug}.test`                                       |
+| Nama aplikasi    | BattleArena                                                |
+| Slug             | `battlearena`                                              |
+| URL lokal        | `http://battlearena.test`                                  |
 | Bahasa antarmuka | Indonesia                                                  |
 | Bahasa dokumen   | Indonesia                                                  |
 | Zona waktu       | `Asia/Jakarta`                                             |
@@ -99,8 +100,7 @@ app/
   Http/
     Controllers/
       Admin/
-      Organizer/
-      Participant/
+      Peserta/
     Middleware/EnsureUserHasRole.php
     Requests/
   Models/
@@ -117,8 +117,7 @@ resources/
     components/
     auth/
     admin/
-    organizer/
-    participant/
+    peserta/
     errors/
 routes/web.php
 tests/
@@ -168,17 +167,17 @@ Untuk proyek akademik, folder `docs/` boleh diganti nama menjadi
 
 ## 7. Konvensi Basis Data
 
-- Nama tabel plural snake_case: `events`, `registrations`.
-- Foreign key `{singular}_id`: `event_id`, `organizer_id`.
+- Nama tabel plural snake_case: `tournaments`, `registrations`, `matches`.
+- Foreign key `{singular}_id`: `tournament_id`, `team_id`, `captain_id`.
 - Selalu sertakan `timestamps()` kecuali tabel pivot.
 - Foreign key wajib punya constraint dan index.
 - Gunakan `cascadeOnDelete()` atau `restrictOnDelete()` secara sadar; jelaskan alasan
   di dokumen rancangan.
-- Unique constraint untuk kunci bisnis: email, slug, kode tiket, pasangan
-  `user_id + event_id`.
+- Unique constraint untuk kunci bisnis: email, slug turnamen, pasangan
+  `tournament_id + team_id`, dan `team_id + mlbb_id`.
 - Uang memakai `decimal(12,2)`; kapasitas/kuota memakai integer unsigned.
 - Status memakai string/enum yang tervalidasi, bukan angka magis.
-- Index kolom yang sering difilter: status, tanggal, kategori, kota.
+- Index kolom yang sering difilter: status, tanggal, format turnamen.
 - Factory wajib punya state per peran/status penting.
 - Seeder hanya mengisi data jika database kosong, agar aman dijalankan berulang.
 - Data demo harus realistis, berbahasa Indonesia, dan konsisten dengan domain.
@@ -249,8 +248,8 @@ Untuk proyek akademik, folder `docs/` boleh diganti nama menjadi
 - Gunakan `RefreshDatabase` dan SQLite in-memory.
 - Gunakan factory dan state, bukan data hardcoded berulang.
 - Satu kelas feature test per modul; minimal:
-  `PublicPagesTest`, `AuthenticationTest`, `RoleAccessTest`, `CoreTransactionTest`,
-  `ManagementTest`, `AdminManagementTest`, `ProfileTest`.
+  `PublicPagesTest`, `AuthenticationTest`, `RoleAccessTest`, `TeamRegistrationTest`,
+  `TeamManagementTest`, `BracketAndResultTest`, `AdminManagementTest`, `ProfileTest`.
 - Setiap F punya minimal satu test; setiap BR punya minimal satu kasus negatif.
 - Setiap batas peran punya test 403.
 - Uji validasi, duplikasi, kuota, kepemilikan, dan transisi status.

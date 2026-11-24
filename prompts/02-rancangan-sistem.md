@@ -1,10 +1,9 @@
 # 02 — Rancangan Sistem
 
-**Judul proyek:** `{{JUDUL_PROYEK}}`
+**Judul proyek:** `BattleArena`
 
-> Cara pakai: ganti placeholder, lalu kirim seluruh isi file ini ke agent.
-> Tahap ini membaca hasil tahap 01 dan menghasilkan rancangan teknis; belum menulis
-> kode aplikasi.
+> Cara pakai: kirim seluruh isi file ini ke agent. Tahap ini membaca hasil tahap 01
+> dan menghasilkan rancangan teknis; belum menulis kode aplikasi.
 
 ---
 
@@ -35,14 +34,14 @@ Gunakan kerangka wajib di `prompts/referensi/format-dokumen.md`.
 
 Tulis tabel cakupan:
 
-| Aspek      | Cakupan                                  |
-| ---------- | ---------------------------------------- |
-| Arsitektur | Monolitik modular, server-side rendering |
-| Modul      | ...                                      |
-| Basis data | ... tabel domain                         |
-| Antarmuka  | ... halaman, responsif                   |
-| Keamanan   | Sesi, RBAC, policy, validasi, CSRF       |
-| Deployment | Herd lokal + target produksi             |
+| Aspek      | Cakupan                                                                 |
+| ---------- | ----------------------------------------------------------------------- |
+| Arsitektur | Monolitik modular, server-side rendering                                |
+| Modul      | Autentikasi, turnamen, tim dan anggota, pendaftaran, bracket dan jadwal, hasil dan klasemen, pemenang dan laporan |
+| Basis data | 6 tabel domain: users, teams, team_members, tournaments, registrations, matches |
+| Antarmuka  | 18–24 halaman publik, peserta, dan admin; responsif                     |
+| Keamanan   | Sesi, RBAC, policy, validasi, CSRF                                      |
+| Deployment | Herd lokal + Laravel Cloud                                              |
 
 Sebutkan apa yang tidak dirancang (API publik, mobile app, payment gateway) agar
 tidak ada ekspektasi salah.
@@ -57,7 +56,7 @@ tidak ada ekspektasi salah.
 - Tabel komponen utama: routing, middleware peran, controller per peran, form
   request, policy, model, enum, view, aset.
 - Alur request satu halaman: sebutkan file yang terlibat.
-- Runtime: PHP 8.4, Laravel 13, MySQL 8, Node 20+, Herd.
+- Runtime: PHP 8.4, Laravel 13, Database firebase, Node 20+, Herd.
 
 ### 3. Rancang modul dan akses
 
@@ -68,10 +67,11 @@ tidak ada ekspektasi salah.
 
 Aturan rute:
 
-- Publik: `home`, `{resource}.index`, `{resource}.show`.
+- Publik: `home`, `tournaments.index`, `tournaments.show` (slug),
+  `tournaments.bracket`, `tournaments.standings`.
 - Auth: `login`, `login.store`, `register`, `register.store`, `logout`.
-- Peserta: prefix `peserta` atau tanpa prefix, nama `participant.*`.
-- Penyelenggara: prefix `organizer`, nama `organizer.*`, middleware `role:organizer`.
+- Peserta: prefix `peserta`, nama `peserta.*`, middleware `role:kapten,anggota`;
+  aksi pengelolaan tim dibatasi policy kapten.
 - Admin: prefix `admin`, nama `admin.*`, middleware `role:admin`.
 - Gunakan `Route::resource()` untuk CRUD standar; kecuali `show` jika tidak dipakai.
 - Semua rute tulis berada di grup `auth` + `role`.
@@ -79,7 +79,8 @@ Aturan rute:
 
 ### 4. Rancang basis data
 
-Target 4–7 tabel domain (di luar tabel bawaan Laravel).
+Target 4–7 tabel domain (di luar tabel bawaan Laravel). Untuk BattleArena:
+`users`, `teams`, `team_members`, `tournaments`, `registrations`, `matches`.
 
 Untuk setiap tabel:
 
@@ -90,7 +91,8 @@ Sertakan:
 
 - Primary key.
 - Foreign key dan `onDelete`.
-- Unique constraint (email, slug, kode, pasangan unik).
+- Unique constraint (email, slug turnamen, kode, pasangan unik seperti
+  `tournament_id + team_id` dan `team_id + mlbb_id`).
 - Index untuk kolom filter (status, tanggal, kategori, kota).
 - Enum status dan nilainya.
 - Timestamps.
@@ -102,11 +104,17 @@ Pastikan setiap entitas di dokumen 01 muncul, dan tidak ada tabel yatim.
 
 Untuk tiga alur utama:
 
-1. Alur autentikasi dan pengalihan dasbor per peran.
-2. Alur transaksi inti (pencarian → validasi → simpan → konfirmasi).
-3. Alur pengelolaan/verifikasi oleh peran operasional dan admin.
+1. Alur autentikasi dan pengalihan dasbor per peran (admin, kapten, anggota).
+2. Alur pendaftaran tim: kapten membuat tim, menambah anggota, memilih turnamen,
+   validasi slot dan duplikasi, lalu status Menunggu.
+3. Alur pengelolaan turnamen: admin memverifikasi tim, membuat bracket, menyusun
+   jadwal, menginput skor, memproses tim yang lolos, dan menetapkan pemenang.
 
 Tulis langkah bernomor, kondisi gagal, dan response yang diharapkan.
+
+Status yang dipakai: `Draf`, `Pendaftaran`, `Berlangsung`, `Selesai`, `Dibatalkan`
+untuk turnamen; `Menunggu`, `Disetujui`, `Ditolak` untuk pendaftaran;
+`Dijadwalkan`, `Berlangsung`, `Selesai` untuk pertandingan.
 
 Buat tabel transisi status:
 
@@ -131,7 +139,14 @@ scope model, middleware.
 |  No | Halaman | Rute | Peran | Komponen kunci |
 | --: | ------- | ---- | ----- | -------------- |
 
-- Responsif: perilaku 375/768/1280, tabel, sidebar, navbar.
+Minimal mencakup: beranda, daftar turnamen, detail turnamen, bracket, hasil dan
+klasemen, login, register, dasbor peserta, tim saya, form tim, anggota tim,
+pendaftaran turnamen, jadwal, riwayat pertandingan, notifikasi, profil, dasbor
+admin, daftar/form turnamen, verifikasi tim, bracket builder, jadwal, input hasil,
+pemenang, laporan, serta halaman 403, 404, dan 500.
+
+- Responsif: perilaku 375/768/1280, tabel, sidebar, navbar. Bracket memakai scroll
+  horizontal atau tampilan kartu per babak di mobile.
 - Aksesibilitas: kontras, label, focus, target sentuh.
 - State: kosong, error validasi, sukses, 403, 404.
 
@@ -146,18 +161,18 @@ Tulis tabel:
 | Kepemilikan     | Policy                         | Data milik pengguna |
 | Validasi        | Form Request                   | Input               |
 | CSRF            | Middleware web                 | Form                |
-| Upload          | Validasi mime/ukuran/nama acak | Berkas              |
+| Upload          | Validasi mime/ukuran/nama acak | Logo tim, avatar     |
 | Mass assignment | Fillable eksplisit             | Model               |
 
 Sebutkan risiko IDOR, XSS, SQL injection, eskalasi peran, dan cara mitigasinya.
 
 ### 8. Rancang deployment
 
-- Lokal: Herd, `http://{slug}.test`, MySQL, `npm run build`.
+- Lokal: Herd, `http://battlearena.test`, Database firebase, `npm run build`.
 - Produksi: Laravel Cloud (disarankan) atau shared hosting.
 - Kebutuhan: env produksi, `APP_DEBUG=false`, migrasi, seeder, storage link,
   build aset, cache config/route/view, queue dan scheduler jika dipakai.
-- Catatan filesystem sementara: poster/avatar sebaiknya ke object storage.
+- Catatan filesystem sementara: logo tim dan avatar sebaiknya ke object storage.
 
 ### 9. Buat diagram Mermaid
 
@@ -168,9 +183,9 @@ File `diagram-mermaid.md` wajib memuat:
 3. ERD.
 4. Use case.
 5. Class diagram.
-6. Activity diagram transaksi inti.
-7. Activity diagram pengelolaan data.
-8. Activity diagram verifikasi/administrasi.
+6. Activity diagram — pendaftaran tim.
+7. Activity diagram — pengelolaan turnamen dan bracket.
+8. Activity diagram — verifikasi peserta, input skor, dan penentuan pemenang.
 
 Gunakan nama aktor dan entitas yang sama dengan dokumen 01. Setiap diagram diberi
 judul dan penjelasan singkat. Validasi sintaks Mermaid sebelum selesai.

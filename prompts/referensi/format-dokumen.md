@@ -60,7 +60,7 @@ Aturan:
     - 2.2 Diagram Arsitektur — Mermaid.
     - 2.3 Komponen Utama — tabel komponen, lokasi, tanggung jawab.
     - 2.4 Alur Request — dari browser sampai response.
-    - 2.5 Lingkungan Runtime — PHP, Laravel, MySQL, Node, Herd.
+    - 2.5 Lingkungan Runtime — PHP, Laravel, Database firebase, Node, Herd.
 3. **Rancangan Modul**
     - 3.1 Peta Modul — modul dan fitur.
     - 3.2 Matriks Hak Akses — peran × aksi.
@@ -231,10 +231,10 @@ langkahnya. Jangan mengarang URL publik.
 
 1. **Tentang Aplikasi** — fitur utama, peran, kebutuhan perangkat.
 2. **Memulai** — membuka aplikasi, akun demo, login, logout, registrasi.
-3. **Panduan Pengunjung Publik** — beranda, katalog, filter, detail.
-4. **Panduan Peserta** — dasbor, transaksi inti, riwayat, pembatalan, tiket.
-5. **Panduan Penyelenggara** — dasbor, membuat/mengubah data, peserta, verifikasi.
-6. **Panduan Administrator** — dasbor, moderasi, kategori, pengguna, laporan.
+3. **Panduan Pengunjung Publik** — beranda, daftar turnamen, detail, bracket, klasemen.
+4. **Panduan Kapten Tim** — dasbor, membuat tim, anggota, pendaftaran, jadwal.
+5. **Panduan Anggota Tim** — dasbor, jadwal, riwayat, notifikasi.
+6. **Panduan Administrator** — dasbor, turnamen, verifikasi, bracket, hasil, pemenang, laporan.
 7. **Pengelolaan Profil**.
 8. **Arti Status dan Istilah** — tabel status dan glossary.
 9. **Penanganan Masalah Umum** — gejala, penyebab, solusi.

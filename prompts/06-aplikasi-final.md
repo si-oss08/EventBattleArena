@@ -1,11 +1,11 @@
 # 06 — Aplikasi Final dan Deployment
 
-**Judul proyek:** `{{JUDUL_PROYEK}}`
-**Target hosting (opsional):** `{{TARGET_HOSTING}}`
+**Judul proyek:** `BattleArena`
+**Target hosting:** `Laravel Cloud`
 
-> Cara pakai: ganti placeholder, lalu kirim seluruh isi file ini ke agent.
-> Jika kredensial hosting belum tersedia, siapkan aplikasi + panduan deployment
-> dan tandai status `Belum dideploy`. Jangan mengarang URL publik.
+> Cara pakai: kirim seluruh isi file ini ke agent. Jika kredensial hosting belum
+> tersedia, siapkan aplikasi + panduan deployment dan tandai status
+> `Belum dideploy`. Jangan mengarang URL publik.
 
 ---
 
@@ -52,7 +52,7 @@ APP_URL=https://domain-anda
 APP_TIMEZONE=Asia/Jakarta
 APP_LOCALE=id
 
-DB_CONNECTION=mysql
+DB_CONNECTION=Database firebase
 DB_HOST=...
 DB_PORT=3306
 DB_DATABASE=...
@@ -121,20 +121,22 @@ Catatan:
 
 Uji dari browser, bukan hanya terminal:
 
-| Pemeriksaan            | Hasil      |
-| ---------------------- | ---------- |
-| Beranda                | OK / Gagal |
-| Halaman daftar/katalog | OK / Gagal |
-| Detail data            | OK / Gagal |
-| Login admin            | OK / Gagal |
-| Login pengelola        | OK / Gagal |
-| Login pengguna         | OK / Gagal |
-| Alur inti end-to-end   | OK / Gagal |
-| Aset CSS/JS            | OK / Gagal |
-| Gambar/poster/avatar   | OK / Gagal |
-| Halaman 403/404        | OK / Gagal |
-| HTTPS                  | OK / Gagal |
-| Tidak ada pesan debug  | OK / Gagal |
+| Pemeriksaan              | Hasil      |
+| ------------------------ | ---------- |
+| Beranda                  | OK / Gagal |
+| Daftar turnamen          | OK / Gagal |
+| Detail turnamen          | OK / Gagal |
+| Bracket dan klasemen     | OK / Gagal |
+| Login admin              | OK / Gagal |
+| Login kapten             | OK / Gagal |
+| Login anggota            | OK / Gagal |
+| Alur pendaftaran tim     | OK / Gagal |
+| Input hasil dan pemenang | OK / Gagal |
+| Aset CSS/JS              | OK / Gagal |
+| Logo tim/avatar          | OK / Gagal |
+| Halaman 403/404          | OK / Gagal |
+| HTTPS                    | OK / Gagal |
+| Tidak ada pesan debug    | OK / Gagal |
 
 Jika ada yang gagal, perbaiki sebelum menulis status `Aktif`.
 

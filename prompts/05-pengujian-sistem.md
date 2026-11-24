@@ -1,9 +1,9 @@
 # 05 — Pengujian Sistem
 
-**Judul proyek:** `{{JUDUL_PROYEK}}`
+**Judul proyek:** `BattleArena`
 
-> Cara pakai: ganti placeholder, lalu kirim seluruh isi file ini ke agent.
-> Tahap ini melengkapi test otomatis, skenario black-box, UAT, dan laporan pengujian.
+> Cara pakai: kirim seluruh isi file ini ke agent. Tahap ini melengkapi test
+> otomatis, skenario black-box, UAT, dan laporan pengujian.
 
 ---
 
@@ -64,8 +64,9 @@ Buat kelas feature test per modul:
 php artisan make:test --phpunit PublicPagesTest --no-interaction
 php artisan make:test --phpunit AuthenticationTest --no-interaction
 php artisan make:test --phpunit RoleAccessTest --no-interaction
-php artisan make:test --phpunit CoreTransactionTest --no-interaction
-php artisan make:test --phpunit ManagementTest --no-interaction
+php artisan make:test --phpunit TeamRegistrationTest --no-interaction
+php artisan make:test --phpunit TeamManagementTest --no-interaction
+php artisan make:test --phpunit BracketAndResultTest --no-interaction
 php artisan make:test --phpunit AdminManagementTest --no-interaction
 php artisan make:test --phpunit ProfileTest --no-interaction
 ```
@@ -81,16 +82,17 @@ Sesuaikan nama dengan domain. Setiap kelas:
 
 Cakupan wajib:
 
-| Area           | Contoh test                                        |
-| -------------- | -------------------------------------------------- |
-| Halaman publik | Beranda, daftar, detail, filter, 404               |
-| Autentikasi    | Login valid/invalid, register, logout, guest       |
-| Batas peran    | Setiap peran mengakses area lain → 403             |
-| Transaksi inti | Happy path, duplikasi, kuota penuh, status         |
-| Pengelolaan    | CRUD, kepemilikan, validasi, hapus                 |
-| Admin          | Moderasi, kategori, pengguna, larangan self-delete |
-| Profil         | Update data, ubah password, validasi               |
-| Keamanan       | Mass assignment, IDOR, akses tanpa login           |
+| Area           | Contoh test                                            |
+| -------------- | ------------------------------------------------------ |
+| Halaman publik | Beranda, daftar turnamen, detail, bracket, klasemen, 404 |
+| Autentikasi    | Login valid/invalid, register, logout, guest           |
+| Batas peran    | Setiap peran mengakses area lain → 403                 |
+| Pendaftaran tim | Happy path, duplikasi, slot penuh, status verifikasi  |
+| Pengelolaan tim | CRUD tim, anggota, kepemilikan kapten, validasi        |
+| Bracket dan hasil | Generate bracket, input skor, tim lolos, pemenang   |
+| Admin          | Turnamen, verifikasi, jadwal, pengguna, self-delete    |
+| Profil         | Update data, ubah password, validasi                   |
+| Keamanan       | Mass assignment, IDOR, akses tanpa login               |
 
 Aturan:
 
@@ -146,8 +148,9 @@ Buat 10–15 skenario yang mencakup semua peran:
 | ID  | Peran | Skenario | Hasil diharapkan | Status |
 | --- | ----- | -------- | ---------------- | ------ |
 
-Contoh: peserta menyelesaikan alur inti dari login sampai konfirmasi; pengelola
-membuat data dan melihatnya di daftar; admin memoderasi data.
+Contoh: kapten membuat tim, menambah anggota, dan mendaftarkan tim sampai status
+terverifikasi; anggota melihat jadwal dan riwayat timnya; admin membuat turnamen,
+membuat bracket, menginput skor, dan menetapkan pemenang.
 
 ### 7. Pemeriksaan keamanan
 
@@ -155,7 +158,7 @@ Uji dan catat:
 
 - [ ] Akses tanpa login ke area terproteksi → redirect login.
 - [ ] Akses lintas peran → 403.
-- [ ] IDOR: pengguna A mengubah data pengguna B → 403/404.
+- [ ] IDOR: kapten A mengubah tim atau pendaftaran kapten B → 403/404.
 - [ ] Mass assignment: field terlarang tidak berubah.
 - [ ] CSRF: form tanpa token ditolak.
 - [ ] XSS: input script di-escape.

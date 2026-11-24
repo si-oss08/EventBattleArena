@@ -1,11 +1,31 @@
 # 01 — Analisis Kebutuhan
 
-**Judul proyek:** `{{JUDUL_PROYEK}}`
-**Konteks tambahan (opsional):** `{{KONTEKS_TAMBAHAN}}`
-**Kelompok / penyusun (opsional):** `{{NAMA_KELOMPOK}}` — `{{ANGGOTA}}`
+**Judul proyek:** `BattleArena`
+**Deskripsi singkat:** `Platform manajemen turnamen esports Mobile Legends: Bang Bang (MLBB) berbasis web.`
+**Kelompok / penyusun (opsional):** `—`
 
-> Cara pakai: ganti placeholder, lalu kirim seluruh isi file ini ke agent.
-> Tahap ini hanya menghasilkan dokumen kebutuhan; belum ada kode aplikasi.
+> Cara pakai: kirim seluruh isi file ini ke agent. Konteks domain di bawah sudah
+> ditetapkan; tahap ini hanya menghasilkan dokumen kebutuhan, belum ada kode
+> aplikasi.
+
+Konteks yang sudah ditetapkan:
+
+- **Masalah:** pendaftaran tim masih lewat chat/spreadsheet, bracket dan jadwal
+  disusun manual, hasil pertandingan tersebar, dan klasemen tidak transparan.
+- **Peran:** pengunjung publik; Administrator; Kapten Tim; Anggota Tim.
+- **Publik:** beranda (turnamen terbaru, sedang berlangsung, pengumuman,
+  statistik), daftar turnamen, detail turnamen (persyaratan, format, jadwal,
+  hadiah), bracket, hasil dan klasemen.
+- **Peserta:** registrasi/login, profil, membuat tim dan logo, mengelola anggota
+  (kapten, pemain utama, cadangan, ID dan nickname MLBB), mendaftarkan tim,
+  memantau status pendaftaran, jadwal, riwayat pertandingan, notifikasi.
+- **Administrator:** dasbor statistik dan grafik, CRUD turnamen (kategori,
+  tanggal, slot, hadiah, status), verifikasi tim, bracket otomatis, jadwal,
+  input skor, penentuan pemenang, laporan dan export PDF/Excel.
+- **Format:** Single Elimination, Double Elimination, Round Robin, Group Stage.
+- **Prioritas:** (1) autentikasi, dasbor, manajemen turnamen, pendaftaran tim dan
+  pemain, verifikasi; (2) bracket, jadwal, input skor, pemenang, klasemen;
+  (3) notifikasi, riwayat pertandingan, laporan, export, audit log.
 
 ---
 
@@ -41,8 +61,8 @@ Tulis di bagian awal:
 - Pertanyaan terbuka hanya jika benar-benar memblokir. Selain itu, pilih default
   paling wajar dan lanjut.
 
-Jangan menyalin domain EventSphere. Jika judulnya tentang perpustakaan, kafe,
-kos, klinik, kursus, atau apa pun, fitur dan entitasnya harus mengikuti domain itu.
+Jangan menyalin domain EventSphere. Untuk BattleArena, domainnya turnamen esports
+MLBB; fitur dan entitasnya harus mengikuti domain itu.
 
 ### 2. Identifikasi masalah
 
@@ -81,13 +101,18 @@ Tentukan:
 
 Contoh pemetaan:
 
-| Domain       | Peran 1 | Peran 2    | Peran 3 |
-| ------------ | ------- | ---------- | ------- |
-| Marketplace  | Admin   | Penjual    | Pembeli |
-| Perpustakaan | Admin   | Pustakawan | Anggota |
-| Klinik       | Admin   | Dokter     | Pasien  |
-| Kursus       | Admin   | Instruktur | Siswa   |
-| Kos          | Admin   | Pemilik    | Pencari |
+| Domain          | Peran 1       | Peran 2    | Peran 3     |
+| --------------- | ------------- | ---------- | ----------- |
+| Turnamen esports | Administrator | Kapten Tim | Anggota Tim |
+| Marketplace     | Admin         | Penjual    | Pembeli     |
+| Perpustakaan    | Admin         | Pustakawan | Anggota     |
+| Klinik          | Admin         | Dokter     | Pasien      |
+| Kursus          | Admin         | Instruktur | Siswa       |
+| Kos             | Admin         | Pemilik    | Pencari     |
+
+Untuk BattleArena, kapten mengelola tim dan pendaftaran; anggota hanya melihat
+data timnya. Administrator mengelola seluruh turnamen, verifikasi, bracket, jadwal,
+skor, pemenang, dan laporan.
 
 Buat tabel aktor: nama, deskripsi, hak akses utama. Jelaskan bahwa pembatasan
 diterapkan berlapis (middleware peran, policy kepemilikan, validasi).
@@ -112,12 +137,12 @@ Aturan:
 
 Kelompok modul yang disarankan:
 
-1. Autentikasi dan profil (4–6 F).
-2. Katalog/pencarian publik (4–6 F).
-3. Transaksi inti (5–7 F).
-4. Pengelolaan oleh peran operasional (5–7 F).
-5. Administrasi dan moderasi (5–7 F).
-6. Dasbor dan laporan (2–4 F).
+1. Autentikasi, profil, dan notifikasi (4–6 F).
+2. Katalog turnamen publik, bracket, dan klasemen (4–6 F).
+3. Tim, anggota tim, dan pendaftaran turnamen (5–7 F).
+4. Verifikasi peserta dan pengelolaan turnamen (5–7 F).
+5. Bracket, jadwal, input hasil, dan pemenang (5–7 F).
+6. Dasbor, statistik, dan laporan (2–4 F).
 
 ### 7. Kebutuhan non-fungsional
 
@@ -126,7 +151,8 @@ Target: **8–12 NF**. Kelompok:
 - Performa: halaman utama < 2 detik pada data demo; query daftar memakai pagination.
 - Keamanan: password hash, CSRF, RBAC, validasi, otorisasi kepemilikan.
 - Usability: alur inti maksimal 5 langkah; pesan error jelas.
-- Kompatibilitas: Chrome/Firefox/Edge versi terbaru; responsif 375–1280 px.
+- Kompatibilitas: Chrome/Firefox/Edge versi terbaru; responsif 375–1280 px;
+  bracket lebar tetap terbaca lewat scroll horizontal atau tampilan kartu.
 - Reliabilitas: data konsisten saat operasi gagal; transaksi database.
 - Maintainability: struktur MVC, test otomatis, formatter.
 - Aksesibilitas: kontras AA, label form, navigasi keyboard.
@@ -143,15 +169,24 @@ Target: **10–15 BR**. Setiap aturan wajib:
 
 Contoh pola yang perlu ada (sesuaikan domain):
 
-- Duplikasi transaksi dicegah.
-- Kapasitas/stok tidak boleh negatif.
-- Pengguna hanya bisa mengubah data miliknya.
-- Status hanya boleh berpindah melalui transisi yang sah.
-- Data yang sudah dipakai tidak boleh dihapus sembarangan.
-- Peran tidak boleh menaikkan hak aksesnya sendiri.
+- Satu tim hanya boleh mendaftar satu kali pada turnamen yang sama.
+- Pendaftaran ditolak jika slot penuh, pendaftaran ditutup, atau komposisi tim
+  belum memenuhi syarat minimal.
+- Kapten hanya bisa mengelola tim, anggota, dan pendaftaran miliknya sendiri.
+- Anggota tim tidak bisa mengubah data tim atau mendaftarkan tim.
+- Status pendaftaran hanya berpindah dari Menunggu ke Disetujui atau Ditolak.
+- Bracket hanya bisa dibuat jika sudah ada minimal dua tim disetujui.
+- Skor hanya bisa diinput administrator; pemenang ditentukan dari skor, bukan
+  input bebas.
+- Tim yang kalah pada single elimination tidak boleh muncul di babak berikutnya.
+- Jadwal pertandingan harus berada di dalam rentang tanggal turnamen.
+- Turnamen yang sudah selesai tidak bisa diubah bracket atau skornya tanpa
+  tindakan khusus administrator.
+- Turnamen yang sudah memiliki pertandingan tidak boleh dihapus sembarangan.
+- ID MLBB tidak boleh duplikat dalam satu tim.
+- Logo tim wajib berupa gambar dengan ukuran dan tipe yang divalidasi.
+- Peran tidak boleh dinaikkan sendiri lewat form registrasi atau profil.
 - Admin tidak bisa menghapus akunnya sendiri.
-- Batas waktu (event lewat, periode sewa, janji temu) dicek di server.
-- Harga dihitung ulang di server, bukan dari input client.
 
 ### 9. Entitas data dan relasi
 
@@ -162,7 +197,7 @@ Target: **4–7 entitas**. Untuk setiap entitas:
 - Relasi dan kardinalitas.
 - Kunci bisnis yang unik.
 
-Contoh: `User`, `Category`, `Item`, `Transaction`, `Review`.
+Contoh: `User`, `Team`, `TeamMember`, `Tournament`, `Registration`, `Match`.
 
 Jangan membuat entitas yang tidak dipakai oleh satu pun F.
 
@@ -170,12 +205,14 @@ Jangan membuat entitas yang tidak dipakai oleh satu pun F.
 
 Tulis minimal tiga alur bernomor:
 
-1. Registrasi dan login.
-2. Alur transaksi inti (dari pencarian sampai selesai).
-3. Alur pengelolaan/verifikasi oleh peran operasional atau admin.
+1. Registrasi dan login pengguna, termasuk pengalihan ke dasbor sesuai peran.
+2. Alur peserta: kapten membuat tim, menambah anggota, mendaftarkan tim ke
+   turnamen, lalu memantau status verifikasi.
+3. Alur administrator: memverifikasi tim, membuat bracket dan jadwal, menginput
+   skor, memproses tim yang lolos, lalu menetapkan pemenang.
 
-Setiap langkah menyebut aktor, aksi, dan hasil. Sertakan alur gagal (stok habis,
-akses ditolak, data tidak valid).
+Setiap langkah menyebut aktor, aksi, dan hasil. Sertakan alur gagal (slot penuh,
+duplikasi pendaftaran, akses ditolak, skor tidak valid, data tidak ditemukan).
 
 ### 11. Matriks aktor terhadap fitur
 
@@ -183,7 +220,8 @@ Tabel aktor × modul dengan tanda `✓` atau `—`. Pastikan tidak ada fitur tan
 
 ### 12. Prioritas dan rekomendasi
 
-- Kelompokkan F ke `Wajib`, `Sebaiknya`, `Bisa nanti` (MoSCoW).
+- Kelompokkan F ke `Wajib`, `Sebaiknya`, `Bisa nanti` (MoSCoW). Selaraskan dengan
+  prioritas tiga tahap di konteks proyek.
 - Tulis 3–5 rekomendasi pengembangan berikutnya yang tidak masuk ruang lingkup.
 - Tulis kesenjangan antara kondisi ideal dan cakupan proyek.
 

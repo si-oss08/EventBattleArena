@@ -1,9 +1,9 @@
 # 04 — Pengembangan Aplikasi
 
-**Judul proyek:** `{{JUDUL_PROYEK}}`
+**Judul proyek:** `BattleArena`
 
-> Cara pakai: ganti placeholder, lalu kirim seluruh isi file ini ke agent.
-> Tahap ini adalah implementasi penuh: database, backend, frontend, dan screenshot.
+> Cara pakai: kirim seluruh isi file ini ke agent. Tahap ini adalah implementasi
+> penuh: database, backend, frontend, dan screenshot.
 
 ---
 
@@ -53,9 +53,9 @@ Urutkan pekerjaan:
 2. Autentikasi dan otorisasi.
 3. Layout dan komponen.
 4. Halaman publik.
-5. Halaman peserta.
-6. Halaman penyelenggara.
-7. Halaman admin.
+5. Halaman peserta (kapten dan anggota).
+6. Halaman admin (turnamen dan verifikasi).
+7. Halaman admin (bracket, jadwal, input hasil, pemenang).
 8. Polish dan error states.
 
 Jalankan `php artisan route:list` untuk melihat kondisi awal.
@@ -68,7 +68,10 @@ Buat enum string untuk peran dan status:
 
 ```bash
 php artisan make:enum Enums/UserRole --string --no-interaction
-php artisan make:enum Enums/EventStatus --string --no-interaction
+php artisan make:enum Enums/TournamentStatus --string --no-interaction
+php artisan make:enum Enums/TournamentFormat --string --no-interaction
+php artisan make:enum Enums/RegistrationStatus --string --no-interaction
+php artisan make:enum Enums/MatchStatus --string --no-interaction
 ```
 
 Sesuaikan nama status dengan domain. Setiap enum punya:
@@ -84,9 +87,11 @@ Jangan memakai angka magis untuk status.
 Buat migrasi berurutan sesuai dependency:
 
 ```bash
-php artisan make:migration create_categories_table --no-interaction
-php artisan make:migration create_events_table --no-interaction
+php artisan make:migration create_teams_table --no-interaction
+php artisan make:migration create_team_members_table --no-interaction
+php artisan make:migration create_tournaments_table --no-interaction
 php artisan make:migration create_registrations_table --no-interaction
+php artisan make:migration create_matches_table --no-interaction
 ```
 
 Aturan:
@@ -108,20 +113,22 @@ Untuk setiap model:
 - `$fillable` atau atribut `#[Fillable]` eksplisit.
 - `casts()` untuk tanggal, decimal, boolean, enum.
 - Relasi `belongsTo`, `hasMany`, `belongsToMany` dengan return type.
-- Scope untuk query berulang: `visible()`, `upcoming()`, `featured()`, `active()`.
-- Route key name `slug` untuk halaman publik jika relevan.
-- Accessor untuk format harga/tanggal jika dipakai berulang.
+- Scope untuk query berulang: `published()`, `registrationOpen()`,
+  `ongoing()`, `completed()`, `scheduled()`.
+- Route key name `slug` untuk turnamen dan tim jika relevan.
+- Accessor untuk format tanggal, total hadiah, dan skor jika dipakai berulang.
 - Jangan menaruh query di view.
 
 ### Factory dan seeder
 
 - Factory punya state per peran dan status.
 - Seeder membuat:
-    - 1 admin, 1 pengelola, 1 pengguna biasa (akun demo).
-    - 10–20 data domain yang realistis.
-    - Relasi yang cukup untuk menguji filter, pagination, dan dasbor.
+    - 1 admin, 1 kapten, 1 anggota (akun demo).
+    - 10–20 data domain yang realistis: 3–5 turnamen, 8–16 tim, anggota tim
+      dengan nickname dan ID MLBB, pendaftaran, jadwal, serta beberapa hasil.
+    - Relasi yang cukup untuk menguji filter, pagination, bracket, dan dasbor.
 - Seeder idempotent: lewati jika data sudah ada.
-- Gunakan nama, kota, dan deskripsi Indonesia yang wajar.
+- Gunakan nama tim, nama pemain, dan kota Indonesia yang wajar.
 - Catat kredensial demo di README dan dokumen 06.
 
 Jalankan `php artisan migrate:fresh --seed` dan pastikan tidak error.
@@ -136,8 +143,11 @@ Buat `AuthController` dengan:
 - `showRegister`, `register`.
 - Regenerasi sesi setelah login; invalidasi setelah logout.
 - Validasi kredensial dan pesan error Bahasa Indonesia.
-- Registrasi hanya boleh memilih peran non-admin.
-- Field tambahan peran (misalnya nama organisasi) divalidasi kondisional.
+- Registrasi hanya boleh menghasilkan akun peserta; peran admin tidak bisa dipilih
+  dari form.
+- Pengguna yang membuat tim menjadi kapten; anggota tim tidak bisa mengubah data
+  tim.
+- Field tambahan peran (misalnya nama tampilan) divalidasi kondisional.
 
 ### Middleware peran
 
@@ -155,13 +165,15 @@ akses dengan 403 jika peran tidak cocok.
 Buat policy untuk kepemilikan data:
 
 ```bash
-php artisan make:policy EventPolicy --model=Event --no-interaction
+php artisan make:policy TeamPolicy --model=Team --no-interaction
+php artisan make:policy RegistrationPolicy --model=Registration --no-interaction
 ```
 
 Aturan:
 
-- `update`, `delete` hanya untuk pemilik atau admin sesuai dokumen.
-- `view` publik boleh, kecuali data draf.
+- `update`, `delete` hanya untuk kapten pemilik tim atau admin sesuai dokumen.
+- `view` publik boleh, kecuali data yang belum dipublikasikan.
+- Aksi verifikasi, bracket, jadwal, skor, dan pemenang hanya untuk admin.
 - Daftarkan policy jika tidak auto-discovery.
 - Panggil `$this->authorize()` atau `Gate::authorize()` di controller.
 
@@ -170,17 +182,23 @@ Aturan:
 Semua aksi tulis memakai Form Request:
 
 ```bash
-php artisan make:request StoreEventRequest --no-interaction
-php artisan make:request UpdateEventRequest --no-interaction
+php artisan make:request StoreTeamRequest --no-interaction
+php artisan make:request UpdateTeamRequest --no-interaction
+php artisan make:request StoreTeamMemberRequest --no-interaction
+php artisan make:request StoreTournamentRequest --no-interaction
+php artisan make:request StoreMatchScoreRequest --no-interaction
 ```
 
 Validasi wajib mencakup:
 
 - Required, tipe, panjang, format.
-- Unique dengan pengecualian saat update.
-- Tanggal setelah sekarang, akhir setelah mulai.
-- Harga dan kapasitas non-negatif.
-- File: mime, ukuran, dimensi jika gambar.
+- Unique dengan pengecualian saat update (slug turnamen, nama tim, ID MLBB per
+  tim, pasangan turnamen + tim).
+- Tanggal berakhir turnamen setelah tanggal mulai; jadwal di dalam rentang
+  turnamen.
+- Hadiah dan jumlah slot non-negatif; slot tidak boleh kurang dari tim disetujui.
+- File logo: mime gambar, ukuran maksimum, dan nama acak.
+- Skor pertandingan berupa bilangan bulat non-negatif.
 - Pesan error Bahasa Indonesia.
 
 ## Fase D — Rute dan controller
@@ -191,6 +209,10 @@ Susun `routes/web.php`:
 
 ```php
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/turnamen', [TournamentController::class, 'index'])->name('tournaments.index');
+Route::get('/turnamen/{tournament:slug}', [TournamentController::class, 'show'])->name('tournaments.show');
+Route::get('/turnamen/{tournament:slug}/bracket', [TournamentController::class, 'bracket'])->name('tournaments.bracket');
+Route::get('/turnamen/{tournament:slug}/klasemen', [TournamentController::class, 'standings'])->name('tournaments.standings');
 
 Route::middleware('guest')->group(function (): void {
     // login, register
@@ -200,9 +222,9 @@ Route::middleware('auth')->group(function (): void {
     // dashboard, profil, transaksi peserta
 });
 
-Route::prefix('organizer')->name('organizer.')->middleware(['auth', 'role:organizer'])
+Route::prefix('peserta')->name('peserta.')->middleware(['auth', 'role:kapten,anggota'])
     ->group(function (): void {
-        // ...
+        // dasbor, tim saya, anggota, pendaftaran, jadwal, riwayat, notifikasi
     });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])
@@ -232,8 +254,10 @@ Aturan:
 
 ### Dasbor
 
-- `DashboardController` mengarahkan pengguna ke dasbor sesuai peran.
+- `DashboardController` mengarahkan pengguna ke dasbor sesuai peran: admin ke
+  `admin.dashboard`, kapten dan anggota ke `peserta.dashboard`.
 - Setiap dasbor memuat statistik relevan, aktivitas terbaru, dan aksi cepat.
+- Dasbor admin menampilkan grafik perkembangan turnamen dengan Chart.js.
 - Gunakan query agregat yang efisien; jangan memuat semua baris ke PHP.
 
 ## Fase E — Tampilan
@@ -276,25 +300,29 @@ Minimal:
 - Pagination.
 - Modal/konfirmasi hapus.
 - Kartu statistik.
-- Kartu tiket/receipt jika relevan.
+- Kartu pertandingan bracket dan badge tim.
+- Logo tim dengan fallback inisial.
+- Grafik dasbor (Chart.js) dengan state kosong.
 
 Aturan:
 
 - Gunakan token warna dari `DESIGN.md`; jangan warna acak.
 - Jangan menduplikasi markup; jadikan komponen.
 - Semua teks Bahasa Indonesia.
-- Harga `Rp`, tanggal Indonesia.
-- Gambar punya `alt`; form punya label.
+- Hadiah `Rp`, tanggal Indonesia.
+- Logo tim punya `alt`; form punya label.
 - Jangan memakai `{!! !!}` untuk input user.
 
 ### Halaman
 
 Implementasikan semua halaman di inventaris:
 
-- Publik: beranda, daftar/katalog, detail, login, register.
-- Peserta: dasbor, riwayat, detail transaksi/tiket, profil.
-- Pengelola: dasbor, daftar data, create, edit, peserta/pendaftar, profil.
-- Admin: dasbor, moderasi, kategori, pengguna, transaksi, profil.
+- Publik: beranda, daftar turnamen, detail turnamen, bracket, klasemen, login,
+  register.
+- Peserta: dasbor, tim saya, form tim, anggota tim, pendaftaran turnamen, jadwal,
+  riwayat pertandingan, notifikasi, profil.
+- Admin: dasbor, daftar/form turnamen, verifikasi tim, bracket builder, jadwal,
+  input hasil, pemenang, laporan, pengguna, profil.
 - Error: 403, 404, 500.
 
 Setiap halaman:
@@ -309,17 +337,22 @@ Setiap halaman:
 
 Implementasikan seluruh BR dari dokumen 01. Minimal periksa:
 
-- **Duplikasi:** unique index + validasi + pesan jelas.
-- **Kapasitas/stok:** cek di server dalam transaksi; tolak jika penuh.
-- **Kepemilikan:** policy pada update/delete; jangan hanya sembunyikan tombol.
-- **Transisi status:** validasi status awal dan akhir; tolak transisi ilegal.
-- **Pembatalan/aktivasi ulang:** izin, syarat waktu, dan efek ke kuota.
-- **Waktu:** event/transaksi lewat tidak bisa diubah bebas.
-- **Harga:** hitung ulang di server; jangan percaya input client.
-- **Hapus:** cegah hapus data yang masih dipakai; gunakan soft delete jika perlu.
+- **Duplikasi:** satu tim hanya sekali per turnamen; ID MLBB unik per tim; unique
+  index + validasi + pesan jelas.
+- **Kapasitas/slot:** cek slot tersisa di server dalam transaksi; tolak jika penuh.
+- **Kepemilikan:** hanya kapten pemilik tim yang boleh mengubah tim, anggota, dan
+  pendaftaran; jangan hanya menyembunyikan tombol.
+- **Transisi status:** pendaftaran `Menunggu → Disetujui/Ditolak`; pertandingan
+  `Dijadwalkan → Berlangsung → Selesai`; turnamen mengikuti urutan status.
+- **Pembatalan/penolakan:** pengaruh ke slot dan bracket harus dihitung ulang.
+- **Waktu:** jadwal harus di dalam rentang tanggal turnamen; turnamen selesai tidak
+  bisa diubah bebas.
+- **Skor:** hitung pemenang dari skor di server; jangan percaya input client.
+- **Hapus:** cegah hapus turnamen/tim yang sudah punya pertandingan; gunakan soft
+  delete jika perlu.
 - **Peran:** pengguna tidak bisa menaikkan perannya sendiri; admin tidak bisa
   menghapus akunnya sendiri.
-- **Upload:** validasi mime/ukuran, nama acak, hapus file lama saat update.
+- **Upload:** validasi mime/ukuran logo, nama acak, hapus file lama saat update.
 
 Uji manual setiap aturan, bukan hanya happy path.
 
@@ -365,8 +398,8 @@ Playwright, atau browser manual):
 
 - Simpan di `docs/03_Desain_UI_UX/Screenshot/`.
 - Nama berurutan: `01-beranda.png`, `02-katalog.png`, dst.
-- Minimal 15–25 screenshot, mencakup publik, auth, tiga dasbor, transaksi inti,
-  dan satu contoh CRUD per peran.
+- Minimal 15–25 screenshot, mencakup publik (termasuk bracket dan klasemen), auth,
+  tiga dasbor, alur pendaftaran tim, input hasil, dan satu contoh CRUD per peran.
 - Jangan memakai placeholder atau screenshot dari proyek lain.
 
 ## Fase I — Dokumentasi
@@ -391,7 +424,7 @@ Playwright, atau browser manual):
 - [ ] Semua halaman di inventaris ada.
 - [ ] Semua rute tulis punya auth + role + policy/validasi.
 - [ ] Tidak ada N+1 pada halaman daftar.
-- [ ] Tidak ada dependency baru tanpa izin.
+- [ ] Tidak ada dependency baru selain Chart.js tanpa izin.
 - [ ] `migrate:fresh --seed` sukses.
 - [ ] Test yang ada hijau.
 - [ ] Pint bersih.

@@ -1,11 +1,13 @@
 # Prompt Alur Pengerjaan Proyek Web
 
-Folder ini berisi prompt bertahap untuk mengubah **satu judul proyek** menjadi
-aplikasi web Laravel lengkap beserta dokumennya — mengikuti alur 7 tahap yang
-dipakai pada proyek EventSphere.
+Folder ini berisi prompt bertahap untuk membangun **BattleArena** — platform
+manajemen turnamen esports Mobile Legends: Bang Bang (MLBB) berbasis web — menjadi
+aplikasi Laravel lengkap beserta dokumennya, mengikuti alur 7 tahap yang dipakai
+pada proyek acuan EventSphere.
 
-Cukup berikan judul. Agent menurunkan domain, peran pengguna, fitur, rancangan
-basis data, desain, implementasi, pengujian, deployment, dan panduan penggunaan.
+Domain, peran pengguna, fitur, format pertandingan, dan prioritas sudah diisi dari
+deskripsi proyek. Agent menurunkan detail rancangan basis data, desain,
+implementasi, pengujian, deployment, dan panduan penggunaan.
 
 ```text
 Judul
@@ -23,14 +25,14 @@ Judul
 
 ## Mulai cepat
 
-> **Penting:** jalankan prompt di folder proyek baru, bukan di repo EventSphere
-> ini, kecuali kamu memang ingin melanjutkan proyek yang sudah ada.
+> **Penting:** jalankan prompt di root proyek `battlearena`, bukan di folder
+> `prompts/`. Jika proyek sudah berjalan, audit dulu kode dan dokumen yang ada,
+> lalu mulai dari tahap yang relevan.
 
 ### Mode satu perintah
 
-1. Salin folder `prompts/` ke root proyek baru (atau gunakan repo ini sebagai
-   template).
-2. Buka [`orkestrator.md`](orkestrator.md), ganti `{{JUDUL_PROYEK}}`.
+1. Pastikan folder `prompts/` berada di root proyek `battlearena`.
+2. Buka [`orkestrator.md`](orkestrator.md); konteks proyek sudah terisi.
 3. Kirim seluruh isi file itu ke agent.
 4. Agent membaca folder `prompts/referensi/`, menjalankan tahap `00` sampai `07`,
    dan berhenti hanya jika ada keputusan yang benar-benar ambigu.
@@ -38,8 +40,8 @@ Judul
 Prompt paling singkat yang bisa dikirim:
 
 ```text
-Bangun proyek web berjudul "Nama Proyek" dengan mengikuti alur di
-prompts/orkestrator.md. Jalankan tahap 00 sampai 07 secara berurutan.
+Bangun proyek BattleArena dengan mengikuti alur di prompts/orkestrator.md.
+Jalankan tahap 00 sampai 07 secara berurutan.
 ```
 
 ### Mode bertahap
@@ -118,17 +120,18 @@ Untuk proyek akademik, `docs/` boleh diganti nama menjadi
 
 ## Placeholder
 
-| Placeholder             | Wajib | Default jika kosong                  |
-| ----------------------- | :---: | ------------------------------------ |
-| `{{JUDUL_PROYEK}}`      |  Ya   | —                                    |
-| `{{DESKRIPSI_SINGKAT}}` | Tidak | Diturunkan dari judul                |
-| `{{KONTEKS_TAMBAHAN}}`  | Tidak | Kosong                               |
-| `{{SLUG}}`              | Tidak | Judul dalam huruf kecil, tanpa spasi |
-| `{{NAMA_KELOMPOK}}`     | Tidak | Kosong                               |
-| `{{ANGGOTA}}`           | Tidak | Kosong                               |
-| `{{TARGET_HOSTING}}`    | Tidak | Laravel Cloud (rekomendasi)          |
+| Placeholder             | Wajib | Nilai terisi                                                        |
+| ----------------------- | :---: | ------------------------------------------------------------------- |
+| `{{JUDUL_PROYEK}}`      |  Ya   | `BattleArena`                                                       |
+| `{{DESKRIPSI_SINGKAT}}` | Tidak | Platform manajemen turnamen esports MLBB berbasis web               |
+| `{{KONTEKS_TAMBAHAN}}`  | Tidak | Turnamen, tim, pemain, bracket, jadwal, skor, klasemen, laporan      |
+| `{{SLUG}}`              | Tidak | `battlearena`                                                       |
+| `{{NAMA_KELOMPOK}}`     | Tidak | `—`                                                                 |
+| `{{ANGGOTA}}`           | Tidak | `—`                                                                 |
+| `{{TARGET_HOSTING}}`    | Tidak | Laravel Cloud                                                       |
 
-Hanya `{{JUDUL_PROYEK}}` yang benar-benar dibutuhkan. Semua default lain ada di
+Semua nilai utama sudah diisi untuk BattleArena. Ganti `{{NAMA_KELOMPOK}}` dan
+`{{ANGGOTA}}` jika proyek dipakai untuk tugas kelompok. Default lain ada di
 [`referensi/standar-proyek.md`](referensi/standar-proyek.md).
 
 ---
@@ -139,7 +142,8 @@ Hanya `{{JUDUL_PROYEK}}` yang benar-benar dibutuhkan. Semua default lain ada di
   default standar.
 - **Catat asumsi** di dokumen 01 dan laporan akhir.
 - **Bahasa Indonesia** untuk UI dan dokumen; istilah teknis boleh Inggris.
-- **Jangan menambah dependency** tanpa persetujuan.
+- **Chart.js disetujui** untuk grafik dasbor; dependency lain tidak boleh
+  ditambahkan tanpa persetujuan.
 - **Jangan commit, push, atau membuat PR** kecuali diminta.
 - **Jangan menyalin domain EventSphere**; tiru kedalaman dan kerapiannya.
 - **Verifikasi dengan command nyata**, bukan asumsi.

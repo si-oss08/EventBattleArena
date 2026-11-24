@@ -1,10 +1,9 @@
 # 03 — Desain UI/UX
 
-**Judul proyek:** `{{JUDUL_PROYEK}}`
+**Judul proyek:** `BattleArena`
 
-> Cara pakai: ganti placeholder, lalu kirim seluruh isi file ini ke agent.
-> Tahap ini menghasilkan design system dan wireframe. Implementasi halaman penuh
-> dilakukan pada tahap 04.
+> Cara pakai: kirim seluruh isi file ini ke agent. Tahap ini menghasilkan design
+> system dan wireframe. Implementasi halaman penuh dilakukan pada tahap 04.
 
 ---
 
@@ -38,20 +37,29 @@ Tentukan dari domain, bukan dari selera acak:
 
 | Aspek     | Isi                                                               |
 | --------- | ----------------------------------------------------------------- |
-| Nama tema | 1–2 kata, misalnya "Midnight Gold", "Ruang Terang", "Bumi Hangat" |
-| Mood      | 3 kata, misalnya "premium, tenang, tegas"                         |
-| Mode      | Gelap / terang / campuran                                         |
-| Inspirasi | Referensi visual yang relevan (tanpa menyalin)                    |
-| Alasan    | Mengapa cocok dengan pengguna dan domain                          |
+| Nama tema | Neon Arena                                                        |
+| Mood      | kompetitif, gelap, energik                                        |
+| Mode      | Gelap                                                             |
+| Inspirasi | Arena esports malam: lampu sorot ungu, layar besar, garis neon hijau; booth tim; dashboard bracket gelap |
+| Alasan    | Meniru atmosfer turnamen MLBB dan membuat bracket, skor, serta klasemen mudah dipindai |
+
+Referensi visual dari user:
+
+1. Mockup dashboard bracket gelap dengan garis neon hijau–ungu dan panel kaca tipis.
+2. Foto arena esports malam dengan layar raksasa dan pencahayaan ungu.
+3. Foto booth tim MLBB bernuansa merah–kuning dengan pemain dan headset.
 
 Contoh arah:
 
+- Turnamen esports: gelap, aksen neon hijau–kebiruan, kontras tinggi, tipografi
+  tegas dan teknis.
 - Klinik/kesehatan: terang, bersih, biru-teal lembut, banyak ruang putih.
 - Perpustakaan/edukasi: hangat, krem, cokelat, tipografi editorial.
 - Marketplace premium: gelap, aksen emas, kontras tinggi.
 - Komunitas/kreatif: warna berani, bentuk organik, tipografi besar.
 
-Jangan memakai tema gelap hanya karena EventSphere memakainya. Pilih yang cocok.
+Jangan memakai tema gelap hanya karena contoh. Untuk BattleArena tema gelap
+beralasan karena atmosfer arena, tetapi teks tetap harus lolos kontras AA.
 
 ### 2. Tulis `DESIGN.md`
 
@@ -74,8 +82,9 @@ Aturan:
 - Maksimal 1 warna aksen utama.
 - Warna danger hanya untuk destruktif/peringatan.
 - Kontras teks minimal WCAG AA.
-- Jangan memakai glassmorphism, neon, atau shadow besar kecuali menjadi arah
-  desain yang dijelaskan.
+- Jangan memakai glassmorphism atau shadow besar. Neon hanya dipakai sebagai garis
+  dan aksen tipis, dengan aturan jelas di `DESIGN.md`; hindari glow besar di seluruh
+  layar.
 
 ### 3. Terapkan token di Tailwind
 
@@ -86,20 +95,23 @@ Edit `resources/css/app.css`:
 
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-display: 'Nama Font', 'Inter', sans-serif;
+    --font-display: 'Rajdhani', 'Inter', sans-serif;
 
-    --color-canvas: #...;
-    --color-surface: #...;
-    --color-surface-2: #...;
-    --color-line: #...;
-    --color-ink: #...;
-    --color-muted: #...;
-    --color-faint: #...;
-    --color-accent: #...;
-    --color-accent-hover: #...;
-    --color-danger: #...;
+    --color-canvas: #060A10;
+    --color-surface: #0B111B;
+    --color-surface-2: #121A27;
+    --color-line: #1E2A3A;
+    --color-ink: #F1F6FF;
+    --color-muted: #9AA7B8;
+    --color-faint: #5E6B7E;
+    --color-accent: #2EE59B;
+    --color-accent-hover: #5CF7B4;
+    --color-danger: #FF4D6D;
 }
 ```
+
+Palet di atas adalah titik awal bertema gelap neon; finalkan hex dan aturan
+pemakaiannya di `DESIGN.md` sebelum membuat wireframe.
 
 Tambahkan base style: background, color, font display untuk heading, focus ring,
 selection. Jangan menghapus token/pagination source yang sudah ada.
@@ -117,7 +129,8 @@ Buat wireframe low-fidelity untuk setiap halaman di inventaris tahap 02.
 Aturan file:
 
 - Format SVG, grayscale, tanpa warna final.
-- Nama: `01-beranda.svg`, `02-katalog.svg`, `03-detail.svg`, dst.
+- Nama: `01-beranda.svg`, `02-daftar-turnamen.svg`, `03-detail-turnamen.svg`,
+  `04-bracket.svg`, `05-klasemen.svg`, dst.
 - Setiap SVG memuat: judul halaman, peran, rute, viewport (desktop/mobile),
   blok konten, tombol utama, dan state penting.
 - Halaman CRUD yang polanya sama boleh memakai satu wireframe dengan catatan variasi
@@ -145,17 +158,22 @@ Untuk setiap halaman penting, tentukan:
 
 Buat inventaris komponen Blade yang akan dibuat di tahap 04:
 
-| Komponen   | Dipakai di | Varian         |
-| ---------- | ---------- | -------------- |
-| `x-navbar` | ...        | publik, auth   |
-| `x-card`   | ...        | default, hover |
-| ...        | ...        | ...            |
+| Komponen          | Dipakai di                        | Varian                 |
+| ----------------- | --------------------------------- | ---------------------- |
+| `x-navbar`        | halaman publik                    | publik, auth           |
+| `x-card`          | turnamen, tim, dasbor             | default, hover         |
+| `x-badge-status`  | turnamen, pendaftaran, pertandingan | draf, aktif, selesai |
+| `x-bracket-match` | bracket publik dan admin          | normal, selesai, live  |
+| `x-stat-card`     | dasbor admin dan peserta          | default, tren          |
+| ...               | ...                               | ...                    |
 
 ### 6. Responsif dan aksesibilitas
 
 - Tentukan perilaku di 375, 768, dan 1280 px.
 - Sidebar dashboard: drawer di mobile, tetap di desktop.
 - Tabel lebar: scroll horizontal atau berubah menjadi kartu.
+- Bracket: scroll horizontal dengan indikator babak, atau daftar kartu per babak
+  di mobile; jangan mengecilkan teks sampai tidak terbaca.
 - Form: satu kolom di mobile, dua kolom di desktop jika relevan.
 - Target sentuh minimal 44×44 px.
 - Focus ring terlihat di semua elemen interaktif.
