@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1,
+        "tournament_id": null,
+        "title": "Jadwal Nasional Championship Diperbarui",
+        "body": "Babak perempat final MLBB National Championship 2026 dilanjutkan pekan ini. Tim yang bertanding diharapkan melakukan check-in 30 menit sebelum jadwal.",
+        "published_at": "2026-11-24T10:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z"
+    },
+    {
+        "id": 2,
+        "tournament_id": 2,
+        "title": "Pendaftaran Community Cup Dibuka",
+        "body": "Pendaftaran BattleArena Community Cup resmi dibuka hingga sepuluh hari ke depan. Pastikan roster minimal lima anggota sebelum mengirim pendaftaran.",
+        "published_at": "2026-11-23T16:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z"
+    },
+    {
+        "id": 3,
+        "tournament_id": null,
+        "title": "Panduan Verifikasi Pendaftaran Tim",
+        "body": "Administrator memverifikasi pendaftaran maksimal 1x24 jam setelah dikirim. Pendaftaran yang ditolak akan disertai catatan perbaikan roster.",
+        "published_at": "2026-11-21T16:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z"
+    }
+]

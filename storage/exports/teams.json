@@ -1,0 +1,90 @@
+[
+    {
+        "id": 1,
+        "captain_id": 2,
+        "name": "Garuda Syndicate",
+        "slug": "garuda-syndicate",
+        "city": "Jakarta",
+        "description": "Tim mahasiswa yang berfokus pada strategi draft dan rotasi cepat.",
+        "logo_path": null,
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z"
+    },
+    {
+        "id": 2,
+        "captain_id": 4,
+        "name": "Nusantara Wolves",
+        "slug": "nusantara-wolves",
+        "city": "Bandung",
+        "description": "Tim peserta turnamen MLBB yang dikelola melalui BattleArena.",
+        "logo_path": null,
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z"
+    },
+    {
+        "id": 3,
+        "captain_id": 5,
+        "name": "Surabaya Phoenix",
+        "slug": "surabaya-phoenix",
+        "city": "Surabaya",
+        "description": "Tim peserta turnamen MLBB yang dikelola melalui BattleArena.",
+        "logo_path": null,
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z"
+    },
+    {
+        "id": 4,
+        "captain_id": 6,
+        "name": "Bali Vipers",
+        "slug": "bali-vipers",
+        "city": "Denpasar",
+        "description": "Tim peserta turnamen MLBB yang dikelola melalui BattleArena.",
+        "logo_path": null,
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z"
+    },
+    {
+        "id": 5,
+        "captain_id": 7,
+        "name": "Medan Tigers",
+        "slug": "medan-tigers",
+        "city": "Medan",
+        "description": "Tim peserta turnamen MLBB yang dikelola melalui BattleArena.",
+        "logo_path": null,
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z"
+    },
+    {
+        "id": 6,
+        "captain_id": 8,
+        "name": "Makassar Falcons",
+        "slug": "makassar-falcons",
+        "city": "Makassar",
+        "description": "Tim peserta turnamen MLBB yang dikelola melalui BattleArena.",
+        "logo_path": null,
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z"
+    },
+    {
+        "id": 7,
+        "captain_id": 9,
+        "name": "Semarang Dragons",
+        "slug": "semarang-dragons",
+        "city": "Semarang",
+        "description": "Tim peserta turnamen MLBB yang dikelola melalui BattleArena.",
+        "logo_path": null,
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z"
+    },
+    {
+        "id": 8,
+        "captain_id": 10,
+        "name": "Yogyakarta Knights",
+        "slug": "yogyakarta-knights",
+        "city": "Yogyakarta",
+        "description": "Tim peserta turnamen MLBB yang dikelola melalui BattleArena.",
+        "logo_path": null,
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z"
+    }
+]

@@ -1,0 +1,102 @@
+[
+    {
+        "id": 1,
+        "name": "Admin BattleArena",
+        "email": "admin@battlearena.test",
+        "email_verified_at": "2026-11-24T16:44:47.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z",
+        "two_factor_confirmed_at": null,
+        "role": "admin"
+    },
+    {
+        "id": 2,
+        "name": "Raka Pratama",
+        "email": "kapten@battlearena.test",
+        "email_verified_at": "2026-11-24T16:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z",
+        "two_factor_confirmed_at": null,
+        "role": "kapten"
+    },
+    {
+        "id": 3,
+        "name": "Bima Saputra",
+        "email": "anggota@battlearena.test",
+        "email_verified_at": "2026-11-24T16:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z",
+        "two_factor_confirmed_at": null,
+        "role": "anggota"
+    },
+    {
+        "id": 4,
+        "name": "Kapten Nusantara Wolves",
+        "email": "cpermadi@example.org",
+        "email_verified_at": "2026-11-24T16:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z",
+        "two_factor_confirmed_at": null,
+        "role": "kapten"
+    },
+    {
+        "id": 5,
+        "name": "Kapten Surabaya Phoenix",
+        "email": "usman.pradipta@example.org",
+        "email_verified_at": "2026-11-24T16:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z",
+        "two_factor_confirmed_at": null,
+        "role": "kapten"
+    },
+    {
+        "id": 6,
+        "name": "Kapten Bali Vipers",
+        "email": "digdaya39@example.net",
+        "email_verified_at": "2026-11-24T16:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z",
+        "two_factor_confirmed_at": null,
+        "role": "kapten"
+    },
+    {
+        "id": 7,
+        "name": "Kapten Medan Tigers",
+        "email": "ramadan.lukman@example.com",
+        "email_verified_at": "2026-11-24T16:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z",
+        "two_factor_confirmed_at": null,
+        "role": "kapten"
+    },
+    {
+        "id": 8,
+        "name": "Kapten Makassar Falcons",
+        "email": "bagya.fujiati@example.net",
+        "email_verified_at": "2026-11-24T16:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z",
+        "two_factor_confirmed_at": null,
+        "role": "kapten"
+    },
+    {
+        "id": 9,
+        "name": "Kapten Semarang Dragons",
+        "email": "ekuswandari@example.org",
+        "email_verified_at": "2026-11-24T16:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z",
+        "two_factor_confirmed_at": null,
+        "role": "kapten"
+    },
+    {
+        "id": 10,
+        "name": "Kapten Yogyakarta Knights",
+        "email": "ssantoso@example.net",
+        "email_verified_at": "2026-11-24T16:44:48.000000Z",
+        "created_at": "2026-11-24T16:44:48.000000Z",
+        "updated_at": "2026-11-24T16:44:48.000000Z",
+        "two_factor_confirmed_at": null,
+        "role": "kapten"
+    }
+]
