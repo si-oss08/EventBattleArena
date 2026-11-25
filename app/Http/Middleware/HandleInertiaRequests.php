@@ -35,11 +35,26 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+        $success = $request->session()->get('success');
+        $error = $request->session()->get('error');
+
+        $toast = null;
+
+        if (is_string($success) && $success !== '') {
+            $toast = ['type' => 'success', 'message' => $success];
+        } elseif (is_string($error) && $error !== '') {
+            $toast = ['type' => 'error', 'message' => $error];
+        }
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user,
+            ],
+            'flash' => [
+                'toast' => $toast,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

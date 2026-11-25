@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1440" height="900" fill="#f5f5f5"/>
+<rect x="0" y="0" width="1440" height="64" fill="#ffffff" stroke="#d4d4d4"/>
+<rect x="24" y="18" width="28" height="28" rx="4" fill="#111827"/>
+<text x="64" y="38" font-size="18" font-weight="700" fill="#111827">BATTLEARENA</text>
+<text x="220" y="38" font-size="13" fill="#6b7280">Wireframe Low-Fidelity / Grayscale</text>
+<text x="1416" y="38" font-size="12" fill="#6b7280" text-anchor="end">Pengunjung</text>
+<text x="24" y="108" font-size="30" font-weight="700" fill="#111827">Daftar Akun</text>
+<text x="24" y="134" font-size="13" fill="#6b7280">Rute: register | Viewport: 1440 x 900 desktop</text>
+<line x1="24" y1="152" x2="1416" y2="152" stroke="#d4d4d4"/>
+<rect x="444" y="156" width="600" height="500" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="458" y="182" font-size="13" font-weight="600" fill="#374151">Kartu registrasi: nama, email, kata sandi, konfirmasi</text>
+<rect x="458" y="198" width="572" height="6" rx="3" fill="#e5e5e5"/>
+<rect x="458" y="212" width="530" height="6" rx="3" fill="#efefef"/>
+<rect x="444" y="676" width="600" height="100" rx="6" fill="#ffffff" stroke="#cccccc"/>
+<text x="458" y="702" font-size="13" font-weight="600" fill="#374151">Tautan login + catatan peran awal anggota</text>
+<rect x="458" y="718" width="572" height="6" rx="3" fill="#e5e5e5"/>
+<rect x="458" y="732" width="530" height="6" rx="3" fill="#efefef"/>
+<text x="24" y="884" font-size="11" fill="#9ca3af">BattleArena - wireframe konseptual, bukan screenshot. Warna final mengikuti DESIGN.md.</text>
+</svg>

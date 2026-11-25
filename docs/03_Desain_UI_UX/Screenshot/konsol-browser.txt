@@ -1,0 +1,6 @@
+Direkam: 2026-11-25T13:40:24.947Z
+Peramban: Microsoft Edge headless (http://battlearena.test)
+Jumlah entri konsol/error: 3
+- warning: [herd-ai] Herd Studio could not load: TypeError: Failed to fetch dynamically imported module: http://battlearena.test/herd-studio/herd-ai.js?v=1.1.0
+- log:error: Failed to load resource: the server responded with a status of 404 (Not Found)
+- exception: Uncaught
