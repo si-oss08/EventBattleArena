@@ -423,8 +423,8 @@ komunikasi tim Anda. Aplikasi tidak menyediakan formulir bantuan khusus.
    menjadi catatan permanen.
 3. Simpan berkas CSV laporan sebagai arsip penyelenggaraan.
 4. Aktifkan autentikasi dua faktor untuk akun administrator jika fitur tersedia.
-5. Untuk produksi, siapkan domain, HTTPS, database relasional, dan cadangan
-   database sesuai panduan di dokumen **Aplikasi Final**.
+5. Untuk produksi, siapkan domain, HTTPS, kredensial Firestore, dan cadangan
+   data Firestore sesuai panduan di dokumen **Aplikasi Final**.
 
 ---
 

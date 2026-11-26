@@ -7,7 +7,6 @@ use App\Models\Registration;
 use App\Models\Team;
 use App\Models\Tournament;
 use App\Models\User;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class RegistrationService
@@ -38,13 +37,11 @@ class RegistrationService
             ]);
         }
 
-        return DB::transaction(function () use ($team, $tournament): Registration {
-            return Registration::create([
-                'tournament_id' => $tournament->id,
-                'team_id' => $team->id,
-                'status' => RegistrationStatus::Pending->value,
-            ]);
-        });
+        return Registration::create([
+            'tournament_id' => $tournament->id,
+            'team_id' => $team->id,
+            'status' => RegistrationStatus::Pending->value,
+        ]);
     }
 
     public function approve(Registration $registration, User $admin): void
@@ -55,22 +52,20 @@ class RegistrationService
             ]);
         }
 
-        DB::transaction(function () use ($registration, $admin): void {
-            $tournament = Tournament::query()->lockForUpdate()->findOrFail($registration->tournament_id);
-            $approved = $tournament->approvedRegistrations()->count();
+        $tournament = Tournament::query()->findOrFail($registration->tournament_id);
+        $approved = $tournament->approvedRegistrations()->count();
 
-            if ($approved >= $tournament->max_teams) {
-                throw ValidationException::withMessages([
-                    'registration' => 'Kuota turnamen sudah penuh, pendaftaran tidak dapat disetujui.',
-                ]);
-            }
-
-            $registration->update([
-                'status' => RegistrationStatus::Approved->value,
-                'verified_by' => $admin->id,
-                'verified_at' => now(),
+        if ($approved >= $tournament->max_teams) {
+            throw ValidationException::withMessages([
+                'registration' => 'Kuota turnamen sudah penuh, pendaftaran tidak dapat disetujui.',
             ]);
-        });
+        }
+
+        $registration->update([
+            'status' => RegistrationStatus::Approved->value,
+            'verified_by' => $admin->id,
+            'verified_at' => now(),
+        ]);
     }
 
     public function reject(Registration $registration, User $admin, ?string $note = null): void

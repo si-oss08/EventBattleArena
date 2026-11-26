@@ -7,7 +7,6 @@ use App\Enums\UserRole;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -18,30 +17,28 @@ class TeamService
      */
     public function createForCaptain(User $captain, array $data, ?UploadedFile $logo = null): Team
     {
-        return DB::transaction(function () use ($captain, $data, $logo): Team {
-            $team = Team::create([
-                'captain_id' => $captain->id,
-                'name' => $data['name'],
-                'slug' => $this->uniqueSlug($data['name']),
-                'city' => $data['city'],
-                'description' => $data['description'] ?? null,
-                'logo_path' => $logo?->store('logos', 'public'),
+        $team = Team::create([
+            'captain_id' => $captain->id,
+            'name' => $data['name'],
+            'slug' => $this->uniqueSlug($data['name']),
+            'city' => $data['city'],
+            'description' => $data['description'] ?? null,
+            'logo_path' => $logo?->store('logos', 'public'),
+        ]);
+
+        $captain->forceFill(['role' => UserRole::Kapten->value])->save();
+
+        if (! $team->members()->where('user_id', $captain->id)->exists()) {
+            $team->members()->create([
+                'user_id' => $captain->id,
+                'name' => $captain->name,
+                'nickname' => Str::limit(Str::before($captain->email, '@'), 60, ''),
+                'mlbb_id' => 'CAPTAIN-'.$captain->id,
+                'role' => TeamMemberRole::Captain->value,
             ]);
+        }
 
-            $captain->forceFill(['role' => UserRole::Kapten->value])->save();
-
-            if (! $team->members()->where('user_id', $captain->id)->exists()) {
-                $team->members()->create([
-                    'user_id' => $captain->id,
-                    'name' => $captain->name,
-                    'nickname' => Str::limit(Str::before($captain->email, '@'), 60, ''),
-                    'mlbb_id' => 'CAPTAIN-'.$captain->id,
-                    'role' => TeamMemberRole::Captain->value,
-                ]);
-            }
-
-            return $team;
-        });
+        return $team;
     }
 
     /**

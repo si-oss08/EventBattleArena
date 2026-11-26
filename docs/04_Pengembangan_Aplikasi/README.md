@@ -4,7 +4,7 @@
 | ------------- | ------------------------------------------------------------------- |
 | Proyek        | BattleArena                                                         |
 | Versi dokumen | 1.0                                                                 |
-| Tanggal       | 25 Nov 2026                                                         |
+| Tanggal       | 25 Nov 2026 (tahap 04); diperbarui 26 Nov 2026                      |
 | Status        | Selesai                                                             |
 | Penyusun      | Tim BattleArena                                                     |
 | Referensi     | `prompts/04-pengembangan-aplikasi.md`, dokumen 01–03, `AGENTS.md`     |
@@ -14,7 +14,9 @@
 Tahap ini mengubah rancangan kebutuhan dan desain menjadi aplikasi Laravel yang
 berjalan di `http://battlearena.test/`. Aplikasi memakai pola MVC dengan lapisan
 service untuk aturan bisnis, Inertia.js + Vue 3 untuk antarmuka, dan Tailwind CSS 4
-untuk sistem desain “Neon Arena”. Seluruh teks antarmuka berbahasa Indonesia.
+untuk sistem desain “Neon Arena”. Data domain disimpan di Firebase Firestore
+melalui Admin SDK di server; peramban tidak mengakses Firebase langsung. Seluruh
+teks antarmuka berbahasa Indonesia.
 
 Source code berada di repository proyek (`app/`, `routes/`, `resources/js/`,
 `database/`, `tests/`), bukan diduplikasi ke folder dokumen ini.
@@ -29,8 +31,9 @@ Source code berada di repository proyek (`app/`, `routes/`, `resources/js/`,
 | PHP              | 8.4.28                                                    |
 | Antarmuka        | Inertia.js 3.7.0, Vue 3, Tailwind CSS 4                   |
 | Autentikasi      | Laravel Fortify 1.43.0                                    |
-| Basis data lokal | SQLite (`database/database.sqlite`)                       |
-| Basis data uji   | SQLite in-memory                                          |
+| Basis data       | Firebase Firestore (satu-satunya untuk data domain)        |
+| Firebase SDK     | `kreait/laravel-firebase` 7.3.0 (Admin SDK, server-side)   |
+| Basis data uji   | `InMemoryRepository` — fake dalam memori, tanpa SQL        |
 | Pengujian        | Pest 5.3.7 + PHPUnit 13.4.7                               |
 | Grafik           | Chart.js (dependency disetujui)                           |
 
@@ -44,7 +47,8 @@ composer install
 npm install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate:fresh --seed --no-interaction
+# isi FIREBASE_PROJECT dan FIREBASE_CREDENTIALS dengan akun layanan Firebase
+php artisan db:seed --no-interaction
 npm run build
 composer run dev
 ```
@@ -57,12 +61,14 @@ composer run dev
 | Controller            | `app/Http/Controllers/` (`Admin/`, `Peserta/`, `Settings/`)             |
 | Form Request          | `app/Http/Requests/`                                                   |
 | Service               | `app/Services/TeamService.php`, `RegistrationService.php`, `BracketService.php`, `MatchService.php`, `StandingService.php` |
-| Model dan enum        | `app/Models/`, `app/Enums/`                                            |
+| Abstraksi dan repositori | `app/Services/DataRepository.php`, `FirestoreRepository.php`, `InMemoryRepository.php` |
+| Model dan enum        | `app/Models/FirestoreModel.php`, `FirestoreQueryBuilder.php`, `FirestoreBelongsToMany.php`, `app/Enums/` |
 | Policy dan middleware | `app/Policies/`, `app/Http/Middleware/EnsureUserHasRole.php`            |
-| Migrasi dan factory   | `database/migrations/`, `database/factories/`, `database/seeders/`      |
+| Factory dan seeder    | `database/factories/`, `database/seeders/` (migrasi SQL hanya artefak historis) |
 | Halaman Vue           | `resources/js/pages/` (`public/`, `peserta/`, `admin/`, `settings/`, `auth/`, `errors/`) |
 | Komponen bersama      | `resources/js/components/arena/`                                       |
 | Sistem desain         | `DESIGN.md`, `resources/css/app.css`                                   |
+| Splash screen         | `resources/views/app.blade.php` (inline, menggantikan `public/splash.html`) |
 | Test                  | `tests/Feature/`, `tests/Unit/`                                        |
 
 ## Modul yang Selesai
@@ -70,14 +76,20 @@ composer run dev
 1. **Publik** — beranda, daftar turnamen dengan filter, detail turnamen, bracket,
    klasemen, pengumuman, halaman 403/404/500.
 2. **Autentikasi** — registrasi, masuk, keluar, lupa kata sandi, verifikasi email,
-   konfirmasi kata sandi, dan dua faktor memakai Fortify.
+   konfirmasi kata sandi, dan dua faktor memakai Fortify. Kunci akses
+   dinonaktifkan karena `PasskeyUser` Fortify mensyaratkan relasi Eloquent
+   `HasMany`; token reset kata sandi memakai *cache* Laravel.
 3. **Peserta** — dasbor, tim saya, buat/ubah tim, kelola roster, pendaftaran
    turnamen, jadwal, riwayat, notifikasi, profil, dan keamanan akun.
 4. **Administrator** — dasbor dengan grafik, kelola turnamen, verifikasi
    pendaftaran, bracket, jadwal dan hasil, juara, laporan CSV, pengguna, dan
    pengumuman.
 5. **Aturan bisnis** — BR-01 sampai BR-15 ditegakkan di server melalui kombinasi
-   unique index, Form Request, policy, dan service transaksional.
+   validasi repositori Firestore, Form Request, policy, dan service; tidak ada
+   transaksi SQL (`DB::transaction`/`lockForUpdate` telah dihapus).
+6. **Splash screen** — animasi dari `public/splash.html` kini di-inline di
+   `resources/views/app.blade.php` dengan `DURATION=2000`, `FADE=300`, menghapus
+   elemen `#splash` dan memicu event `splash:done`; `<main>` demo tidak disertakan.
 
 ## Akun Demo
 
@@ -92,10 +104,10 @@ sebelum aplikasi dipakai publik.
 
 ## Data Seed
 
-`php artisan migrate:fresh --seed --no-interaction` menghasilkan 10 pengguna,
-8 tim, 5 turnamen, 21 pendaftaran, 10 pertandingan, dan 3 pengumuman publik.
+`php artisan db:seed --no-interaction` menghasilkan 10 pengguna, 8 tim,
+5 turnamen, 21 pendaftaran, 10 pertandingan, dan 3 pengumuman publik di Firestore.
 Seeder juga membuat bracket dan beberapa hasil agar alur dasbor, klasemen, dan
-laporan dapat langsung diperiksa.
+laporan dapat langsung diperiksa. Migrasi SQL tidak diperlukan untuk seed.
 
 ## Verifikasi Tahap 04
 
@@ -115,12 +127,33 @@ field tidak termasuk mass-assignment, dan seeder membuat pendaftaran ganda.
 Detail ada di
 [`../05_Pengujian_Sistem/laporan-pengujian.md`](../05_Pengujian_Sistem/laporan-pengujian.md).
 
+## Verifikasi Migrasi Firestore
+
+Bagian “Verifikasi Tahap 04” di atas adalah bukti tahap sebelum migrasi dan
+sengaja dipertahankan. Setelah Firestore menjadi satu-satunya basis data domain,
+verifikasi ulang dilakukan pada 26 Nov 2026:
+
+```text
+php artisan test --compact                  -> 119 lulus, 407 assertion, 11.066 ms (11,066 detik)
+php artisan test --compact --bail           -> 119 lulus, 407 assertion, 11.610 ms (11,610 detik)
+vendor/bin/pint --dirty --format agent      -> lulus
+npm run types:check                         -> tanpa error TypeScript
+npm run build                               -> berhasil, build klien 7,50 s
+npm run build:ssr                           -> berhasil, klien 7,08 s dan SSR 4,97 s
+```
+
+Test memakai `InMemoryRepository` melalui `DataRepository`; tidak ada basis data
+SQL yang dipakai atau disentuh saat pengujian. Model tetap kompatibel dengan
+Eloquent (`FirestoreModel`) sehingga factory, cast, relasi, *route binding*, dan
+helper `assertDatabase*` terus berfungsi terhadap fake tersebut.
+
 ## Batasan yang Disengaja
 
 - Double elimination dan group stage memakai bracket gugur dasar; belum ada
   losers bracket atau fase grup penuh.
-- Firebase tidak dipakai karena tidak kompatibel dengan migrasi, foreign key,
-  dan transaksi relasional yang dibutuhkan. Produksi memakai MySQL/PostgreSQL.
+- Kunci akses (passkeys) dinonaktifkan karena batasan `PasskeyUser` Fortify;
+  Firebase Storage juga tidak dipakai — logo tetap pada disk `public` Laravel.
+- Migrasi SQL adalah artefak historis; aplikasi tidak melakukan baca/tulis SQL.
 - Notifikasi dihitung dari data pendaftaran dan pertandingan, bukan push/email.
 - Pembayaran, integrasi Moonton, dan aplikasi native tidak termasuk ruang lingkup.
 

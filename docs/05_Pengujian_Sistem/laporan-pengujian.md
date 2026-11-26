@@ -4,7 +4,7 @@
 | ------------- | ------------------------------------------------------------- |
 | Proyek        | BattleArena                                                   |
 | Versi dokumen | 1.0                                                           |
-| Tanggal       | 25 Nov 2026                                                   |
+| Tanggal       | 25 Nov 2026 (tahap 05); diperbarui 26 Nov 2026                |
 | Status        | Selesai                                                       |
 | Penyusun      | Tim BattleArena                                               |
 | Referensi     | `prompts/05-pengujian-sistem.md`, dokumen 01, 02, dan 04       |
@@ -13,7 +13,10 @@
 
 Pengujian tahap 05 membuktikan perilaku aplikasi melalui **119 test otomatis**
 dengan **407 assertion**, semuanya lulus, tanpa kegagalan, dalam **8,272 detik**
-(`php artisan test --compact`). Cakupan mencakup 30 kebutuhan fungsional, 10
+(`php artisan test --compact`). Angka tersebut adalah bukti tahap sebelum migrasi
+Firestore dan sengaja dipertahankan; setelah migrasi, verifikasi ulang pada
+26 Nov 2026 menghasilkan **119 test lulus, 407 assertion, 11,610 ms (11,610
+detik)** — lihat bagian 13. Cakupan mencakup 30 kebutuhan fungsional, 10
 kebutuhan non-fungsional yang dapat diuji, dan 15 aturan bisnis. Seluruh F memiliki
 minimal satu test; seluruh BR memiliki minimal satu test negatif.
 
@@ -50,11 +53,11 @@ pembayaran, deploy produksi, dan audit aksesibilitas otomatis (misalnya axe).
 | Laravel         | 13.43.0                                                   |
 | PHPUnit         | 13.4.7                                                    |
 | Pest            | 5.3.7                                                     |
-| Basis data test | SQLite in-memory (`phpunit.xml`)                          |
+| Basis data test | `InMemoryRepository` (fake `DataRepository`), tanpa SQL   |
 | Sistem operasi  | Microsoft Windows NT 10.0.26300.0                          |
 | Peramban        | Microsoft Edge headless 158.0.0.0 (untuk screenshot)      |
 | Alamat lokal    | `http://battlearena.test/`                                |
-| Tanggal         | 25 Nov 2026                                               |
+| Tanggal         | 25 Nov 2026 (tahap 05); verifikasi ulang 26 Nov 2026      |
 | Branch / HEAD   | `master` / `893dcec` (semua perubahan belum di-commit)     |
 
 Perintah pembacaan versi: `php -v`, `php artisan --version`,
@@ -72,9 +75,13 @@ Perintah pembacaan versi: `php -v`, `php artisan --version`,
 
 ### 4.2 Isolasi Data
 
-Setiap test dalam `tests/Feature` memakai trait `RefreshDatabase` melalui
-`tests/Pest.php`, sehingga memakai SQLite in-memory dan tidak menyentuh database
-lokal. Data dibuat dengan factory dan state: `User::factory()->admin()`,
+Setiap test dalam `tests/Feature` memakai `Tests\TestCase` melalui
+`tests/Pest.php`. Aplikasi berjalan dengan `InMemoryRepository` saat
+`runningUnitTests()`, dan repository tersebut di-flush pada `setUp()` sehingga
+isolasi test tidak menyentuh Firestore maupun basis data SQL. Helper
+`assertDatabaseHas`, `assertDatabaseMissing`, dan `assertDatabaseCount` dibaca
+dari koleksi fake tersebut. Data dibuat dengan factory dan state:
+`User::factory()->admin()`,
 `->captain()`, `->member()`, `Tournament::factory()->registration()`,
 `->ongoing()`, `->completed()`, `Registration::factory()->approved()`, dan
 `GameMatch::factory()->completed(2, 1)`.
@@ -84,7 +91,7 @@ Data seed lokal untuk verifikasi browser: 10 pengguna, 8 tim, 5 turnamen,
 
 ## 5. Strategi dan Metode
 
-1. **Automated feature test** — perilaku HTTP dan database melalui Pest.
+1. **Automated feature test** — perilaku HTTP dan repository melalui Pest.
 2. **Black-box** — skenario pengguna tanpa melihat implementasi, dibuktikan dengan
    test otomatis yang setara atau tangkapan layar nyata.
 3. **UAT** — alur end-to-end per peran memakai akun demo dan data seed.
@@ -96,13 +103,17 @@ Data seed lokal untuk verifikasi browser: 10 pengguna, 8 tim, 5 turnamen,
 
 ### 6.1 Ringkasan
 
-Output akhir `php artisan test --compact`:
+Output akhir `php artisan test --compact` pada tahap 05, sebelum migrasi
+Firestore:
 
 ```json
 {"tool":"pest","result":"passed","tests":119,"passed":119,"assertions":407,"duration_ms":8272}
 ```
 
-Perintah pendukung yang juga dijalankan:
+Hasil terbaru setelah migrasi Firestore (26 Nov 2026) ada di bagian 13; angka di
+atas dipertahankan sebagai bukti historis tahap 05.
+
+Perintah pendukung yang juga dijalankan pada tahap 05:
 
 ```text
 vendor/bin/pint --dirty --format agent  -> passed
@@ -192,12 +203,12 @@ sampai BUG-03 sebagaimana dicatat di bagian 10.
 | NF-02 | Test 403, hash kata sandi, injeksi SQL, skrip ter-escape, unggahan PHP ditolak; CSRF dicek struktural | Lulus dengan catatan |
 | NF-03 | UAT-04 dan UAT-05 menyelesaikan alur kapten dalam lima langkah                   | Lulus  |
 | NF-04 | Screenshot 375/768/1280 px di Edge headless; Chrome/Firefox belum diuji           | Lulus dengan catatan |
-| NF-05 | Transaksi tim dan pendaftaran diuji lewat service; pendaftaran gagal tidak menyimpan data | Lulus  |
+| NF-05 | Service memvalidasi sebelum menulis ke repositori; pendaftaran gagal tidak menyimpan data separuh (tanpa transaksi SQL) | Lulus  |
 | NF-06 | `php artisan test` hijau dan `vendor/bin/pint --dirty` bersih                     | Lulus  |
 | NF-07 | Label form dan fokus terlihat pada screenshot; audit otomatis belum dilakukan     | Lulus dengan catatan |
 | NF-08 | Seluruh UI berbahasa Indonesia; Rupiah dan tanggal `d M Y` tampil di screenshot   | Lulus  |
 | NF-09 | `AdminActionsTest` memeriksa `verified_by` dan perubahan status                    | Lulus  |
-| NF-10 | Indeks DB dikonfirmasi: `users_role_index`, `tournaments_status_index`, `tournaments_format_index`, `registrations_status_index`, unik `tournament_id+team_id`, `team_id+mlbb_id` | Lulus  |
+| NF-10 | Filter repositori dan pagination dikonfirmasi; keunikan `tournament_id+team_id` dan `team_id+mlbb_id` divalidasi di repositori Firestore | Lulus  |
 
 ### 7.3 Aturan Bisnis (termasuk test negatif)
 
@@ -313,8 +324,8 @@ tanpa pengujian akan terlihat “berhasil” dari sisi UI tetapi tidak tersimpan
    melewati pemeriksaan CSRF secara bawaan.
 2. Jalankan uji lintas peramban (Chrome dan Firefox) serta audit aksesibilitas
    otomatis sebelum rilis publik.
-3. Uji konkurensi persetujuan pendaftaran pada database produksi untuk memastikan
-   kunci dan transaksi berperilaku sesuai MySQL.
+3. Uji konkurensi persetujuan pendaftaran pada lingkungan Firestore untuk
+   memastikan pemeriksaan kuota di service tetap konsisten tanpa transaksi SQL.
 4. Lengkapi bracket ganda dan fase grup jika kebutuhan berkembang.
 
 ## 12. Lampiran
@@ -344,5 +355,41 @@ php artisan test --compact
 php artisan test --compact tests/Feature/AdminActionsTest.php
 vendor/bin/pint --dirty --format agent
 npm run build
-php artisan migrate:fresh --seed --no-interaction
+php artisan db:seed --no-interaction
 ```
+
+Data seed ditulis ke Firestore; test sendiri memakai `InMemoryRepository` dan
+tidak memerlukan migrasi SQL maupun kredensial Firebase.
+
+## 13. Verifikasi Migrasi Firestore
+
+Pada 26 Nov 2026 seluruh suite dijalankan ulang setelah Firestore menjadi
+satu-satunya basis data domain. Baseline terverifikasi yang dipakai untuk
+dokumentasi ini:
+
+```text
+php artisan test --compact                  -> 119 lulus, 407 assertion, 11.066 ms (11,066 detik)
+php artisan test --compact --bail           -> 119 lulus, 407 assertion, 11.610 ms (11,610 detik)
+vendor/bin/pint --dirty --format agent      -> lulus
+npm run types:check                         -> tanpa error TypeScript
+npm run build                               -> berhasil, build klien 7,50 s
+npm run build:ssr                           -> berhasil, klien 7,08 s dan SSR 4,97 s
+```
+
+Perubahan yang diverifikasi: model tetap turun dari Eloquent melalui
+`FirestoreModel`; `FirestoreQueryBuilder` dan `FirestoreBelongsToMany` memakai
+`DataRepository`; test menggunakan `InMemoryRepository` dan tidak menyentuh SQL;
+helper `assertDatabase*` membaca koleksi fake; `DB::transaction` dan
+`lockForUpdate` sudah dihapus dari service. Autentikasi Fortify tetap aktif
+termasuk 2FA, verifikasi email, dan reset kata sandi memakai *cache*; passkeys
+dinonaktifkan karena `PasskeyUser` memerlukan relasi Eloquent `HasMany`. Tidak
+ada verifikasi produksi, URL publik, atau uji peramban nyata yang ditambahkan
+pada pembaruan ini.
+
+Pemeriksaan langsung ke proyek Firestore memakai `php artisan tinker` juga
+dilakukan: satu dokumen sementara di koleksi `smoke_tests` berhasil dibuat,
+dibaca, diperbarui, dan dihapus dengan `id` numerik yang terjaga. Seeder
+Firestore menghasilkan 10 pengguna, 8 tim, 40 anggota tim, 5 turnamen,
+21 pendaftaran, 10 pertandingan, dan 3 pengumuman; ketiga akun demo
+(`admin@`, `kapten@`, `anggota@battlearena.test`) valid dengan kata sandi
+`password` melalui `FirestoreUserProvider`.

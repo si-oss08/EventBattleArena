@@ -9,6 +9,13 @@
 | Penyusun      | Tim BattleArena                                                     |
 | Referensi     | `docs/01_Analisis_Kebutuhan/analisis-kebutuhan.md`, `DESIGN.md`      |
 
+> **Catatan pembaruan 26 Nov 2026:** Firestore adalah satu-satunya basis data
+> untuk data domain. Bagian yang masih menyebut tabel, *foreign key*, *unique
+> index*, transaksi SQL, atau MySQL adalah rancangan SQL awal yang kini menjadi
+> artefak historis; implementasinya memakai `FirestoreModel`, `DataRepository`,
+> dan repositori `InMemoryRepository` pada test. Detail verifikasi ada di dokumen
+> 04, 05, dan 06.
+
 ## 1. Pendahuluan
 
 ### 1.1 Tujuan Dokumen
@@ -23,9 +30,9 @@ skema basis data, proses bisnis, antarmuka, keamanan, dan deployment.
 | ----------- | ------------------------------------------------------------------------------------------------ |
 | Arsitektur  | Monolitik modular Laravel, Inertia.js, Vue 3, server-driven routing                              |
 | Modul       | Autentikasi, katalog turnamen, tim dan roster, pendaftaran, verifikasi, bracket, jadwal, hasil, klasemen, laporan |
-| Basis data  | 7 tabel domain: users, teams, team_members, tournaments, registrations, matches, announcements     |
+| Basis data  | 7 koleksi Firestore: users, teams, team_members, tournaments, registrations, matches, announcements (migrasi SQL historis) |
 | Antarmuka   | 24 halaman publik, peserta, dan admin; responsif 375–1280 px                                     |
-| Keamanan    | Sesi, RBAC middleware, policy, Form Request, CSRF, unique index                                  |
+| Keamanan    | Sesi, RBAC middleware, policy, Form Request, CSRF, validasi repositori                            |
 | Deployment  | Laravel Herd lokal + Laravel Cloud (belum dideploy)                                              |
 
 Tidak dirancang: API publik terpisah, aplikasi mobile, payment gateway, login
@@ -50,7 +57,7 @@ tanpa API terpisah. Alasan:
 1. Satu basis kode dan satu deployment untuk seluruh peran.
 2. Otorisasi dan aturan bisnis tetap di server sehingga tidak dapat dilewati.
 3. Navigasi terasa cepat tanpa membangun REST API dan token management.
-4. Lebih mudah diuji dengan feature test HTTP dan database.
+4. Lebih mudah diuji dengan feature test HTTP memakai repositori dalam memori.
 
 ### 2.2 Diagram Arsitektur
 
@@ -61,8 +68,9 @@ flowchart LR
     M --> C[Controller]
     C --> F[Form Request + Policy]
     F --> S[Service Domain]
-    S --> E[Eloquent Model]
-    E --> D[(Basis Data Relasional)]
+    S --> E[FirestoreModel / FirestoreQueryBuilder]
+    E --> R[DataRepository: FirestoreRepository]
+    R --> D[(Firestore Admin SDK)]
     C --> P[Inertia Props]
     P --> V[Vue Page + Layout]
     V --> B
@@ -79,8 +87,10 @@ flowchart LR
 | Controller admin        | `app/Http/Controllers/Admin`             | Turnamen, verifikasi, bracket, pertandingan, laporan   |
 | Form Request            | `app/Http/Requests`                      | Validasi seluruh aksi tulis dengan pesan Indonesia     |
 | Service domain          | `app/Services`                           | Pendaftaran, bracket, skor, klasemen, laporan          |
+| Abstraksi data          | `app/Services/DataRepository.php`        | Kontrak repositori untuk Firestore dan test            |
+| Repositori              | `app/Services/FirestoreRepository.php`, `InMemoryRepository.php` | Tulis/baca dokumen Firestore; fake test dalam memori |
 | Policy                  | `app/Policies`                           | Kepemilikan tim dan pendaftaran                        |
-| Model + enum            | `app/Models`, `app/Enums`                | Relasi, cast, scope, label status                      |
+| Model + enum            | `app/Models`, `app/Enums`                | `FirestoreModel` (turunan Eloquent), relasi, cast, scope, label status |
 | Halaman Inertia         | `resources/js/pages`                     | Tampilan per peran                                     |
 | Layout dan komponen     | `resources/js/layouts`, `components`     | Public layout, app sidebar, kartu, badge, bracket      |
 | Token desain            | `resources/css/app.css`, `DESIGN.md`     | Warna, tipografi, komponen Neon Arena                  |
@@ -92,7 +102,7 @@ Contoh membuka `GET /turnamen/{slug}/bracket`:
 1. `routes/web.php` mencocokkan rute `tournaments.bracket`.
 2. Middleware `web` menjalankan sesi, CSRF, dan `HandleInertiaRequests`.
 3. `TournamentController@bracket` memuat turnamen via route model binding slug.
-4. Controller memuat pertandingan dan tim dengan eager loading.
+4. Controller memuat pertandingan dan tim melalui repositori (`FirestoreQueryBuilder`).
 5. `Inertia::render('public/Tournaments/Bracket', [...])` mengirim props.
 6. `resources/js/app.ts` memilih layout publik dan memuat komponen Vue.
 7. Vue merender bracket; respons pertama menyertakan data di atribut `data-page`.
@@ -107,7 +117,7 @@ Contoh membuka `GET /turnamen/{slug}/bracket`:
 | Vue          | 3.5                                        |
 | Tailwind CSS | 4.x                                        |
 | Chart.js     | 4.x                                        |
-| Basis data   | SQLite lokal/pengujian, MySQL produksi     |
+| Basis data   | Firebase Firestore (Admin SDK 7.3.0), server-side saja |
 | Node         | 20+                                        |
 | Lokal        | Laravel Herd `http://battlearena.test`     |
 
@@ -210,19 +220,23 @@ Fortify. Rute profil dan keamanan disediakan starter kit pada `routes/settings.p
 | Admin     | Dasbor, Turnamen, Verifikasi, Pengguna, Pengumuman, Laporan, Profil                                     |
 | Admin per turnamen | Bracket, Jadwal & Hasil, Pemenang, Export CSV                                                  |
 
-## 4. Rancangan Basis Data
+## 4. Rancangan Data
+
+Struktur di bagian 4.2–4.5 berasal dari rancangan SQL awal dan dipertahankan
+sebagai artefak historis. Implementasi sekarang memakai tujuh koleksi Firestore
+dengan nama dan field yang sama; `id` numerik tetap disimpan pada dokumen untuk
+kompatibilitas Vue/TypeScript.
 
 ### 4.1 Prinsip Perancangan
 
-1. Nama tabel plural snake_case dan foreign key `{singular}_id`.
-2. Semua tabel memakai `timestamps()` dan primary key auto increment.
-3. Foreign key memakai `constrained()` dengan `cascadeOnDelete` untuk data anak
-   yang tidak bermakna tanpa induk, dan `nullOnDelete`/`restrictOnDelete` untuk
-   riwayat yang harus dipertahankan.
-4. Unique index menjaga kunci bisnis: email, slug, `captain_id`,
-   `team_id + mlbb_id`, dan `tournament_id + team_id`.
+1. Nama koleksi plural snake_case dan field relasi `{singular}_id`.
+2. Setiap dokumen memiliki `id` numerik, `created_at`, dan `updated_at`.
+3. Relasi antar dokumen dikelola melalui `FirestoreModel` dan
+   `FirestoreBelongsToMany`; tidak ada *foreign key* fisik Firestore.
+4. Kunci bisnis (email, slug, `captain_id`, `team_id + mlbb_id`,
+   `tournament_id + team_id`) divalidasi di service dan repositori.
 5. Status memakai enum string, bukan angka magis.
-6. Index ditambahkan pada kolom filter: status, format, tanggal, jadwal.
+6. Filter status, format, tanggal, dan jadwal dilakukan di repositori.
 
 ### 4.2 Relasi Antar Entitas
 
@@ -306,7 +320,7 @@ erDiagram
     }
 ```
 
-### 4.3 Spesifikasi Tabel
+### 4.3 Spesifikasi Field Koleksi (mengikuti rancangan tabel historis)
 
 #### `users`
 
@@ -467,16 +481,16 @@ yang mengakses area terproteksi diarahkan ke `login`. Peran salah mendapat 403.
 ### 5.2 Pendaftaran Tim
 
 `TeamService::createForCaptain()` membuat tim dan mengubah peran akun menjadi
-`kapten` dalam satu transaksi. `RegistrationService::register()` memeriksa:
+`kapten` dalam satu alur service. `RegistrationService::register()` memeriksa:
 status turnamen, tanggal, duplikasi, kuota, dan jumlah anggota minimal 5. Jika
 gagal, melempar `ValidationException`; jika berhasil, menyimpan status `pending`.
 
 ### 5.3 Verifikasi Pendaftaran
 
-`RegistrationService::approve()` mengunci pendaftaran, menghitung jumlah
-`approved` dalam transaksi, menolak jika kuota penuh, lalu menyimpan
+`RegistrationService::approve()` memeriksa status pendaftaran, menghitung ulang
+jumlah `approved` melalui repositori, menolak jika kuota penuh, lalu menyimpan
 `approved`, `verified_by`, dan `verified_at`. `reject()` menyimpan `rejected`
-dan catatan.
+dan catatan. Tidak ada `DB::transaction` maupun `lockForUpdate`.
 
 ### 5.4 Bracket dan Jadwal
 
@@ -497,12 +511,12 @@ ditandai `completed` dan juara ditampilkan.
 
 | BR    | Aturan ringkas                              | Ditegakkan di                                   | Konsekuensi                          |
 | ----- | ------------------------------------------- | ----------------------------------------------- | ------------------------------------ |
-| BR-01 | Email unik                                  | Unique index, `ProfileValidationRules`          | Pesan validasi email                |
-| BR-02 | Satu tim per kapten                         | Unique index `captain_id`, `StoreTeamRequest`   | Validasi "sudah memiliki tim"       |
-| BR-03 | ID MLBB unik per tim                        | Unique index, Form Request anggota              | Validasi ID MLBB                    |
-| BR-04 | Satu pendaftaran per tim/turnamen           | Unique index, `RegistrationService`             | Validasi duplikasi                  |
+| BR-01 | Email unik                                  | Repositori, `ProfileValidationRules`            | Pesan validasi email                |
+| BR-02 | Satu tim per kapten                         | Repositori `captain_id`, `StoreTeamRequest`     | Validasi "sudah memiliki tim"       |
+| BR-03 | ID MLBB unik per tim                        | Repositori, Form Request anggota                | Validasi ID MLBB                    |
+| BR-04 | Satu pendaftaran per tim/turnamen           | Repositori, `RegistrationService`               | Validasi duplikasi                  |
 | BR-05 | Pendaftaran hanya saat dibuka               | `RegistrationService`, Form Request             | Validasi status/tanggal             |
-| BR-06 | Kuota dihormati                             | `RegistrationService` dalam transaksi           | Validasi kuota penuh                |
+| BR-06 | Kuota dihormati                             | `RegistrationService` (tanpa transaksi SQL)     | Validasi kuota penuh                |
 | BR-07 | Minimal 5 anggota                           | `RegistrationService`                           | Validasi komposisi                  |
 | BR-08 | Hanya kapten pemilik                       | `TeamPolicy`, `RegistrationPolicy`              | 403                                 |
 | BR-09 | Transisi status pendaftaran                 | Enum + service                                  | 422/403                             |
@@ -510,7 +524,7 @@ ditandai `completed` dan juara ditampilkan.
 | BR-11 | Skor admin, non-negatif, pemenang dari skor | `UpdateMatchScoreRequest`, `MatchService`       | Validasi                            |
 | BR-12 | Tidak boleh seri pada eliminasi             | `UpdateMatchScoreRequest`                       | Validasi                            |
 | BR-13 | Jadwal dalam rentang turnamen               | `UpdateMatchScheduleRequest`                    | Validasi                            |
-| BR-14 | Turnamen selesai terkunci                   | Policy/controller, FK restrict                  | 403/validasi                        |
+| BR-14 | Turnamen selesai terkunci                   | Policy/controller, validasi service             | 403/validasi                        |
 | BR-15 | Peran hanya diubah admin, admin tidak self-delete | `Admin\UserController`, Form Request       | 403/validasi                        |
 
 ## 6. Rancangan Antarmuka
@@ -582,12 +596,12 @@ Komponen Vue yang dibuat: `PublicLayout`, `StatCard`, `StatusBadge`, `EmptyState
 
 | Lapisan         | Implementasi                                   | Yang dilindungi             |
 | --------------- | ---------------------------------------------- | --------------------------- |
-| Autentikasi     | Sesi Laravel Fortify, regenerasi sesi          | Akun dan sesi               |
+| Autentikasi     | Sesi Laravel Fortify, regenerasi sesi; passkeys dinonaktifkan | Akun dan sesi               |
 | Otorisasi peran | Middleware `role:admin` / `role:kapten,anggota` | Area per peran              |
 | Kepemilikan     | `TeamPolicy`, `RegistrationPolicy`             | Data tim dan pendaftaran    |
 | Validasi        | Form Request dengan pesan Indonesia            | Input pengguna              |
 | CSRF            | Middleware web                                 | Form dan aksi tulis         |
-| Upload          | Validasi mime/ukuran, nama acak, disk publik   | Logo tim                    |
+| Upload          | Validasi mime/ukuran, nama acak, disk `public` Laravel (bukan Firebase Storage) | Logo tim |
 | Mass assignment | `#[Fillable]` eksplisit                        | Model                       |
 | Rate limit      | Fortify limiter login 5/menit                  | Brute force                 |
 
@@ -595,7 +609,9 @@ Risiko dan mitigasi:
 
 - **IDOR:** route model binding + policy kepemilikan; kapten lain mendapat 403.
 - **XSS:** Vue meng-escape interpolasi; tidak ada `v-html` untuk input pengguna.
-- **SQL injection:** Eloquent/query builder dengan binding.
+- **Akses data langsung:** peramban tidak memegang kredensial Firebase; semua
+  operasi Firestore melewati Admin SDK di server. Token reset kata sandi
+  disimpan pada *cache* Laravel, bukan tabel SQL.
 - **Eskalasi peran:** peran tidak pernah diambil dari input registrasi/profil;
   hanya admin yang dapat mengubah peran.
 - **Upload berbahaya:** validasi gambar, ukuran maksimum 2 MB, nama acak.
@@ -607,30 +623,33 @@ Risiko dan mitigasi:
 
 Laravel Herd menyajikan `http://battlearena.test` dari folder proyek. Vite
 menangani aset saat pengembangan (`npm run dev`) atau build produksi
-(`npm run build`). Basis data SQLite berada di `database/database.sqlite`.
+(`npm run build`). Data domain berada di proyek Firestore yang diakses lewat
+kredensial Admin SDK; `DB_CONNECTION=sqlite` hanya dummy grammar Eloquent.
 
 ### 8.2 Topologi Produksi
 
-Laravel Cloud dengan aplikasi PHP 8.4, database MySQL terkelola, object storage
-untuk logo, dan worker opsional. Alternatif: VPS/shared hosting dengan document
-root `public/`.
+Laravel Cloud dengan aplikasi PHP 8.4 yang terhubung ke Firestore melalui
+kredensial Admin SDK, disk `public` Laravel untuk logo, dan worker opsional.
+Alternatif: VPS/shared hosting dengan document root `public/`. Firebase Hosting
+hanya dapat melayani aset statis dan tidak menjalankan aplikasi Laravel.
 
 ### 8.3 Kebutuhan Deployment
 
 | Kebutuhan    | Nilai / tindakan                                                   |
 | ------------ | ------------------------------------------------------------------ |
 | Environment  | `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://...`      |
-| Basis data   | MySQL, migrasi `--force`, seeder hanya untuk demo                  |
+| Firestore    | `FIREBASE_PROJECT`, `FIREBASE_CREDENTIALS` (berkas akun layanan di server) |
+| Basis data   | Kredensial Firestore Admin SDK; migrasi SQL tidak dijalankan, seeder hanya untuk demo |
 | Aset         | `npm ci && npm run build`                                          |
-| Storage      | `php artisan storage:link`, pertimbangkan object storage           |
+| Storage      | `php artisan storage:link` untuk disk `public` Laravel             |
 | Cache        | `php artisan optimize` (config, route, view)                       |
 | Queue/cron   | Belum wajib; aktifkan jika notifikasi asinkron ditambahkan         |
-| Backup       | Backup harian database dan storage                                 |
+| Backup       | Backup harian koleksi Firestore dan storage                        |
 | Keamanan     | HTTPS, `APP_KEY` baru, ganti kata sandi demo                       |
 
 ## 9. Keterlacakan ke Analisis Kebutuhan
 
-| F    | Modul               | Rute                                            | Tabel                        | Test yang direncanakan              |
+| F    | Modul               | Rute                                            | Koleksi Firestore            | Test yang direncanakan              |
 | ---- | ------------------- | ----------------------------------------------- | ---------------------------- | ----------------------------------- |
 | F-01 | Autentikasi         | `register`                                      | users                        | AuthenticationTest                  |
 | F-02 | Autentikasi         | `login`, `logout`, `dashboard`                  | users                        | AuthenticationTest                  |

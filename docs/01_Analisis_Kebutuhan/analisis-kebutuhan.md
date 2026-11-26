@@ -9,6 +9,12 @@
 | Penyusun      | Tim BattleArena                                                    |
 | Referensi     | `prompts/referensi/standar-proyek.md`, `prompts/orkestrator.md`     |
 
+> **Catatan pembaruan 26 Nov 2026:** dokumen ini mempertahankan ID F-xx, NF-xx,
+> dan BR-xx serta isi analisis aslinya. Penyebutan migrasi, *foreign key*,
+> *unique index*, dan transaksi di bawah adalah rancangan awal; setelah migrasi
+> Firestore, aturan tersebut ditegakkan oleh service dan lapisan repositori,
+> bukan oleh skema SQL. Firestore adalah satu-satunya basis data domain.
+
 ## 1. Pendahuluan
 
 ### 1.1 Latar Belakang
@@ -79,9 +85,11 @@ Indonesia dan dapat diakses dari peramban desktop maupun ponsel.
 
 BattleArena adalah aplikasi web monolitik berbasis Laravel 13, Inertia.js,
 Vue 3, dan Tailwind CSS 4. Halaman publik dirender sebagai SPA Inertia dengan
-dukungan server-side routing, autentikasi sesi Laravel Fortify, dan basis data
-relasional. Grafik dasbor memakai Chart.js. Seluruh antarmuka berbahasa
-Indonesia, mata uang Rupiah, dan zona waktu Asia/Jakarta.
+dukungan server-side routing dan autentikasi sesi Laravel Fortify. Data domain
+disimpan di Firebase Firestore yang diakses hanya dari server melalui Admin SDK
+`kreait/laravel-firebase`; peramban tidak mengakses Firebase langsung. Grafik
+dasbor memakai Chart.js. Seluruh antarmuka berbahasa Indonesia, mata uang
+Rupiah, dan zona waktu Asia/Jakarta.
 
 ### 1.7 Pernyataan Kebutuhan (SRS)
 
@@ -106,7 +114,8 @@ Pembatasan diterapkan berlapis:
 2. Middleware `role` memisahkan area `admin` dan `peserta`.
 3. Policy memeriksa kepemilikan tim dan pendaftaran.
 4. Form Request memvalidasi seluruh input tulis.
-5. Unique index menjaga kunci bisnis pada lapisan basis data.
+5. Kunci bisnis (email, slug, kapten, ID MLBB, pasangan turnamen+tim) dijaga
+   oleh validasi Form Request dan service melalui repositori Firestore.
 
 ## 3. Kebutuhan Fungsional
 
@@ -173,23 +182,23 @@ Pembatasan diterapkan berlapis:
 | NF-02 | Keamanan        | Kata sandi ter-hash, CSRF aktif, RBAC berlapis, validasi, dan otorisasi kepemilikan.   | Test 403, inspeksi hash, uji form tanpa token.                         |
 | NF-03 | Usability       | Alur inti pendaftaran tim selesai maksimal lima langkah dengan pesan jelas.           | UAT kapten dan hitung langkah.                                         |
 | NF-04 | Kompatibilitas  | Berjalan di Chrome, Firefox, dan Edge terbaru; responsif 375–1280 px.                 | Screenshot pada 375/768/1280 dan uji lintas peramban.                  |
-| NF-05 | Reliabilitas    | Operasi multi-tabel memakai transaksi; kegagalan tidak meninggalkan data separuh.      | Test transaksi pendaftaran dan verifikasi.                             |
+| NF-05 | Reliabilitas    | Operasi multi-koleksi divalidasi penuh di service sebelum menulis; kegagalan tidak meninggalkan data separuh. | Test penolakan pendaftaran dan verifikasi tanpa data separuh. |
 | NF-06 | Maintainability | Struktur MVC + service, test otomatis, dan Pint bersih.                               | `php artisan test`, `vendor/bin/pint --dirty`.                         |
 | NF-07 | Aksesibilitas   | Kontras AA, label form, focus ring, navigasi keyboard, target sentuh 44 px.            | Audit manual dan screenshot fokus.                                     |
 | NF-08 | Lokalisasi      | Antarmuka Bahasa Indonesia, Rupiah tanpa desimal, tanggal `d M Y`, zona Asia/Jakarta. | Inspeksi halaman dan data seed.                                        |
 | NF-09 | Auditabilitas   | Pendaftaran menyimpan verifikator dan waktu verifikasi.                               | Periksa kolom `verified_by` dan `verified_at` setelah aksi admin.       |
-| NF-10 | Skalabilitas    | Index pada kolom filter dan eager loading pada halaman daftar.                        | Inspeksi skema dan jumlah query daftar.                                |
+| NF-10 | Skalabilitas    | Query Firestore difilter di repositori dan halaman daftar memakai pagination.          | Inspeksi query repositori dan jumlah data per halaman.                  |
 
 ## 5. Aturan Bisnis
 
 | ID    | Aturan                                                                                                     | Alasan                                                | Modul penegak                               |
 | ----- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------- |
-| BR-01 | Email akun unik.                                                                                           | Mencegah akun ganda.                                  | Unique index, Form Request                  |
-| BR-02 | Satu kapten hanya boleh memiliki satu tim.                                                                 | Menjaga kepemilikan dan kejelasan data.               | Form Request, unique index `captain_id`     |
-| BR-03 | ID MLBB unik dalam satu tim.                                                                               | Mencegah pemain ganda dalam roster.                   | Unique index `team_id + mlbb_id`            |
-| BR-04 | Satu tim hanya boleh memiliki satu pendaftaran pada turnamen yang sama.                                    | Mencegah pendaftaran ganda.                           | Unique index `tournament_id + team_id`      |
+| BR-01 | Email akun unik.                                                                                           | Mencegah akun ganda.                                  | Validasi repositori, Form Request           |
+| BR-02 | Satu kapten hanya boleh memiliki satu tim.                                                                 | Menjaga kepemilikan dan kejelasan data.               | Form Request, validasi repositori `captain_id` |
+| BR-03 | ID MLBB unik dalam satu tim.                                                                               | Mencegah pemain ganda dalam roster.                   | Validasi repositori `team_id + mlbb_id`     |
+| BR-04 | Satu tim hanya boleh memiliki satu pendaftaran pada turnamen yang sama.                                    | Mencegah pendaftaran ganda.                           | Validasi repositori `tournament_id + team_id` |
 | BR-05 | Pendaftaran hanya dibuka saat status turnamen `Pendaftaran` dan tanggal berada dalam rentang pendaftaran.  | Menjaga urutan operasional turnamen.                  | Form Request, service pendaftaran           |
-| BR-06 | Pendaftaran ditolak jika jumlah tim disetujui sudah mencapai kuota.                                        | Menjaga kapasitas turnamen.                           | Service verifikasi, transaksi               |
+| BR-06 | Pendaftaran ditolak jika jumlah tim disetujui sudah mencapai kuota.                                        | Menjaga kapasitas turnamen.                           | Service verifikasi (tanpa transaksi SQL)    |
 | BR-07 | Tim harus memiliki minimal 5 anggota (termasuk kapten) untuk mendaftar.                                    | Menjamin komposisi pertandingan MLBB.                 | Form Request, service pendaftaran           |
 | BR-08 | Hanya kapten pemilik tim yang boleh mengubah tim, roster, dan pendaftaran.                                 | Mencegah IDOR dan perubahan oleh pihak lain.          | Policy, middleware peran                    |
 | BR-09 | Status pendaftaran hanya berpindah dari `Menunggu` ke `Disetujui` atau `Ditolak`; keputusan bersifat final. | Menjaga konsistensi status dan audit.                 | Enum, service, policy                       |
@@ -197,7 +206,7 @@ Pembatasan diterapkan berlapis:
 | BR-11 | Skor hanya diinput administrator, bilangan bulat non-negatif; pemenang dihitung dari skor.                 | Mencegah manipulasi hasil oleh peserta.               | Form Request, service pertandingan          |
 | BR-12 | Pertandingan eliminasi tidak boleh berakhir seri.                                                          | Format eliminasi membutuhkan pemenang.                | Form Request skor                           |
 | BR-13 | Jadwal pertandingan harus berada dalam rentang tanggal turnamen.                                           | Menjaga kalender turnamen.                            | Form Request jadwal                         |
-| BR-14 | Turnamen `Selesai` tidak dapat diubah bracket atau skornya; turnamen/tim dengan pertandingan tidak dapat dihapus. | Menjaga integritas riwayat.                           | Policy, controller, FK restrict             |
+| BR-14 | Turnamen `Selesai` tidak dapat diubah bracket atau skornya; turnamen/tim dengan pertandingan tidak dapat dihapus. | Menjaga integritas riwayat.                           | Policy, controller, validasi service        |
 | BR-15 | Peran hanya dapat diubah administrator; pengguna tidak dapat menaikkan peran sendiri dan admin tidak dapat menghapus akunnya sendiri. | Mencegah eskalasi hak akses dan kehilangan akun admin. | Form Request, controller pengguna, policy    |
 
 ## 6. Entitas Data dan Relasi
@@ -211,6 +220,10 @@ Pembatasan diterapkan berlapis:
 | `Registration` | Pendaftaran tim pada turnamen            | status, note, verified_by, verified_at                                     | n Registration → 1 Tournament; n Registration → 1 Team                         | tournament_id + team_id       |
 | `Match`        | Pertandingan pada bracket/jadwal         | round, match_number, scores, status, scheduled_at, winner_team_id           | n Match → 1 Tournament; 1 Match → 0..2 Team                                    | tournament_id + round + nomor |
 | `Announcement` | Pengumuman umum atau khusus turnamen     | title, body, published_at, tournament_id                                   | 0..1 Announcement → 1 Tournament                                               | —                             |
+
+Kolom **Kunci unik** di atas adalah kunci bisnis; pada Firestore kunci tersebut
+dijaga oleh service dan repositori, bukan oleh constraint skema SQL. Field `id`
+numerik tetap disimpan pada dokumen agar komponen Vue/TypeScript tidak berubah.
 
 ## 7. Alur Proses Utama
 
@@ -230,7 +243,7 @@ Pembatasan diterapkan berlapis:
 
 1. Kapten membuka **Buat Tim**, mengisi nama, kota, deskripsi, dan logo.
 2. Sistem membuat tim, menetapkan kapten sebagai pemilik, dan menaikkan peran
-   akun menjadi `kapten` dalam satu transaksi.
+   akun menjadi `kapten` dalam satu alur service.
 3. Kapten menambah minimal empat anggota lain melalui **Kelola Anggota**.
 4. Kapten membuka **Daftar Turnamen**, memilih turnamen berstatus `Pendaftaran`,
    lalu mengirim pendaftaran tim.
@@ -243,8 +256,8 @@ Pembatasan diterapkan berlapis:
 ### 7.3 Administrator Memverifikasi dan Menjalankan Turnamen
 
 1. Administrator membuka **Verifikasi Pendaftaran** dan memeriksa roster tim.
-2. Administrator menyetujui pendaftaran; sistem memeriksa kuota dalam transaksi
-   dan mencatat verifikator serta waktu verifikasi.
+2. Administrator menyetujui pendaftaran; sistem memeriksa kuota kembali di
+   service dan mencatat verifikator serta waktu verifikasi.
 3. Setelah pendaftaran ditutup, administrator mengubah status turnamen menjadi
    `Berlangsung` dan menekan **Buat Bracket**.
 4. Sistem menyusun bracket dari tim disetujui, membuat pertandingan babak
@@ -299,12 +312,15 @@ Pembatasan diterapkan berlapis:
 
 ### 11.1 Asumsi
 
-1. **Basis data:** Deskripsi awal menyebut "Database firebase". Firebase adalah
-   basis data NoSQL yang tidak kompatibel dengan Eloquent, migration, foreign
-   key, dan transaksi relasional yang dibutuhkan bracket serta klasemen. Proyek
-   memakai basis data relasional: SQLite untuk pengembangan lokal dan pengujian,
-   serta MySQL/PostgreSQL untuk produksi. Keputusan ini dicatat sebagai
-   penyimpangan sadar.
+1. **Basis data:** Sesuai deskripsi awal, Firebase Firestore adalah satu-satunya
+   basis data untuk data domain, diakses dari server melalui Admin SDK
+   `kreait/laravel-firebase` 7.3.0; peramban tidak mengakses Firebase langsung.
+   Model tetap turun dari Eloquent melalui `App\Models\FirestoreModel` dengan
+   abstraksi `DataRepository` (`FirestoreRepository` / `InMemoryRepository`),
+   sehingga factory, cast, relasi, *route binding*, dan test tetap berfungsi.
+   Migrasi SQL tersisa hanya sebagai artefak desain historis. Token reset kata
+   sandi memakai *cache* Laravel, dan kunci akses dinonaktifkan karena
+   `PasskeyUser` Fortify memerlukan relasi Eloquent `HasMany`.
 2. **Kerangka antarmuka:** Repositori awal adalah starter kit Laravel + Inertia +
    Vue 3 + Tailwind CSS 4. Proyek mengikuti stack tersebut, bukan Blade, agar
    tidak mencampur dua pendekatan dalam satu aplikasi.

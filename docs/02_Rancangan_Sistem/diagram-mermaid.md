@@ -201,7 +201,12 @@ flowchart LR
 
 ## 5. UML Class Diagram
 
-Class diagram memetakan model Eloquent, enum, dan service utama.
+Class diagram memetakan model, enum, dan service utama. Model tetap turun dari
+`Illuminate\Database\Eloquent\Model` melalui `App\Models\FirestoreModel`, tetapi
+pembacaan dan penulisan data dijalankan oleh `DataRepository` /
+`FirestoreRepository` ke Firestore, bukan ke basis data relasional. Relasi
+`HasMany` dan `BelongsToMany` di diagram memakai implementasi yang kompatibel
+dengan repositori (`FirestoreBelongsToMany`).
 
 ```mermaid
 classDiagram
@@ -372,7 +377,8 @@ flowchart TD
 
 ## Catatan Validasi
 
-- Seluruh aktor dan entitas konsisten dengan dokumen 01 dan 02.
+- Seluruh aktor dan entitas konsisten dengan dokumen 01 dan 02; nama entitas
+  pada ERD dan class diagram tetap dipakai sebagai nama koleksi Firestore.
 - Diagram tidak memuat node yatim.
 - Format Mermaid divalidasi secara manual terhadap sintaks `flowchart`, `erDiagram`,
   dan `classDiagram`.

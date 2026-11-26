@@ -6,7 +6,6 @@ use App\Enums\RegistrationStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
@@ -22,9 +21,16 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $updated_at
  */
 #[Fillable(['tournament_id', 'team_id', 'status', 'note', 'verified_by', 'verified_at'])]
-class Registration extends Model
+class Registration extends FirestoreModel
 {
     use HasFactory;
+
+    /**
+     * @var array<string, string>
+     */
+    protected $attributes = [
+        'status' => RegistrationStatus::Pending->value,
+    ];
 
     /**
      * @var array<int, string>

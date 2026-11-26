@@ -9,7 +9,6 @@ use App\Models\GameMatch;
 use App\Models\Team;
 use App\Models\Tournament;
 use Illuminate\Support\Collection;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class BracketService
@@ -38,15 +37,13 @@ class BracketService
             ]);
         }
 
-        DB::transaction(function () use ($tournament, $teams): void {
-            if ($tournament->format === TournamentFormat::RoundRobin) {
-                $this->generateRoundRobin($tournament, $teams);
+        if ($tournament->format === TournamentFormat::RoundRobin) {
+            $this->generateRoundRobin($tournament, $teams);
 
-                return;
-            }
+            return;
+        }
 
-            $this->generateElimination($tournament, $teams);
-        });
+        $this->generateElimination($tournament, $teams);
     }
 
     /**

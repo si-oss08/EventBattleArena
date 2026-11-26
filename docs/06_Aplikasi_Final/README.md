@@ -4,7 +4,7 @@
 | ------------- | ------------------------------------------------------------- |
 | Proyek        | BattleArena                                                   |
 | Versi dokumen | 1.0                                                           |
-| Tanggal       | 25 Nov 2026                                                   |
+| Tanggal       | 25 Nov 2026; diperbarui 26 Nov 2026                           |
 | Status        | **Belum dideploy**                                            |
 | Penyusun      | Tim BattleArena                                               |
 | Referensi     | `prompts/06-aplikasi-final.md`, dokumen 02, 04, dan 05         |
@@ -16,12 +16,13 @@
 | Status          | Belum dideploy                                               |
 | URL lokal       | `http://battlearena.test/`                                   |
 | URL publik      | Tidak tersedia — kredensial hosting belum diberikan          |
-| Target yang disarankan | Laravel Cloud                                         |
+| Target yang disarankan | Laravel Cloud (aplikasi PHP yang terhubung ke Firestore) |
+| Basis data      | Firebase Firestore (Admin SDK, server-side)                   |
 | Repositori      | lokal: `C:\Users\Ozra Ferdian\Herd\battlearena`               |
 | Branch          | `master`                                                     |
 | HEAD            | `893dcec` (seluruh perubahan masih belum di-commit)           |
 | Versi aplikasi  | 1.0                                                          |
-| Tanggal verifikasi | 25 Nov 2026                                               |
+| Tanggal verifikasi | 25 Nov 2026 (tahap 06); 26 Nov 2026 (migrasi Firestore)    |
 
 Aplikasi berjalan dan terverifikasi secara lokal. Tidak ada URL publik yang
 dibuat atau diklaim, sesuai instruksi tahap 06.
@@ -39,25 +40,25 @@ diganti dan data demo harus dihapus.
 
 ## Verifikasi Lokal
 
-Tabel ini mencatat pemeriksaan pada `http://battlearena.test/`, bukan produksi.
+Tabel ini merangkum bukti otomatis yang dijalankan secara lokal, bukan produksi.
+Pembaruan ini tidak menambahkan verifikasi peramban nyata maupun URL publik;
+tangkapan layar tahap sebelumnya tersimpan sebagai artefak historis di dokumen
+03 dan 05.
 
 | Pemeriksaan                    | Hasil lokal                                                    |
 | ------------------------------ | -------------------------------------------------------------- |
-| Beranda                        | OK — HTTP 200, screenshot `01-beranda.png`                     |
-| Daftar turnamen                | OK — HTTP 200, screenshot `02-daftar-turnamen.png`             |
-| Detail turnamen                | OK — HTTP 200, screenshot `03-detail-turnamen.png`             |
-| Bracket dan klasemen           | OK — HTTP 200, screenshot `04-bracket.png`, `05-klasemen.png`  |
-| Masuk admin                    | OK — screenshot `11-dasbor-admin.png`                          |
-| Masuk kapten                   | OK — screenshot `19-dasbor-peserta.png`                        |
-| Masuk anggota                  | OK — screenshot `25-jadwal-anggota.png`                        |
+| Suite test                     | OK — 119 test, 407 assertion (`php artisan test --compact`)     |
+| Halaman publik                 | OK — test `PublicPagesTest` dan `ExampleTest`                   |
+| Masuk dan pengalihan peran     | OK — test `Auth/AuthenticationTest` dan `DashboardTest`         |
 | Alur pendaftaran tim           | OK — 11 test `TeamRegistrationTest`                            |
 | Input hasil dan juara          | OK — 9 test `BracketAndResultTest`                             |
-| Aset CSS/JS                    | OK — `npm run build` berhasil                                  |
-| Logo tim                       | OK — diuji dengan disk publik palsu pada test                   |
-| Halaman 403/404                | OK — test 403 lintas peran dan screenshot 404                  |
+| Aset CSS/JS                    | OK — `npm run build` dan `npm run build:ssr` berhasil           |
+| TypeScript                     | OK — `npm run types:check` tanpa error                         |
+| Logo tim                       | OK — diuji dengan disk `public` palsu pada test                 |
+| Halaman 403/404                | OK — test 403 lintas peran dan 404 pada `PublicPagesTest`       |
+| Data domain                    | OK — Firestore; test memakai `InMemoryRepository`, tanpa SQL    |
 | HTTPS                          | Belum tersedia (lokal memakai HTTP)                            |
-| Pesan debug di UI              | Tidak ada pada halaman yang diperiksa                          |
-| Konsol browser                 | 3 entri dari injeksi Herd Studio, bukan aplikasi              |
+| Konsol browser                 | Tidak menjadi dasar klaim verifikasi pada pembaruan ini        |
 
 Verifikasi produksi tidak dapat dilakukan karena belum ada hosting, domain,
 atau kredensial.
@@ -69,14 +70,14 @@ atau kredensial.
 | `APP_KEY` dibuat di server               | Perlu dilakukan saat deployment                     |
 | `APP_DEBUG=false`                        | Perlu diatur di lingkungan produksi                 |
 | `APP_ENV=production`                     | Perlu diatur di lingkungan produksi                 |
-| Kredensial database produksi             | Belum tersedia                                      |
+| Kredensial Firebase Admin SDK produksi   | Belum tersedia                                      |
 | Domain dan HTTPS                         | Belum tersedia                                      |
 | Mail/queue/scheduler                     | Tidak dipakai oleh alur inti aplikasi               |
 | Tidak ada secret di repository           | Ya — `.env` tidak ikut repository                   |
 | Kata sandi demo diganti                  | Belum, perlu sebelum publik                         |
 | Rate limit masuk                         | Aktif dan diuji (`Auth/AuthenticationTest`)         |
 | CSRF                                     | Aktif secara struktural; uji manual disarankan      |
-| Backup database                          | Perlu disiapkan penyedia hosting                    |
+| Backup koleksi Firestore                 | Perlu disiapkan sebelum rilis produksi              |
 
 ## Panduan Deployment Laravel Cloud
 
@@ -86,8 +87,9 @@ ada perintah deployment yang dijalankan dalam proyek ini.
 1. Siapkan akun Laravel Cloud dan berikan akses organisasi.
 2. Aktifkan skill `deploying-to-cloud` lalu jalankan `cloud login`.
 3. Buat application baru dari repository dan pilih branch yang akan dirilis.
-4. Buat environment produksi dengan database relasional (MySQL) dan storage
-   publik untuk logo tim.
+4. Buat environment produksi aplikasi PHP yang terhubung ke project Firestore;
+   siapkan kredensial akun layanan Firebase di server dan disk `public` Laravel
+   untuk logo tim. Firebase Hosting tidak menjalankan aplikasi Laravel.
 5. Atur variabel lingkungan:
 
    ```dotenv
@@ -96,17 +98,17 @@ ada perintah deployment yang dijalankan dalam proyek ini.
    APP_URL=https://domain-yang-ditetapkan
    APP_TIMEZONE=Asia/Jakarta
    APP_LOCALE=id
-   DB_CONNECTION=mysql
-   DB_HOST=...
-   DB_PORT=3306
-   DB_DATABASE=...
-   DB_USERNAME=...
-   DB_PASSWORD=...
-   SESSION_DRIVER=database
-   CACHE_STORE=database
-   QUEUE_CONNECTION=database
+   DB_CONNECTION=sqlite
+   FIREBASE_PROJECT=proyek-firestore-anda
+   FIREBASE_CREDENTIALS=storage/app/private/firebase/firebase-service-account.json
+   SESSION_DRIVER=file
+   CACHE_STORE=file
+   QUEUE_CONNECTION=sync
    FILESYSTEM_DISK=public
    ```
+
+   `DB_CONNECTION=sqlite` hanya dummy grammar Eloquent; aplikasi tidak
+   melakukan baca/tulis SQL. Token reset kata sandi memakai `CACHE_STORE`.
 
 6. Generate `APP_KEY` di server dan jangan bagikan nilainya.
 7. Deploy, lalu jalankan perintah rilis:
@@ -115,10 +117,13 @@ ada perintah deployment yang dijalankan dalam proyek ini.
    composer install --no-dev --optimize-autoloader
    npm ci
    npm run build:ssr
-   php artisan migrate --force
    php artisan storage:link
    php artisan optimize
    ```
+
+   Migrasi SQL tidak dijalankan karena bukan basis data aplikasi; data demo
+   dapat diisi dengan `php artisan db:seed --no-interaction` hanya bila
+   disengaja.
 
    Karena `config/inertia.php` mengaktifkan SSR, jalankan
    `php artisan inertia:start-ssr` sebagai proses latar belakang atau aktifkan
@@ -136,23 +141,52 @@ ada perintah deployment yang dijalankan dalam proyek ini.
 
 ## Catatan Basis Data
 
-Spesifikasi awal menyebut Firebase, tetapi aplikasi memakai Eloquent, migrasi,
-foreign key, dan transaksi. Firebase tidak kompatibel dengan kebutuhan tersebut.
-Lokal dan pengujian memakai SQLite; produksi direkomendasikan MySQL. Seluruh
-migrasi sudah ditulis agar kompatibel dengan MySQL.
+Sesuai spesifikasi awal, Firebase Firestore adalah satu-satunya basis data untuk
+data domain, diakses hanya dari server melalui Admin SDK
+`kreait/laravel-firebase` 7.3.0. Peramban tidak pernah mengakses Firebase
+langsung. Model tetap turun dari Eloquent melalui `FirestoreModel` dengan
+abstraksi `DataRepository` (`FirestoreRepository` / `InMemoryRepository`); field
+`id` numerik dipertahankan pada dokumen. Migrasi SQL tersisa hanya sebagai
+artefak desain historis, dan Firebase Storage tidak dipakai — logo tetap pada
+disk `public` Laravel. Autentikasi Fortify tetap aktif dengan 2FA, verifikasi
+email, dan reset kata sandi memakai *cache*; kunci akses dinonaktifkan karena
+`PasskeyUser` Fortify mensyaratkan relasi Eloquent `HasMany`.
+
+## Verifikasi Migrasi Firestore
+
+Verifikasi terakhir pada 26 Nov 2026 (lokal, bukan produksi):
+
+```text
+php artisan test --compact                  -> 119 lulus, 407 assertion, 11.066 ms (11,066 detik)
+php artisan test --compact --bail           -> 119 lulus, 407 assertion, 11.610 ms (11,610 detik)
+vendor/bin/pint --dirty --format agent      -> lulus
+npm run types:check                         -> tanpa error TypeScript
+npm run build                               -> berhasil, build klien 7,50 s
+npm run build:ssr                           -> berhasil, klien 7,08 s dan SSR 4,97 s
+```
+
+Test memakai `InMemoryRepository`, sehingga tidak ada basis data SQL maupun
+proyek Firestore yang disentuh saat pengujian. Splash screen dari
+`public/splash.html` kini di-inline di `resources/views/app.blade.php`
+(`DURATION=2000`, `FADE=300`, elemen `#splash` dihapus dan event `splash:done`
+dipicu). Tidak ada deployment, URL publik, atau verifikasi peramban nyata yang
+dilakukan pada pembaruan ini.
 
 ## Batasan
 
 - Belum ada URL publik dan belum ada verifikasi produksi.
 - Belum ada sertifikat HTTPS dan domain karena kredensial hosting tidak ada.
-- Data demo masih ada di database lokal; harus dibersihkan sebelum publik.
+- Kredensial Firestore produksi belum tersedia; data demo masih ada di Firestore
+  lokal dan harus dibersihkan sebelum publik.
 - Tidak ada pekerjaan latar belakang atau scheduler yang perlu diaktifkan.
-- Pengunggahan logo memakai disk `public`; jika hosting bersifat sementara,
-  pindahkan ke object storage.
+- Pengunggahan logo memakai disk `public` Laravel, bukan Firebase Storage.
+- Kunci akses (passkeys) dinonaktifkan; 2FA, verifikasi email, dan reset kata
+  sandi memakai *cache* tetap tersedia.
 
 ## Langkah Manual yang Masih Diperlukan User
 
-1. Memberikan kredensial Laravel Cloud atau memilih target hosting lain.
+1. Memberikan kredensial Laravel Cloud atau memilih target hosting lain, serta
+   kredensial akun layanan Firebase untuk project Firestore produksi.
 2. Menentukan domain dan mengarahkan DNS.
 3. Mengganti kata sandi tiga akun demo.
 4. Menjalankan langkah 1–11 pada panduan deployment di atas.

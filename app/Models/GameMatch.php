@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
@@ -35,11 +34,19 @@ use Illuminate\Support\Carbon;
     'team2_id', 'team1_score', 'team2_score', 'winner_team_id', 'status',
     'scheduled_at', 'best_of', 'next_match_id', 'notes',
 ])]
-class GameMatch extends Model
+class GameMatch extends FirestoreModel
 {
     use HasFactory;
 
     protected $table = 'matches';
+
+    /**
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'status' => MatchStatus::Scheduled->value,
+        'best_of' => 3,
+    ];
 
     /**
      * @var array<int, string>

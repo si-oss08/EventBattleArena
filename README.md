@@ -26,9 +26,11 @@ memakai Bahasa Indonesia dengan tema gelap “Neon Arena”.
   pendaftaran, pembuatan bracket, jadwal dan skor, penetapan juara, kelola
   pengguna dan peran, pengumuman, serta ekspor laporan CSV.
 - **Akun:** registrasi, masuk, keluar, lupa kata sandi, verifikasi email,
-  konfirmasi kata sandi, autentikasi dua faktor, dan kunci akses.
+  konfirmasi kata sandi, dan autentikasi dua faktor. Kunci akses (passkeys)
+  sengaja dinonaktifkan.
 - **Tampilan:** responsif pada 375 px, 768 px, dan 1280 px; pilihan Terang,
-  Gelap, atau Sistem.
+  Gelap, atau Sistem. Logo BattleArena bermotif jaring dan tanda seru; logo serta
+  tautan Laravel starter kit sudah dihapus.
 
 ## Teknologi
 
@@ -36,19 +38,30 @@ memakai Bahasa Indonesia dengan tema gelap “Neon Arena”.
 | ------------- | ------------------------------------------------------------- |
 | Backend       | PHP 8.4, Laravel 13, Laravel Fortify                          |
 | Frontend      | Inertia.js 3, Vue 3, TypeScript, Tailwind CSS 4, Chart.js     |
-| Basis data    | SQLite (lokal dan uji); migrasi kompatibel dengan MySQL        |
-| Pengujian     | Pest 5, PHPUnit 13                                            |
+| Basis data    | Firebase Firestore — satu-satunya penyimpanan data domain     |
+| Firebase SDK  | `kreait/laravel-firebase` 7.3.0 (Admin SDK, server-side)       |
+| Pengujian     | Pest 5, PHPUnit 13; repositori `InMemoryRepository`            |
 | Build         | Vite, Laravel Wayfinder, Laravel Pint                         |
 | Lingkungan    | Laravel Herd pada `http://battlearena.test/`                  |
 
-> **Catatan penyimpangan:** spesifikasi awal menyebut Firebase. Aplikasi memakai
-> Eloquent dan basis data relasional karena kebutuhan mencakup migrasi,
-> foreign key, dan transaksi.
+> **Catatan basis data:** Firestore adalah satu-satunya basis data aplikasi untuk
+> data domain; peramban tidak pernah mengakses Firebase langsung. Autentikasi
+> tetap memakai Laravel/Fortify, dengan token reset kata sandi pada *cache*
+> Laravel. Model tetap turun dari Eloquent melalui `App\Models\FirestoreModel`
+> agar factory, cast, relasi, *route binding*, dan test tetap berfungsi; akses
+> data melewati abstraksi `DataRepository` (`FirestoreRepository` /
+> `InMemoryRepository`) dan `FirestoreQueryBuilder`. Migrasi SQL tersisa hanya
+> sebagai artefak desain historis. Kunci akses dinonaktifkan karena
+> `PasskeyUser` Fortify mensyaratkan relasi Eloquent `HasMany`; 2FA, verifikasi
+> email, dan reset kata sandi tetap aktif. Upload logo memakai disk `public`
+> Laravel, bukan Firebase Storage. Field `id` numerik dipertahankan pada dokumen
+> Firestore agar Vue/TypeScript tidak berubah.
 
 ## Instalasi Lokal
 
-Prasyarat: PHP 8.4 dengan ekstensi SQLite, Composer, Node.js/npm, dan Laravel
-Herd yang memetakan direktori proyek ke `battlearena.test`.
+Prasyarat: PHP 8.4, Composer, Node.js/npm, Laravel Herd yang memetakan direktori
+proyek ke `battlearena.test`, serta kredensial Firebase Admin SDK (akun layanan)
+untuk project Firestore yang digunakan.
 
 ```bash
 composer install
@@ -65,17 +78,24 @@ APP_URL=http://battlearena.test/
 APP_LOCALE=id
 APP_TIMEZONE=Asia/Jakarta
 DB_CONNECTION=sqlite
+FIREBASE_PROJECT=proyek-firestore-anda
+FIREBASE_CREDENTIALS=storage/app/private/firebase/firebase-service-account.json
 ```
 
-Lalu siapkan basis data dan aset:
+`DB_CONNECTION=sqlite` hanya berfungsi sebagai dummy grammar Eloquent; tidak ada
+pembacaan atau penulisan SQL oleh aplikasi. Letakkan berkas kredensial akun
+layanan Firebase di jalur yang ditunjuk `FIREBASE_CREDENTIALS` (jalur tersebut
+tidak ikut repository). Lalu isi data contoh dan aset:
 
 ```bash
-if [ ! -f database/database.sqlite ]; then touch database/database.sqlite; fi
-php artisan migrate:fresh --seed --no-interaction
+php artisan db:seed --no-interaction
 php artisan storage:link
 php artisan wayfinder:generate --with-form --no-interaction
 npm run build
 ```
+
+Seeder menulis ke Firestore melalui model/repositori; menjalankan migrasi SQL
+tidak diperlukan untuk menyiapkan data aplikasi.
 
 Buka `http://battlearena.test/`. Untuk menjalankan server pengembangan
 (opsional bila Herd sudah melayani situs):
@@ -113,15 +133,18 @@ php artisan route:list                     # daftar rute
 php artisan wayfinder:generate --with-form # setelah rute/controller berubah
 ```
 
-Hasil verifikasi terakhir: **119 test lulus, 407 assertion**, Pint lulus,
-`npm run types:check` tanpa error, serta `npm run build` dan `npm run build:ssr`
-berhasil.
+Verifikasi migrasi Firestore (26 Nov 2026): `php artisan test --compact`
+**119 test lulus, 407 assertion, 11.066 ms** dan `php artisan test --compact --bail`
+**119 test lulus, 407 assertion, 11.610 ms**; `vendor/bin/pint --dirty --format agent`
+lulus; `npm run types:check` tanpa error TypeScript; `npm run build` berhasil
+(build klien 7,50 s); `npm run build:ssr` berhasil (klien 7,08 s, SSR 4,97 s).
+Test memakai `InMemoryRepository`; tidak ada basis data SQL yang disentuh.
 
 ## Struktur Proyek
 
 ```text
 app/                     # model, enum, controller, request, policy, service
-database/                # migrasi, factory, seeder SQLite
+database/                # factory, seeder Firestore; migrasi SQL artefak historis
 resources/js/pages/      # halaman Inertia: public, peserta, admin, settings
 resources/js/components/ # komponen bersama dan komponen arena
 resources/css/app.css    # token tema Neon Arena
@@ -149,6 +172,7 @@ DESIGN.md                # sistem desain
 
 - Belum ada URL publik atau verifikasi produksi karena kredensial hosting belum
   diberikan. Panduan Laravel Cloud tersedia di dokumen 06.
+- Kunci akses (passkeys) dinonaktifkan; Firebase Storage tidak dipakai.
 - Format Gugur Ganda dan Fase Grup saat ini memakai bracket gugur dasar.
 - Notifikasi berupa daftar aktivitas aplikasi, bukan email atau pesan push.
 - Akun demo dan data contoh harus dibersihkan sebelum rilis publik.

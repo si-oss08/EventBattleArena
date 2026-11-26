@@ -6,7 +6,6 @@ use App\Enums\MatchStatus;
 use App\Enums\TournamentFormat;
 use App\Enums\TournamentStatus;
 use App\Models\GameMatch;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class MatchService
@@ -47,22 +46,20 @@ class MatchService
             $winnerId = $match->team2_id;
         }
 
-        DB::transaction(function () use ($match, $team1Score, $team2Score, $winnerId): void {
-            $match->update([
-                'team1_score' => $team1Score,
-                'team2_score' => $team2Score,
-                'winner_team_id' => $winnerId,
-                'status' => MatchStatus::Completed->value,
-            ]);
+        $match->update([
+            'team1_score' => $team1Score,
+            'team2_score' => $team2Score,
+            'winner_team_id' => $winnerId,
+            'status' => MatchStatus::Completed->value,
+        ]);
 
-            $this->bracketService->advanceWinner($match->fresh(), $winnerId);
+        $this->bracketService->advanceWinner($match->fresh(), $winnerId);
 
-            $maxRound = $match->tournament->matches()->max('round');
+        $maxRound = $match->tournament->matches()->max('round');
 
-            if ($match->next_match_id === null && $match->round === $maxRound) {
-                $match->tournament->update(['status' => TournamentStatus::Completed->value]);
-            }
-        });
+        if ($match->next_match_id === null && $match->round === $maxRound) {
+            $match->tournament->update(['status' => TournamentStatus::Completed->value]);
+        }
     }
 
     public function markOngoing(GameMatch $match): void

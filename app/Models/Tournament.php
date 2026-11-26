@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
@@ -35,9 +34,18 @@ use Illuminate\Support\Carbon;
     'name', 'slug', 'description', 'format', 'status', 'registration_start',
     'registration_end', 'start_date', 'end_date', 'max_teams', 'prize_pool', 'rules',
 ])]
-class Tournament extends Model
+class Tournament extends FirestoreModel
 {
     use HasFactory;
+
+    /**
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'status' => TournamentStatus::Draft->value,
+        'max_teams' => 8,
+        'prize_pool' => '0',
+    ];
 
     /**
      * @var array<int, string>
