@@ -4,6 +4,18 @@ namespace App\Services;
 
 interface DataRepository
 {
+    /** @var array<int, string> */
+    public const COLLECTIONS = [
+        'users',
+        'teams',
+        'team_members',
+        'tournaments',
+        'registrations',
+        'matches',
+        'announcements',
+        'counters',
+    ];
+
     /**
      * @return array<int, array<string, mixed>>
      */

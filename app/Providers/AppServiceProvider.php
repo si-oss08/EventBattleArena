@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\User;
+use App\Services\CachedDataRepository;
 use App\Services\DataRepository;
 use App\Services\FirestorePresenceVerifier;
 use App\Services\FirestoreRepository;
@@ -28,7 +29,9 @@ class AppServiceProvider extends ServiceProvider
                 return new InMemoryRepository;
             }
 
-            return new FirestoreRepository($this->app->make(Firestore::class));
+            return new CachedDataRepository(
+                new FirestoreRepository($this->app->make(Firestore::class)),
+            );
         });
 
         $this->app->singleton(DatabasePresenceVerifierInterface::class, FirestorePresenceVerifier::class);

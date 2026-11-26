@@ -8,18 +8,6 @@ class FirestoreRepository implements DataRepository
 {
     use NormalizesFirestoreValues;
 
-    /** @var array<int, string> */
-    private const COLLECTIONS = [
-        'users',
-        'teams',
-        'team_members',
-        'tournaments',
-        'registrations',
-        'matches',
-        'announcements',
-        'counters',
-    ];
-
     public function __construct(private readonly Firestore $firestore) {}
 
     public function all(string $collection): array
