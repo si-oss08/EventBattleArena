@@ -167,7 +167,7 @@ npm run build:ssr                           -> berhasil, klien 7,08 s dan SSR 4,
 
 Test memakai `InMemoryRepository`, sehingga tidak ada basis data SQL maupun
 proyek Firestore yang disentuh saat pengujian. Splash screen dari
-`public/splash.html` kini di-inline di `resources/views/app.blade.php`
+`public/splash/splash.html` kini di-inline di `resources/views/app.blade.php`
 (`DURATION=2000`, `FADE=300`, elemen `#splash` dihapus dan event `splash:done`
 dipicu). Tidak ada deployment, URL publik, atau verifikasi peramban nyata yang
 dilakukan pada pembaruan ini.

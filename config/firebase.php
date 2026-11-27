@@ -71,6 +71,13 @@ return [
             'firestore' => [
 
                 /*
+                 * Use the REST transport so Firestore works on hosts without ext-grpc.
+                 * Set this to "grpc" only in environments where the extension is available.
+                 */
+
+                'transport' => env('FIREBASE_FIRESTORE_TRANSPORT', 'rest'),
+
+                /*
                  * If you want to access a Firestore database other than the default database,
                  * enter its name here.
                  *

@@ -33,6 +33,7 @@ Mobile Legends: Bang Bang (MLBB) berbasis web.
 | `DESIGN.md`    | Design system Neon Arena, token, komponen, aturan |
 | `README.md`    | Instalasi, akun demo, ringkasan fitur             |
 | `AGENTS.md`    | Konvensi kerja agent dan konteks proyek           |
+| `panduan-favicon-splash.md` | Cara pakai aset favicon & splash di tiga proyek |
 
 ## Catatan Status
 

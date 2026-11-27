@@ -68,7 +68,7 @@ composer run dev
 | Halaman Vue           | `resources/js/pages/` (`public/`, `peserta/`, `admin/`, `settings/`, `auth/`, `errors/`) |
 | Komponen bersama      | `resources/js/components/arena/`                                       |
 | Sistem desain         | `DESIGN.md`, `resources/css/app.css`                                   |
-| Splash screen         | `resources/views/app.blade.php` (inline, menggantikan `public/splash.html`) |
+| Splash screen         | `resources/views/app.blade.php` (inline, sumber demo di `public/splash/splash.html`) |
 | Test                  | `tests/Feature/`, `tests/Unit/`                                        |
 
 ## Modul yang Selesai
@@ -87,7 +87,7 @@ composer run dev
 5. **Aturan bisnis** — BR-01 sampai BR-15 ditegakkan di server melalui kombinasi
    validasi repositori Firestore, Form Request, policy, dan service; tidak ada
    transaksi SQL (`DB::transaction`/`lockForUpdate` telah dihapus).
-6. **Splash screen** — animasi dari `public/splash.html` kini di-inline di
+6. **Splash screen** — animasi dari `public/splash/splash.html` kini di-inline di
    `resources/views/app.blade.php` dengan `DURATION=2000`, `FADE=300`, menghapus
    elemen `#splash` dan memicu event `splash:done`; `<main>` demo tidak disertakan.
 
