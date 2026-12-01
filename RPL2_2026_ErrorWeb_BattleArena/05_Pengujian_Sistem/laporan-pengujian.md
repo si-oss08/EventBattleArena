@@ -58,7 +58,7 @@ pembayaran, deploy produksi, dan audit aksesibilitas otomatis (misalnya axe).
 | Peramban        | Microsoft Edge headless 158.0.0.0 (untuk screenshot)      |
 | Alamat lokal    | `http://battlearena.test/`                                |
 | Tanggal         | 25 Nov 2026 (tahap 05); verifikasi ulang 26 Nov 2026      |
-| Branch / HEAD   | `master` / `893dcec` (semua perubahan belum di-commit)     |
+| Branch / HEAD   | `master` / `bc0a441` (ada perubahan lokal belum di-commit)     |
 
 Perintah pembacaan versi: `php -v`, `php artisan --version`,
 `vendor/bin/phpunit --version`.

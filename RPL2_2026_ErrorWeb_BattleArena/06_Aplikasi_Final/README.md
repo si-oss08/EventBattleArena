@@ -18,9 +18,9 @@
 | URL publik      | Tidak tersedia — kredensial hosting belum diberikan          |
 | Target yang disarankan | Laravel Cloud (aplikasi PHP yang terhubung ke Firestore) |
 | Basis data      | Firebase Firestore (Admin SDK, server-side)                   |
-| Repositori      | lokal: `C:\Users\Ozra Ferdian\Herd\battlearena`               |
+| Repositori      | lokal: `C:\Users\Ozra Ferdian\Herd\EventBattleArena`               |
 | Branch          | `master`                                                     |
-| HEAD            | `893dcec` (seluruh perubahan masih belum di-commit)           |
+| HEAD            | `bc0a441` (ada perubahan lokal belum di-commit pada working tree)           |
 | Versi aplikasi  | 1.0                                                          |
 | Tanggal verifikasi | 25 Nov 2026 (tahap 06); 26 Nov 2026 (migrasi Firestore)    |
 

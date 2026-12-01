@@ -25,8 +25,8 @@ Source code berada di repository proyek (`app/`, `routes/`, `resources/js/`,
 
 | Aspek            | Nilai                                                     |
 | ---------------- | --------------------------------------------------------- |
-| Repositori       | lokal: `C:\Users\Ozra Ferdian\Herd\battlearena`            |
-| Branch           | `master` (HEAD `893dcec` saat verifikasi, tanpa commit baru) |
+| Repositori       | lokal: `C:\Users\Ozra Ferdian\Herd\EventBattleArena`            |
+| Branch           | `master` (HEAD `bc0a441` saat verifikasi dokumen; working tree dapat berisi perubahan lokal) |
 | Framework        | Laravel 13.43.0                                           |
 | PHP              | 8.4.28                                                    |
 | Antarmuka        | Inertia.js 3.7.0, Vue 3, Tailwind CSS 4                   |
