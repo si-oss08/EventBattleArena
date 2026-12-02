@@ -12,7 +12,8 @@
 | Tanggal        | 26 November 2026                                                    |
 | Status         | Final                                                               |
 | Alamat lokal   | <http://EventBattleArena.test/>                                          |
-| Deployment     | Belum dideploy                                                      |
+| Alamat publik  | <http://event-battle-arena.infinityfreeapp.com/>                     |
+| Deployment     | Dideploy di InfinityFree (HTTP)                                     |
 | Referensi      | [`../../DESIGN.md`](../../DESIGN.md), [`../02_Rancangan_Sistem/rancangan-sistem.md`](../02_Rancangan_Sistem/rancangan-sistem.md) |
 
 ## Ringkasan Arah Desain

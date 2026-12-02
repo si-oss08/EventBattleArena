@@ -29,8 +29,9 @@ minimal satu test; seluruh BR memiliki minimal satu test negatif.
 Selain test otomatis, dibuat **40 skenario black-box** dan **14 skenario UAT**.
 Tiga cacat nyata ditemukan dan diperbaiki sebelum tahap 06. Tiga risiko yang
 tersisa adalah: verifikasi lintas peramban belum mencakup Firefox, pemeriksaan
-aksesibilitas masih visual/manual, dan deployment produksi belum tersedia karena
-kredensial hosting tidak ada.
+aksesibilitas masih visual/manual, dan verifikasi produksi menyeluruh belum
+dilakukan meskipun aplikasi sudah dideploy di InfinityFree
+(<http://event-battle-arena.infinityfreeapp.com/>, HTTP).
 
 ## 2. Tujuan dan Ruang Lingkup
 
@@ -389,8 +390,8 @@ helper `assertDatabase*` membaca koleksi fake; `DB::transaction` dan
 `lockForUpdate` sudah dihapus dari service. Autentikasi Fortify tetap aktif
 termasuk 2FA, verifikasi email, dan reset kata sandi memakai *cache*; passkeys
 dinonaktifkan karena `PasskeyUser` memerlukan relasi Eloquent `HasMany`. Tidak
-ada verifikasi produksi, URL publik, atau uji peramban nyata yang ditambahkan
-pada pembaruan ini.
+ada verifikasi produksi menyeluruh atau uji peramban nyata yang ditambahkan pada
+pembaruan ini; URL publik dicatat terpisah di dokumen 06 dan 07.
 
 Pemeriksaan langsung ke proyek Firestore memakai `php artisan tinker` juga
 dilakukan: satu dokumen sementara di koleksi `smoke_tests` berhasil dibuat,

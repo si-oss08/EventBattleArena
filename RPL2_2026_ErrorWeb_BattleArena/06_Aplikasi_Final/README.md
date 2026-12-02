@@ -8,9 +8,9 @@
 | Kelompok | ErrorWeb — Kelas 5.2 |
 | Penyusun | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058) |
 | Dosen Pengampu | Zikrul Khalid |
-| Status | **Belum dideploy** |
+| Status | **Dideploy** — InfinityFree (HTTP) |
 | URL lokal (Herd) | <http://EventBattleArena.test/> |
-| URL hosting | Tidak tersedia — kredensial hosting belum diberikan |
+| URL hosting | <http://event-battle-arena.infinityfreeapp.com/> |
 | Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
 | Versi aplikasi | Laravel 13.43.0, PHP 8.4.28 |
 | Versi dokumen | 1.1 |
@@ -21,13 +21,13 @@
 
 | Aspek           | Nilai                                                        |
 | --------------- | ------------------------------------------------------------ |
-| Target yang disarankan | Laravel Cloud (aplikasi PHP yang terhubung ke Firestore) |
+| Hosting aktual   | InfinityFree (shared hosting PHP, HTTP)                       |
 | Basis data      | Firebase Firestore (Admin SDK, server-side)                   |
-| HEAD            | `bc0a441` (ada perubahan lokal belum di-commit pada working tree) |
+| HEAD            | `bc0a441` (saat verifikasi); HEAD kini `c50bd01`               |
 | Tanggal verifikasi | 25 Nov 2026 (tahap 06); 26 Nov 2026 (migrasi Firestore)    |
 
-Aplikasi berjalan dan terverifikasi secara lokal. Tidak ada URL publik yang
-dibuat atau diklaim pada tahap ini; kode sumber tersedia di
+Aplikasi berjalan dan terverifikasi secara lokal, serta dapat diakses publik di
+<http://event-battle-arena.infinityfreeapp.com/>. Kode sumber tersedia di
 <https://github.com/si-oss08/EventBattleArena> (branch `main`).
 
 ## Akun Demo (Lokal)
@@ -44,9 +44,8 @@ diganti dan data demo harus dihapus.
 ## Verifikasi Lokal
 
 Tabel ini merangkum bukti otomatis yang dijalankan secara lokal, bukan produksi.
-Pembaruan ini tidak menambahkan verifikasi peramban nyata maupun URL publik;
-tangkapan layar tahap sebelumnya tersimpan sebagai artefak historis di dokumen
-03 dan 05.
+Verifikasi peramban nyata pada URL publik belum dicatat; tangkapan layar tahap
+sebelumnya tersimpan sebagai artefak historis di dokumen 03 dan 05.
 
 | Pemeriksaan                    | Hasil lokal                                                    |
 | ------------------------------ | -------------------------------------------------------------- |
@@ -60,32 +59,33 @@ tangkapan layar tahap sebelumnya tersimpan sebagai artefak historis di dokumen
 | Logo tim                       | OK — diuji dengan disk `public` palsu pada test                 |
 | Halaman 403/404                | OK — test 403 lintas peran dan 404 pada `PublicPagesTest`       |
 | Data domain                    | OK — Firestore; test memakai `InMemoryRepository`, tanpa SQL    |
-| HTTPS                          | Belum tersedia (lokal memakai HTTP)                            |
+| HTTPS                          | Belum tersedia — lokal dan URL publik memakai HTTP              |
 | Konsol browser                 | Tidak menjadi dasar klaim verifikasi pada pembaruan ini        |
 
-Verifikasi produksi tidak dapat dilakukan karena belum ada hosting, domain,
-atau kredensial.
+Verifikasi produksi menyeluruh belum dilakukan. URL publik sudah tersedia dan
+dapat dibuka, tetapi pengujian peramban pada lingkungan produksi belum dicatat.
 
 ## Kesiapan Produksi
 
 | Pemeriksaan                              | Status                                              |
 | ---------------------------------------- | --------------------------------------------------- |
-| `APP_KEY` dibuat di server               | Perlu dilakukan saat deployment                     |
-| `APP_DEBUG=false`                        | Perlu diatur di lingkungan produksi                 |
-| `APP_ENV=production`                     | Perlu diatur di lingkungan produksi                 |
-| Kredensial Firebase Admin SDK produksi   | Belum tersedia                                      |
-| Domain dan HTTPS                         | Belum tersedia                                      |
+| `APP_KEY` dibuat di server               | Belum diverifikasi di hosting                       |
+| `APP_DEBUG=false`                        | Belum diverifikasi di hosting                       |
+| `APP_ENV=production`                     | Belum diverifikasi di hosting                       |
+| Kredensial Firebase Admin SDK produksi   | Belum diverifikasi di hosting                       |
+| Domain dan HTTPS                         | Domain tersedia (HTTP); HTTPS belum diverifikasi     |
 | Mail/queue/scheduler                     | Tidak dipakai oleh alur inti aplikasi               |
 | Tidak ada secret di repository           | Ya — `.env` tidak ikut repository                   |
-| Kata sandi demo diganti                  | Belum, perlu sebelum publik                         |
+| Kata sandi demo diganti                  | Belum diverifikasi di hosting                       |
 | Rate limit masuk                         | Aktif dan diuji (`Auth/AuthenticationTest`)         |
 | CSRF                                     | Aktif secara struktural; uji manual disarankan      |
 | Backup koleksi Firestore                 | Perlu disiapkan sebelum rilis produksi              |
 
-## Panduan Deployment Laravel Cloud
+## Panduan Deployment Laravel Cloud (Opsional)
 
-Panduan ini disiapkan agar dapat dijalankan setelah kredensial tersedia. Belum
-ada perintah deployment yang dijalankan dalam proyek ini.
+Deployment aktual dilakukan melalui InfinityFree di
+<http://event-battle-arena.infinityfreeapp.com/>. Panduan Laravel Cloud berikut
+dipertahankan sebagai opsi bila aplikasi dipindahkan ke hosting tersebut.
 
 1. Siapkan akun Laravel Cloud dan berikan akses organisasi.
 2. Aktifkan skill `deploying-to-cloud` lalu jalankan `cloud login`.
@@ -172,15 +172,16 @@ Test memakai `InMemoryRepository`, sehingga tidak ada basis data SQL maupun
 proyek Firestore yang disentuh saat pengujian. Splash screen dari
 `public/splash/splash.html` kini di-inline di `resources/views/app.blade.php`
 (`DURATION=2000`, `FADE=300`, elemen `#splash` dihapus dan event `splash:done`
-dipicu). Tidak ada deployment, URL publik, atau verifikasi peramban nyata yang
-dilakukan pada pembaruan ini.
+dipicu). URL publik tersedia di InfinityFree; verifikasi peramban nyata pada
+lingkungan produksi belum dicatat pada pembaruan ini.
 
 ## Batasan
 
-- Belum ada URL publik dan belum ada verifikasi produksi.
-- Belum ada sertifikat HTTPS dan domain karena kredensial hosting tidak ada.
-- Kredensial Firestore produksi belum tersedia; data demo masih ada di Firestore
-  lokal dan harus dibersihkan sebelum publik.
+- URL publik tersedia di <http://event-battle-arena.infinityfreeapp.com/>
+  (HTTP); verifikasi produksi menyeluruh belum dilakukan.
+- HTTPS belum diverifikasi; URL publik saat ini memakai HTTP.
+- Kredensial Firestore produksi belum diverifikasi; data demo perlu dibersihkan
+  sebelum rilis publik penuh.
 - Tidak ada pekerjaan latar belakang atau scheduler yang perlu diaktifkan.
 - Pengunggahan logo memakai disk `public` Laravel, bukan Firebase Storage.
 - Kunci akses (passkeys) dinonaktifkan; 2FA, verifikasi email, dan reset kata
@@ -188,16 +189,17 @@ dilakukan pada pembaruan ini.
 
 ## Langkah Manual yang Masih Diperlukan User
 
-1. Memberikan kredensial Laravel Cloud atau memilih target hosting lain, serta
-   kredensial akun layanan Firebase untuk project Firestore produksi.
-2. Menentukan domain dan mengarahkan DNS.
+1. Opsional: memberikan kredensial Laravel Cloud bila ingin pindah hosting, serta
+   kredensial akun layanan Firebase untuk project Firestore produksi di hosting.
+2. Domain sudah tersedia; arahkan DNS atau pasang sertifikat HTTPS bila diperlukan.
 3. Mengganti kata sandi tiga akun demo.
-4. Menjalankan langkah 1–11 pada panduan deployment di atas.
+4. Menjalankan langkah 1–11 pada panduan deployment Laravel Cloud bila memilih opsi tersebut.
 5. Memperbarui metadata status dokumen ini setelah verifikasi produksi berhasil.
 
 ## Tautan Terkait
 
 - [Aplikasi lokal](http://EventBattleArena.test/)
+- [Aplikasi publik](http://event-battle-arena.infinityfreeapp.com/)
 - [README proyek](../../README.md)
 - [Laporan pengujian](../05_Pengujian_Sistem/laporan-pengujian.md)
 - [Panduan penggunaan](../07_Laporan_Akhir/panduan-penggunaan-aplikasi.md)

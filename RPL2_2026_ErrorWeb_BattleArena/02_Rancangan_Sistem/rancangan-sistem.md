@@ -37,7 +37,7 @@ skema basis data, proses bisnis, antarmuka, keamanan, dan deployment.
 | Basis data  | 7 koleksi Firestore: users, teams, team_members, tournaments, registrations, matches, announcements (migrasi SQL historis) |
 | Antarmuka   | 24 halaman publik, peserta, dan admin; responsif 375–1280 px                                     |
 | Keamanan    | Sesi, RBAC middleware, policy, Form Request, CSRF, validasi repositori                            |
-| Deployment  | Laravel Herd lokal + Laravel Cloud (belum dideploy)                                              |
+| Deployment  | Laravel Herd lokal + InfinityFree (publik, HTTP)                                                 |
 
 Tidak dirancang: API publik terpisah, aplikasi mobile, payment gateway, login
 sosial, notifikasi push, dan multi-organisasi.
@@ -633,16 +633,16 @@ kredensial Admin SDK; `DB_CONNECTION=sqlite` hanya dummy grammar Eloquent.
 
 ### 8.2 Topologi Produksi
 
-Laravel Cloud dengan aplikasi PHP 8.4 yang terhubung ke Firestore melalui
-kredensial Admin SDK, disk `public` Laravel untuk logo, dan worker opsional.
-Alternatif: VPS/shared hosting dengan document root `public/`. Firebase Hosting
-hanya dapat melayani aset statis dan tidak menjalankan aplikasi Laravel.
+Aplikasi dideploy pada shared hosting InfinityFree dengan document root `public/`
+dan dapat diakses di <http://event-battle-arena.infinityfreeapp.com/>. Laravel
+Cloud, VPS, atau shared hosting lain tetap menjadi opsi. Firebase Hosting hanya
+dapat melayani aset statis dan tidak menjalankan aplikasi Laravel.
 
 ### 8.3 Kebutuhan Deployment
 
 | Kebutuhan    | Nilai / tindakan                                                   |
 | ------------ | ------------------------------------------------------------------ |
-| Environment  | `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://...`      |
+| Environment  | `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=http://event-battle-arena.infinityfreeapp.com` |
 | Firestore    | `FIREBASE_PROJECT`, `FIREBASE_CREDENTIALS` (berkas akun layanan di server) |
 | Basis data   | Kredensial Firestore Admin SDK; migrasi SQL tidak dijalankan, seeder hanya untuk demo |
 | Aset         | `npm ci && npm run build`                                          |

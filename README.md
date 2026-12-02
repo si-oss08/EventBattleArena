@@ -10,7 +10,8 @@ memakai Bahasa Indonesia dengan tema gelap “Neon Arena”.
 | ---------------- | ---------------------------------------------------------- |
 | Versi aplikasi   | 1.0                                                        |
 | Alamat lokal     | `http://battlearena.test/`                                 |
-| Status deployment | **Belum dideploy** — kredensial hosting belum tersedia     |
+| Alamat publik    | <http://event-battle-arena.infinityfreeapp.com/>           |
+| Status deployment | **Dideploy** — InfinityFree (HTTP)                        |
 | Bahasa           | Indonesia                                                  |
 | Zona waktu       | `Asia/Jakarta`                                             |
 | Branch           | `master`                                                   |
@@ -170,8 +171,9 @@ DESIGN.md                # sistem desain
 
 ## Batasan
 
-- Belum ada URL publik atau verifikasi produksi karena kredensial hosting belum
-  diberikan. Panduan Laravel Cloud tersedia di dokumen 06.
+- Aplikasi dapat diakses publik di <http://event-battle-arena.infinityfreeapp.com/>
+  (HTTP); verifikasi produksi menyeluruh belum dilakukan. Panduan deployment
+  tersedia di dokumen 06.
 - Kunci akses (passkeys) dinonaktifkan; Firebase Storage tidak dipakai.
 - Format Gugur Ganda dan Fase Grup saat ini memakai bracket gugur dasar.
 - Notifikasi berupa daftar aktivitas aplikasi, bukan email atau pesan push.

@@ -10,7 +10,7 @@
 | Dosen Pengampu | Zikrul Khalid |
 | Teknologi | Laravel 13, PHP 8.4, Inertia.js 3 + Vue 3 + TypeScript, Tailwind CSS 4, Firebase Firestore |
 | Aplikasi lokal | <http://EventBattleArena.test/> |
-| Aplikasi publik | Tidak tersedia — belum dideploy (kredensial hosting belum diberikan) |
+| Aplikasi publik | <http://event-battle-arena.infinityfreeapp.com/> |
 | Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
 | Versi dokumen | 1.1 |
 | Tanggal | 26 November 2026 |
@@ -31,7 +31,7 @@ dengan tema gelap **Neon Arena**.
 | `03_Desain_UI_UX` | Design system Neon Arena, 18 wireframe SVG, 25 screenshot, konsol browser | Selesai |
 | `04_Pengembangan_Aplikasi` | Ringkasan implementasi, struktur kode, verifikasi build dan test | Selesai |
 | `05_Pengujian_Sistem` | Laporan pengujian otomatis, black-box, UAT, keamanan, catatan cacat | Selesai (MD & PDF) |
-| `06_Aplikasi_Final` | Status deployment, verifikasi lokal, kesiapan produksi, panduan Cloud | Selesai — belum dideploy |
+| `06_Aplikasi_Final` | Status deployment, verifikasi lokal, kesiapan produksi, panduan Cloud | Selesai — dideploy di InfinityFree |
 | `07_Laporan_Akhir` | Panduan penggunaan aplikasi untuk pengunjung, peserta, dan administrator | Selesai (MD & PDF) |
 
 Folder `Diagram/` di dalam `02_Rancangan_Sistem` berisi delapan SVG hasil render
@@ -64,9 +64,9 @@ dari `diagram-mermaid.md`.
 - Seluruh tahap 01–07 telah dijalankan dan didokumentasikan.
 - Verifikasi terakhir: **119 test lulus, 407 assertion** pada 26 November 2026;
   test memakai `InMemoryRepository` tanpa basis data SQL.
-- Aplikasi berjalan lokal di `http://EventBattleArena.test/`. Deployment ke Laravel
-  Cloud belum dilakukan karena kredensial hosting dan Firebase produksi belum
-  tersedia; panduan langkahnya ada di [`06_Aplikasi_Final/README.md`](06_Aplikasi_Final/README.md).
+- Aplikasi berjalan lokal di `http://EventBattleArena.test/` dan publik di
+  <http://event-battle-arena.infinityfreeapp.com/>. Panduan deployment ada di
+  [`06_Aplikasi_Final/README.md`](06_Aplikasi_Final/README.md).
 - Firestore adalah satu-satunya basis data domain; migrasi SQL dipertahankan
   sebagai artefak desain historis.
 - Screenshot asli tersimpan di [`03_Desain_UI_UX/Screenshot/`](03_Desain_UI_UX/Screenshot/)

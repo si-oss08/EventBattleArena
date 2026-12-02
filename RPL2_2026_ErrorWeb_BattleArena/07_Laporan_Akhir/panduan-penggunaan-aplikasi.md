@@ -13,7 +13,7 @@
 | Status | Final |
 | Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
 | URL lokal | <http://EventBattleArena.test/> |
-| URL hosting | Tidak tersedia — belum dideploy |
+| URL hosting | <http://event-battle-arena.infinityfreeapp.com/> |
 | Pembaca | Pengunjung, kapten tim, anggota tim, administrator |
 
 ---
@@ -85,10 +85,11 @@ pengguna melalui halaman **Pengguna**.
 | Lingkungan | Alamat |
 | --- | --- |
 | Lokal (Laravel Herd) | <http://EventBattleArena.test/> |
-| Publik | Belum tersedia — aplikasi belum dideploy |
+| Publik | <http://event-battle-arena.infinityfreeapp.com/> |
 
 1. Buka peramban.
-2. Ketik `http://EventBattleArena.test/` pada bilah alamat.
+2. Ketik `http://EventBattleArena.test/` (lokal) atau
+   `http://event-battle-arena.infinityfreeapp.com/` (publik) pada bilah alamat.
 3. Tekan **Enter**. Halaman **Beranda** tampil dengan statistik dan turnamen
    terbaru.
 
@@ -420,9 +421,9 @@ komunikasi tim Anda. Aplikasi tidak menyediakan formulir bantuan khusus.
 
 ### 10.1 Batasan
 
-- Versi lokal tersedia di `http://EventBattleArena.test/`. Belum ada URL publik
-  karena kredensial hosting belum diberikan; status deployment adalah **Belum
-  dideploy**.
+- Aplikasi tersedia lokal di `http://EventBattleArena.test/` dan publik di
+  <http://event-battle-arena.infinityfreeapp.com/>. URL publik memakai HTTP;
+  verifikasi produksi menyeluruh belum dilakukan.
 - Format **Gugur Ganda** dan **Fase Grup** saat ini memakai bracket gugur dasar.
   Belum ada losers bracket atau pertandingan fase grup penuh.
 - Notifikasi hanya berupa daftar aktivitas di halaman **Notifikasi**. Tidak ada
@@ -440,8 +441,8 @@ komunikasi tim Anda. Aplikasi tidak menyediakan formulir bantuan khusus.
    menjadi catatan permanen.
 3. Simpan berkas CSV laporan sebagai arsip penyelenggaraan.
 4. Aktifkan autentikasi dua faktor untuk akun administrator jika fitur tersedia.
-5. Untuk produksi, siapkan domain, HTTPS, kredensial Firestore, dan cadangan
-   data Firestore sesuai panduan di dokumen **Aplikasi Final**.
+5. Untuk produksi, siapkan HTTPS, kredensial Firestore, dan cadangan data
+   Firestore sesuai panduan di dokumen **Aplikasi Final**.
 
 ---
 
@@ -504,6 +505,7 @@ oleh anggota, tetapi perubahan ditolak. Administrator tidak memiliki menu
 
 ### Lampiran D — Tautan Terkait
 
+- [Aplikasi publik](http://event-battle-arena.infinityfreeapp.com/)
 - [README proyek](../../README.md)
 - [Indeks dokumentasi](../README.md)
 - [Analisis kebutuhan](../01_Analisis_Kebutuhan/analisis-kebutuhan.md)
