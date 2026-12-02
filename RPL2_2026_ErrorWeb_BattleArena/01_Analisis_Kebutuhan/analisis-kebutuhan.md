@@ -1,13 +1,17 @@
-# Analisis Kebutuhan BattleArena
+# Analisis Kebutuhan Sistem BattleArena
 
-| Atribut       | Keterangan                                                         |
-| ------------- | ------------------------------------------------------------------ |
-| Proyek        | BattleArena                                                        |
-| Versi dokumen | 1.0                                                                |
-| Tanggal       | 24 Nov 2026                                                        |
-| Status        | Final                                                              |
-| Penyusun      | Tim BattleArena                                                    |
-| Referensi     | `prompts/referensi/standar-proyek.md`, `prompts/orkestrator.md`     |
+**Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang Berbasis Web**
+
+| Atribut        | Keterangan                                                          |
+| -------------- | ------------------------------------------------------------------- |
+| Proyek         | BattleArena                                                         |
+| Kelompok       | ErrorWeb - Kelas 5.2                                                |
+| Penyusun       | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058)            |
+| Dosen Pengampu | Zikrul Khalid                                                       |
+| Versi dokumen  | 1.1                                                                 |
+| Tanggal        | 26 November 2026                                                    |
+| Status         | Final                                                               |
+| Referensi      | `../02_Rancangan_Sistem/rancangan-sistem.md`, `../02_Rancangan_Sistem/diagram-mermaid.md`, `../05_Pengujian_Sistem/laporan-pengujian.md` |
 
 > **Catatan pembaruan 26 Nov 2026:** dokumen ini mempertahankan ID F-xx, NF-xx,
 > dan BR-xx serta isi analisis aslinya. Penyebutan migrasi, *foreign key*,
@@ -95,9 +99,9 @@ Rupiah, dan zona waktu Asia/Jakarta.
 
 | Jenis                          | Jumlah | Rentang ID         |
 | ------------------------------ | -----: | ------------------ |
-| Kebutuhan fungsional (F)       |     30 | F-01 – F-30        |
-| Kebutuhan non-fungsional (NF)  |     10 | NF-01 – NF-10      |
-| Aturan bisnis (BR)             |     15 | BR-01 – BR-15      |
+| Kebutuhan fungsional (F)       |     30 | F-01 - F-30        |
+| Kebutuhan non-fungsional (NF)  |     10 | NF-01 - NF-10      |
+| Aturan bisnis (BR)             |     15 | BR-01 - BR-15      |
 
 ## 2. Aktor dan Hak Akses
 
@@ -181,7 +185,7 @@ Pembatasan diterapkan berlapis:
 | NF-01 | Performa        | Halaman publik merespons di bawah 2 detik pada data demo; daftar memakai pagination.  | Ukur waktu respons dan periksa jumlah query pada test.                 |
 | NF-02 | Keamanan        | Kata sandi ter-hash, CSRF aktif, RBAC berlapis, validasi, dan otorisasi kepemilikan.   | Test 403, inspeksi hash, uji form tanpa token.                         |
 | NF-03 | Usability       | Alur inti pendaftaran tim selesai maksimal lima langkah dengan pesan jelas.           | UAT kapten dan hitung langkah.                                         |
-| NF-04 | Kompatibilitas  | Berjalan di Chrome, Firefox, dan Edge terbaru; responsif 375–1280 px.                 | Screenshot pada 375/768/1280 dan uji lintas peramban.                  |
+| NF-04 | Kompatibilitas  | Berjalan di Chrome, Firefox, dan Edge terbaru; responsif 375-1280 px.                 | Screenshot pada 375/768/1280 dan uji lintas peramban.                  |
 | NF-05 | Reliabilitas    | Operasi multi-koleksi divalidasi penuh di service sebelum menulis; kegagalan tidak meninggalkan data separuh. | Test penolakan pendaftaran dan verifikasi tanpa data separuh. |
 | NF-06 | Maintainability | Struktur MVC + service, test otomatis, dan Pint bersih.                               | `php artisan test`, `vendor/bin/pint --dirty`.                         |
 | NF-07 | Aksesibilitas   | Kontras AA, label form, focus ring, navigasi keyboard, target sentuh 44 px.            | Audit manual dan screenshot fokus.                                     |
@@ -219,7 +223,7 @@ Pembatasan diterapkan berlapis:
 | `Tournament`   | Turnamen yang diselenggarakan            | name, slug, format, status, dates, max_teams, prize_pool, rules            | 1 Tournament → 0..n Registration; 1 Tournament → 0..n Match; 0..n Announcement | slug                          |
 | `Registration` | Pendaftaran tim pada turnamen            | status, note, verified_by, verified_at                                     | n Registration → 1 Tournament; n Registration → 1 Team                         | tournament_id + team_id       |
 | `Match`        | Pertandingan pada bracket/jadwal         | round, match_number, scores, status, scheduled_at, winner_team_id           | n Match → 1 Tournament; 1 Match → 0..2 Team                                    | tournament_id + round + nomor |
-| `Announcement` | Pengumuman umum atau khusus turnamen     | title, body, published_at, tournament_id                                   | 0..1 Announcement → 1 Tournament                                               | —                             |
+| `Announcement` | Pengumuman umum atau khusus turnamen     | title, body, published_at, tournament_id                                   | 0..1 Announcement → 1 Tournament                                               | -                             |
 
 Kolom **Kunci unik** di atas adalah kunci bisnis; pada Firestore kunci tersebut
 dijaga oleh service dan repositori, bukan oleh constraint skema SQL. Field `id`
@@ -276,18 +280,18 @@ numerik tetap disimpan pada dokumen agar komponen Vue/TypeScript tidak berubah.
 | Modul                                  | Pengunjung | Anggota | Kapten | Administrator |
 | -------------------------------------- | :--------: | :-----: | :----: | :-----------: |
 | Katalog, detail, bracket, klasemen     |     ✓      |    ✓    |   ✓    |       ✓       |
-| Registrasi dan login                   |     ✓      |    —    |   —    |       —       |
-| Profil dan kata sandi                  |     —      |    ✓    |   ✓    |       ✓       |
-| Dasbor peserta                         |     —      |    ✓    |   ✓    |       —       |
-| CRUD tim dan roster                    |     —      |    —    |   ✓    |       —       |
-| Pendaftaran turnamen                   |     —      |    —    |   ✓    |       —       |
-| Jadwal dan riwayat tim                 |     —      |    ✓    |   ✓    |       —       |
-| Notifikasi aktivitas                   |     —      |    ✓    |   ✓    |       —       |
-| CRUD turnamen dan pengumuman           |     —      |    —    |   —    |       ✓       |
-| Verifikasi pendaftaran                 |     —      |    —    |   —    |       ✓       |
-| Bracket, jadwal, skor, pemenang        |     —      |    —    |   —    |       ✓       |
-| Pengguna dan laporan                   |     —      |    —    |   —    |       ✓       |
-| Dasbor admin                           |     —      |    —    |   —    |       ✓       |
+| Registrasi dan login                   |     ✓      |    -    |   -    |       -       |
+| Profil dan kata sandi                  |     -      |    ✓    |   ✓    |       ✓       |
+| Dasbor peserta                         |     -      |    ✓    |   ✓    |       -       |
+| CRUD tim dan roster                    |     -      |    -    |   ✓    |       -       |
+| Pendaftaran turnamen                   |     -      |    -    |   ✓    |       -       |
+| Jadwal dan riwayat tim                 |     -      |    ✓    |   ✓    |       -       |
+| Notifikasi aktivitas                   |     -      |    ✓    |   ✓    |       -       |
+| CRUD turnamen dan pengumuman           |     -      |    -    |   -    |       ✓       |
+| Verifikasi pendaftaran                 |     -      |    -    |   -    |       ✓       |
+| Bracket, jadwal, skor, pemenang        |     -      |    -    |   -    |       ✓       |
+| Pengguna dan laporan                   |     -      |    -    |   -    |       ✓       |
+| Dasbor admin                           |     -      |    -    |   -    |       ✓       |
 
 ## 9. Kesenjangan dan Rekomendasi
 

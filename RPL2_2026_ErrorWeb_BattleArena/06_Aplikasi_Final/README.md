@@ -1,31 +1,34 @@
-# Aplikasi Final dan Deployment BattleArena
+# Aplikasi Final — BattleArena
 
-| Atribut       | Keterangan                                                    |
-| ------------- | ------------------------------------------------------------- |
-| Proyek        | BattleArena                                                   |
-| Versi dokumen | 1.0                                                           |
-| Tanggal       | 25 Nov 2026; diperbarui 26 Nov 2026                           |
-| Status        | **Belum dideploy**                                            |
-| Penyusun      | Tim BattleArena                                               |
-| Referensi     | `prompts/06-aplikasi-final.md`, dokumen 02, 04, dan 05         |
+**Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang Berbasis Web**
+
+| Atribut | Keterangan |
+| --- | --- |
+| Proyek | BattleArena |
+| Kelompok | ErrorWeb — Kelas 5.2 |
+| Penyusun | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058) |
+| Dosen Pengampu | Zikrul Khalid |
+| Status | **Belum dideploy** |
+| URL lokal (Herd) | <http://EventBattleArena.test/> |
+| URL hosting | Tidak tersedia — kredensial hosting belum diberikan |
+| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
+| Versi aplikasi | Laravel 13.43.0, PHP 8.4.28 |
+| Versi dokumen | 1.1 |
+| Tanggal | 26 November 2026 |
+| Referensi | `../02_Rancangan_Sistem/rancangan-sistem.md`, `../04_Pengembangan_Aplikasi/README.md`, `../05_Pengujian_Sistem/laporan-pengujian.md` |
 
 ## Metadata
 
 | Aspek           | Nilai                                                        |
 | --------------- | ------------------------------------------------------------ |
-| Status          | Belum dideploy                                               |
-| URL lokal       | `http://battlearena.test/`                                   |
-| URL publik      | Tidak tersedia — kredensial hosting belum diberikan          |
 | Target yang disarankan | Laravel Cloud (aplikasi PHP yang terhubung ke Firestore) |
 | Basis data      | Firebase Firestore (Admin SDK, server-side)                   |
-| Repositori      | lokal: `C:\Users\Ozra Ferdian\Herd\EventBattleArena`               |
-| Branch          | `master`                                                     |
-| HEAD            | `bc0a441` (ada perubahan lokal belum di-commit pada working tree)           |
-| Versi aplikasi  | 1.0                                                          |
+| HEAD            | `bc0a441` (ada perubahan lokal belum di-commit pada working tree) |
 | Tanggal verifikasi | 25 Nov 2026 (tahap 06); 26 Nov 2026 (migrasi Firestore)    |
 
 Aplikasi berjalan dan terverifikasi secara lokal. Tidak ada URL publik yang
-dibuat atau diklaim, sesuai instruksi tahap 06.
+dibuat atau diklaim pada tahap ini; kode sumber tersedia di
+<https://github.com/si-oss08/EventBattleArena> (branch `main`).
 
 ## Akun Demo (Lokal)
 
@@ -194,7 +197,7 @@ dilakukan pada pembaruan ini.
 
 ## Tautan Terkait
 
-- [Aplikasi lokal](http://battlearena.test/)
+- [Aplikasi lokal](http://EventBattleArena.test/)
 - [README proyek](../../README.md)
 - [Laporan pengujian](../05_Pengujian_Sistem/laporan-pengujian.md)
 - [Panduan penggunaan](../07_Laporan_Akhir/panduan-penggunaan-aplikasi.md)

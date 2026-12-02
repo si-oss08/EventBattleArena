@@ -3,15 +3,29 @@
 | Atribut       | Keterangan                                                          |
 | ------------- | ------------------------------------------------------------------- |
 | Proyek        | BattleArena                                                         |
-| Versi dokumen | 1.0                                                                 |
-| Tanggal       | 24 Nov 2026                                                         |
+| Kelompok      | ErrorWeb - Kelas 5.2                                                |
+| Penyusun      | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058)            |
+| Dosen Pengampu| Zikrul Khalid                                                       |
+| Versi dokumen | 1.1                                                                 |
+| Tanggal       | 26 November 2026                                                    |
 | Status        | Final                                                               |
-| Penyusun      | Tim BattleArena                                                     |
-| Referensi     | `docs/02_Rancangan_Sistem/rancangan-sistem.md`                       |
+| Referensi     | `rancangan-sistem.md`, `../01_Analisis_Kebutuhan/analisis-kebutuhan.md` |
 
-Seluruh diagram memakai Mermaid dan disimpan sebagai sumber utama. Ekspor ke
-`Diagram/` belum dilakukan karena tool `mmdc` tidak tersedia di lingkungan ini.
-Mermaid dapat dirender langsung oleh GitHub, GitLab, VS Code, atau Mermaid Live.
+Seluruh diagram memakai Mermaid dan disimpan sebagai sumber utama. Salinan SVG
+hasil render disimpan di [`Diagram/`](Diagram/) agar mudah dibuka tanpa peramban
+yang mendukung Mermaid. Mermaid tetap dapat dirender langsung oleh GitHub,
+GitLab, VS Code, atau Mermaid Live.
+
+| No | Bagian | Berkas SVG |
+| ---: | --- | --- |
+| 1 | DFD Diagram Konteks | [`Diagram/01-dfd-konteks.svg`](Diagram/01-dfd-konteks.svg) |
+| 2 | DFD Level 0 | [`Diagram/02-dfd-level-0.svg`](Diagram/02-dfd-level-0.svg) |
+| 3 | ERD | [`Diagram/03-erd.svg`](Diagram/03-erd.svg) |
+| 4 | UML Use Case | [`Diagram/04-uml-use-case.svg`](Diagram/04-uml-use-case.svg) |
+| 5 | UML Class | [`Diagram/05-uml-class.svg`](Diagram/05-uml-class.svg) |
+| 6 | Activity Pendaftaran Tim | [`Diagram/06-activity-pendaftaran.svg`](Diagram/06-activity-pendaftaran.svg) |
+| 7 | Activity Kelola Turnamen | [`Diagram/07-activity-kelola-turnamen.svg`](Diagram/07-activity-kelola-turnamen.svg) |
+| 8 | Activity Verifikasi dan Skor | [`Diagram/08-activity-verifikasi.svg`](Diagram/08-activity-verifikasi.svg) |
 
 ## 1. DFD Diagram Konteks
 
@@ -315,7 +329,7 @@ classDiagram
     StandingService ..> Match
 ```
 
-## 6. Activity Diagram — Pendaftaran Tim
+## 6. Activity Diagram - Pendaftaran Tim
 
 ```mermaid
 flowchart TD
@@ -332,7 +346,7 @@ flowchart TD
     K --> L([Selesai])
 ```
 
-## 7. Activity Diagram — Pengelolaan Turnamen dan Bracket
+## 7. Activity Diagram - Pengelolaan Turnamen dan Bracket
 
 ```mermaid
 flowchart TD
@@ -351,7 +365,7 @@ flowchart TD
     M --> N([Turnamen siap dimainkan])
 ```
 
-## 8. Activity Diagram — Verifikasi, Input Skor, dan Penentuan Pemenang
+## 8. Activity Diagram - Verifikasi, Input Skor, dan Penentuan Pemenang
 
 ```mermaid
 flowchart TD
@@ -382,4 +396,6 @@ flowchart TD
 - Diagram tidak memuat node yatim.
 - Format Mermaid divalidasi secara manual terhadap sintaks `flowchart`, `erDiagram`,
   dan `classDiagram`.
-- Ekspor SVG/PNG belum dilakukan; sumber Markdown menjadi acuan.
+- Salinan SVG di `Diagram/` dirender dari blok Mermaid pada dokumen ini pada
+  26 November 2026; sumber Markdown tetap menjadi acuan. Jika diagram diubah,
+  render ulang SVG agar tidak berbeda dari sumbernya.

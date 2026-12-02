@@ -1,18 +1,22 @@
 # Pengembangan Aplikasi BattleArena
 
-| Atribut       | Keterangan                                                          |
-| ------------- | ------------------------------------------------------------------- |
-| Proyek        | BattleArena                                                         |
-| Versi dokumen | 1.0                                                                 |
-| Tanggal       | 25 Nov 2026 (tahap 04); diperbarui 26 Nov 2026                      |
-| Status        | Selesai                                                             |
-| Penyusun      | Tim BattleArena                                                     |
-| Referensi     | `prompts/04-pengembangan-aplikasi.md`, dokumen 01–03, `AGENTS.md`     |
+**Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang Berbasis Web**
+
+| Atribut        | Keterangan                                                          |
+| -------------- | ------------------------------------------------------------------- |
+| Proyek         | BattleArena                                                         |
+| Kelompok       | ErrorWeb — Kelas 5.2                                                |
+| Penyusun       | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058)            |
+| Dosen Pengampu | Zikrul Khalid                                                       |
+| Versi dokumen  | 1.1                                                                 |
+| Tanggal        | 26 November 2026                                                    |
+| Status         | Selesai                                                             |
+| Referensi      | [`../01_Analisis_Kebutuhan/analisis-kebutuhan.md`](../01_Analisis_Kebutuhan/analisis-kebutuhan.md), [`../02_Rancangan_Sistem/rancangan-sistem.md`](../02_Rancangan_Sistem/rancangan-sistem.md), [`../03_Desain_UI_UX/README.md`](../03_Desain_UI_UX/README.md), [`../../AGENTS.md`](../../AGENTS.md) |
 
 ## Ringkasan
 
 Tahap ini mengubah rancangan kebutuhan dan desain menjadi aplikasi Laravel yang
-berjalan di `http://battlearena.test/`. Aplikasi memakai pola MVC dengan lapisan
+berjalan di `http://EventBattleArena.test/`. Aplikasi memakai pola MVC dengan lapisan
 service untuk aturan bisnis, Inertia.js + Vue 3 untuk antarmuka, dan Tailwind CSS 4
 untuk sistem desain “Neon Arena”. Data domain disimpan di Firebase Firestore
 melalui Admin SDK di server; peramban tidak mengakses Firebase langsung. Seluruh
@@ -25,8 +29,8 @@ Source code berada di repository proyek (`app/`, `routes/`, `resources/js/`,
 
 | Aspek            | Nilai                                                     |
 | ---------------- | --------------------------------------------------------- |
-| Repositori       | lokal: `C:\Users\Ozra Ferdian\Herd\EventBattleArena`            |
-| Branch           | `master` (HEAD `bc0a441` saat verifikasi dokumen; working tree dapat berisi perubahan lokal) |
+| Repositori       | <https://github.com/si-oss08/EventBattleArena> (remote `origin`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
+| Branch           | `main` (HEAD `bc0a441` saat verifikasi dokumen; working tree dapat berisi perubahan lokal) |
 | Framework        | Laravel 13.43.0                                           |
 | PHP              | 8.4.28                                                    |
 | Antarmuka        | Inertia.js 3.7.0, Vue 3, Tailwind CSS 4                   |

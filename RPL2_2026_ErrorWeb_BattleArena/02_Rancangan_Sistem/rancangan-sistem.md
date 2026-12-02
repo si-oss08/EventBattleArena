@@ -1,13 +1,17 @@
-# Rancangan Sistem BattleArena
+# Dokumen Rancangan Sistem BattleArena
 
-| Atribut       | Keterangan                                                          |
-| ------------- | ------------------------------------------------------------------- |
-| Proyek        | BattleArena                                                         |
-| Versi dokumen | 1.0                                                                 |
-| Tanggal       | 24 Nov 2026                                                         |
-| Status        | Final                                                               |
-| Penyusun      | Tim BattleArena                                                     |
-| Referensi     | `docs/01_Analisis_Kebutuhan/analisis-kebutuhan.md`, `DESIGN.md`      |
+**Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang Berbasis Web**
+
+| Atribut        | Keterangan                                                          |
+| -------------- | ------------------------------------------------------------------- |
+| Proyek         | BattleArena                                                         |
+| Kelompok       | ErrorWeb — Kelas 5.2                                                |
+| Penyusun       | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058)            |
+| Dosen Pengampu | Zikrul Khalid                                                       |
+| Versi dokumen  | 1.1                                                                 |
+| Tanggal        | 26 November 2026                                                    |
+| Status         | Final                                                               |
+| Referensi      | `../01_Analisis_Kebutuhan/analisis-kebutuhan.md`, `diagram-mermaid.md`, `Diagram/` |
 
 > **Catatan pembaruan 26 Nov 2026:** Firestore adalah satu-satunya basis data
 > untuk data domain. Bagian yang masih menyebut tabel, *foreign key*, *unique
@@ -40,10 +44,11 @@ sosial, notifikasi push, dan multi-organisasi.
 
 ### 1.3 Dokumen Terkait
 
-- `docs/01_Analisis_Kebutuhan/analisis-kebutuhan.md`
-- `docs/02_Rancangan_Sistem/diagram-mermaid.md`
-- `DESIGN.md`
-- `docs/03_Desain_UI_UX/README.md`
+- [`../01_Analisis_Kebutuhan/analisis-kebutuhan.md`](../01_Analisis_Kebutuhan/analisis-kebutuhan.md)
+- [`diagram-mermaid.md`](diagram-mermaid.md) dan [`Diagram/`](Diagram/)
+- [`../03_Desain_UI_UX/README.md`](../03_Desain_UI_UX/README.md)
+- [`../../DESIGN.md`](../../DESIGN.md)
+- [`../05_Pengujian_Sistem/laporan-pengujian.md`](../05_Pengujian_Sistem/laporan-pengujian.md)
 
 ## 2. Arsitektur Sistem
 
@@ -119,7 +124,7 @@ Contoh membuka `GET /turnamen/{slug}/bracket`:
 | Chart.js     | 4.x                                        |
 | Basis data   | Firebase Firestore (Admin SDK 7.3.0), server-side saja |
 | Node         | 20+                                        |
-| Lokal        | Laravel Herd `http://battlearena.test`     |
+| Lokal        | Laravel Herd `http://EventBattleArena.test`     |
 
 ## 3. Rancangan Modul
 
@@ -621,7 +626,7 @@ Risiko dan mitigasi:
 
 ### 8.1 Topologi Lokal
 
-Laravel Herd menyajikan `http://battlearena.test` dari folder proyek. Vite
+Laravel Herd menyajikan `http://EventBattleArena.test` dari folder proyek. Vite
 menangani aset saat pengembangan (`npm run dev`) atau build produksi
 (`npm run build`). Data domain berada di proyek Firestore yang diakses lewat
 kredensial Admin SDK; `DB_CONNECTION=sqlite` hanya dummy grammar Eloquent.

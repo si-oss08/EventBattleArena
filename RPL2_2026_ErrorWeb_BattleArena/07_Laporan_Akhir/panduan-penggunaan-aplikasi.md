@@ -1,28 +1,38 @@
-# Panduan Penggunaan Aplikasi BattleArena
+# Panduan Penggunaan Aplikasi
 
-**Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang**
+## BattleArena — Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang
 
-| Atribut       | Keterangan                                                    |
-| ------------- | ------------------------------------------------------------- |
-| Versi         | 1.0                                                           |
-| Tanggal       | 25 Nov 2026                                                   |
-| Status        | Final                                                         |
-| Alamat lokal  | `http://battlearena.test/`                                    |
-| Pembaca       | Pengunjung, kapten tim, anggota tim, administrator             |
+| Atribut | Keterangan |
+| --- | --- |
+| Aplikasi | BattleArena |
+| Kelompok | ErrorWeb — Kelas 5.2 |
+| Penyusun | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058) |
+| Dosen Pengampu | Zikrul Khalid |
+| Versi panduan | 1.1 |
+| Tanggal | 26 November 2026 |
+| Status | Final |
+| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
+| URL lokal | <http://EventBattleArena.test/> |
+| URL hosting | Tidak tersedia — belum dideploy |
+| Pembaca | Pengunjung, kapten tim, anggota tim, administrator |
+
+---
 
 ## Daftar Isi
 
-1. [Tentang Aplikasi](#1-tentang-aplikasi)
-2. [Memulai](#2-memulai)
-3. [Panduan Pengunjung Publik](#3-panduan-pengunjung-publik)
-4. [Panduan Kapten Tim](#4-panduan-kapten-tim)
-5. [Panduan Anggota Tim](#5-panduan-anggota-tim)
-6. [Panduan Administrator](#6-panduan-administrator)
-7. [Pengelolaan Profil](#7-pengelolaan-profil)
-8. [Arti Status dan Istilah](#8-arti-status-dan-istilah)
-9. [Penanganan Masalah Umum](#9-penanganan-masalah-umum)
-10. [Batasan dan Rekomendasi](#10-batasan-dan-rekomendasi)
-11. [Lampiran](#11-lampiran)
+| Bagian | Cakupan |
+| --- | --- |
+| 1 | Tentang aplikasi, fitur, peran, dan kebutuhan perangkat |
+| 2 | Memulai: akses, akun demo, masuk, registrasi, keluar, lupa kata sandi |
+| 3 | Panduan pengunjung publik |
+| 4 | Panduan kapten tim |
+| 5 | Panduan anggota tim |
+| 6 | Panduan administrator |
+| 7 | Pengelolaan profil |
+| 8 | Arti status dan istilah |
+| 9 | Penanganan masalah umum |
+| 10 | Batasan aplikasi dan rekomendasi |
+| Lampiran | Daftar screenshot, wireframe, peta menu, tautan, dan bantuan |
 
 ---
 
@@ -32,7 +42,7 @@ BattleArena membantu penyelenggara dan peserta turnamen MLBB mengelola seluruh
 proses dalam satu tempat: pendaftaran tim, pemeriksaan roster, bracket, jadwal,
 hasil pertandingan, klasemen, pengumuman, dan laporan.
 
-### Fitur utama
+### 1.1 Fitur Utama
 
 - Pengunjung dapat melihat turnamen, bracket, klasemen, dan pengumuman tanpa
   masuk akun.
@@ -43,7 +53,7 @@ hasil pertandingan, klasemen, pengumuman, dan laporan.
   pengguna dan pengumuman, serta mengunduh laporan CSV.
 - Tampilan dapat diatur menjadi **Terang**, **Gelap**, atau mengikuti **Sistem**.
 
-### Peran
+### 1.2 Peran Pengguna
 
 | Peran         | Yang dapat dilakukan                                                    |
 | ------------- | ----------------------------------------------------------------------- |
@@ -56,22 +66,29 @@ Akun baru otomatis berperan sebagai **Anggota**. Setelah membuat tim pertama,
 peran berubah menjadi **Kapten**. Hanya administrator yang dapat mengubah peran
 pengguna melalui halaman **Pengguna**.
 
-### Kebutuhan perangkat
+### 1.3 Kebutuhan untuk Menggunakan Aplikasi
 
-- Peramban modern: Microsoft Edge atau Chrome versi terbaru.
-- Layar minimum 375 piksel untuk tampilan ponsel; tata letak menyesuaikan tablet
-  dan komputer.
-- Koneksi internet atau akses ke `http://battlearena.test/` untuk versi lokal.
-- Tidak memerlukan aplikasi tambahan untuk semua alur utama.
+| Komponen | Kebutuhan |
+| --- | --- |
+| Perangkat | Komputer, laptop, tablet, atau ponsel |
+| Peramban | Microsoft Edge atau Chrome versi terbaru; Firefox dan Safari belum diuji |
+| Layar | Minimum 375 piksel; tata letak menyesuaikan tablet dan komputer |
+| Koneksi | Diperlukan untuk membuka aplikasi; versi lokal berjalan di `http://EventBattleArena.test/` |
+| Aplikasi tambahan | Tidak diperlukan untuk seluruh alur utama |
 
 ---
 
 ## 2. Memulai
 
-### 2.1 Membuka aplikasi
+### 2.1 Membuka Aplikasi
+
+| Lingkungan | Alamat |
+| --- | --- |
+| Lokal (Laravel Herd) | <http://EventBattleArena.test/> |
+| Publik | Belum tersedia — aplikasi belum dideploy |
 
 1. Buka peramban.
-2. Ketik `http://battlearena.test/` pada bilah alamat.
+2. Ketik `http://EventBattleArena.test/` pada bilah alamat.
 3. Tekan **Enter**. Halaman **Beranda** tampil dengan statistik dan turnamen
    terbaru.
 
@@ -128,7 +145,7 @@ masuk.
 
 ### 3.1 Beranda
 
-1. Buka `http://battlearena.test/`.
+1. Buka `http://EventBattleArena.test/`.
 2. Ringkasan jumlah turnamen, tim, dan pertandingan tampil di bagian atas.
 3. Klik **Lihat Turnamen** untuk membuka katalog, atau **Daftar Akun** untuk
    membuat akun.
@@ -401,9 +418,9 @@ komunikasi tim Anda. Aplikasi tidak menyediakan formulir bantuan khusus.
 
 ## 10. Batasan dan Rekomendasi
 
-### Batasan
+### 10.1 Batasan
 
-- Versi lokal tersedia di `http://battlearena.test/`. Belum ada URL publik
+- Versi lokal tersedia di `http://EventBattleArena.test/`. Belum ada URL publik
   karena kredensial hosting belum diberikan; status deployment adalah **Belum
   dideploy**.
 - Format **Gugur Ganda** dan **Fase Grup** saat ini memakai bracket gugur dasar.
@@ -416,7 +433,7 @@ komunikasi tim Anda. Aplikasi tidak menyediakan formulir bantuan khusus.
 - Akun demo masih aktif pada database lokal dan harus dihapus sebelum rilis
   publik.
 
-### Rekomendasi
+### 10.2 Rekomendasi
 
 1. Gunakan kata sandi yang panjang dan unik untuk setiap akun.
 2. Periksa roster sebelum menekan **Setujui**, karena keputusan administrasi
@@ -428,9 +445,9 @@ komunikasi tim Anda. Aplikasi tidak menyediakan formulir bantuan khusus.
 
 ---
 
-## 11. Lampiran
+## Lampiran
 
-### 11.1 Daftar screenshot
+### Lampiran A — Daftar Screenshot
 
 Seluruh berkas merupakan tangkapan layar asli aplikasi pada 25 Nov 2026,
 tersimpan di [`../03_Desain_UI_UX/Screenshot/`](../03_Desain_UI_UX/Screenshot/).
@@ -466,13 +483,13 @@ tersimpan di [`../03_Desain_UI_UX/Screenshot/`](../03_Desain_UI_UX/Screenshot/).
 Laporan konsol browser ada di
 [`konsol-browser.txt`](../03_Desain_UI_UX/Screenshot/konsol-browser.txt).
 
-### 11.2 Wireframe
+### Lampiran B — Daftar Wireframe
 
 18 wireframe SVG grayscale tersimpan di
 [`../03_Desain_UI_UX/Wireframe/`](../03_Desain_UI_UX/Wireframe/). Indeksnya ada
 di [`index.md`](../03_Desain_UI_UX/Wireframe/index.md).
 
-### 11.3 Peta menu
+### Lampiran C — Peta Menu
 
 | Role          | Menu utama                                                                                 |
 | ------------- | ------------------------------------------------------------------------------------------ |
@@ -485,7 +502,7 @@ Halaman **Tim Saya**, **Pendaftaran**, dan aksi pengelolaan tim tetap terlihat
 oleh anggota, tetapi perubahan ditolak. Administrator tidak memiliki menu
 **Peserta**.
 
-### 11.4 Tautan terkait
+### Lampiran D — Tautan Terkait
 
 - [README proyek](../../README.md)
 - [Indeks dokumentasi](../README.md)
@@ -495,8 +512,8 @@ oleh anggota, tetapi perubahan ditolak. Administrator tidak memiliki menu
 - [Laporan pengujian](../05_Pengujian_Sistem/laporan-pengujian.md)
 - [Status aplikasi final](../06_Aplikasi_Final/README.md)
 
-### 11.5 Bantuan
+### Lampiran E — Bantuan
 
 Untuk pertanyaan penggunaan, hubungi administrator atau penyelenggara turnamen
 melalui kanal komunikasi yang telah disepakati tim. Dokumen ini menjadi acuan
-langkah dan label tombol yang tampil pada aplikasi versi 1.0.
+langkah dan label tombol yang tampil pada aplikasi versi 1.1.

@@ -1,13 +1,19 @@
 # Laporan Pengujian Sistem BattleArena
 
-| Atribut       | Keterangan                                                    |
-| ------------- | ------------------------------------------------------------- |
-| Proyek        | BattleArena                                                   |
-| Versi dokumen | 1.0                                                           |
-| Tanggal       | 25 Nov 2026 (tahap 05); diperbarui 26 Nov 2026                |
-| Status        | Selesai                                                       |
-| Penyusun      | Tim BattleArena                                               |
-| Referensi     | `prompts/05-pengujian-sistem.md`, dokumen 01, 02, dan 04       |
+**Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang Berbasis Web**
+
+| Atribut | Keterangan |
+| --- | --- |
+| Proyek | BattleArena |
+| Kelompok | ErrorWeb — Kelas 5.2 |
+| Penguji | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058) |
+| Dosen Pengampu | Zikrul Khalid |
+| Tanggal pengujian | 25 November 2026; verifikasi ulang 26 November 2026 |
+| Versi aplikasi | Laravel 13.43.0, PHP 8.4.28 |
+| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
+| Versi dokumen | 1.1 |
+| Status akhir | **Lulus** — 119 test otomatis, 407 assertion, 0 kegagalan |
+| Referensi | `../01_Analisis_Kebutuhan/analisis-kebutuhan.md`, `../02_Rancangan_Sistem/rancangan-sistem.md`, `../04_Pengembangan_Aplikasi/README.md` |
 
 ## 1. Ringkasan Eksekutif
 
@@ -56,9 +62,9 @@ pembayaran, deploy produksi, dan audit aksesibilitas otomatis (misalnya axe).
 | Basis data test | `InMemoryRepository` (fake `DataRepository`), tanpa SQL   |
 | Sistem operasi  | Microsoft Windows NT 10.0.26300.0                          |
 | Peramban        | Microsoft Edge headless 158.0.0.0 (untuk screenshot)      |
-| Alamat lokal    | `http://battlearena.test/`                                |
+| Alamat lokal    | `http://EventBattleArena.test/`                                |
 | Tanggal         | 25 Nov 2026 (tahap 05); verifikasi ulang 26 Nov 2026      |
-| Branch / HEAD   | `master` / `bc0a441` (ada perubahan lokal belum di-commit)     |
+| Branch / HEAD   | `main` / `bc0a441` (ada perubahan lokal belum di-commit)       |
 
 Perintah pembacaan versi: `php -v`, `php artisan --version`,
 `vendor/bin/phpunit --version`.

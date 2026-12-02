@@ -1,15 +1,19 @@
 # Desain UI/UX BattleArena
 
-| Atribut        | Keterangan                                                 |
-| -------------- | ---------------------------------------------------------- |
-| Proyek         | BattleArena                                                |
-| Versi dokumen  | 1.0                                                        |
-| Tanggal        | 25 Nov 2026                                                |
-| Status         | Final                                                      |
-| Alamat lokal   | `http://battlearena.test/`                                 |
-| Deployment     | Belum dideploy                                             |
-| Penyusun       | Tim BattleArena                                            |
-| Referensi      | `DESIGN.md`, `docs/02_Rancangan_Sistem/rancangan-sistem.md` |
+**Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang Berbasis Web**
+
+| Atribut        | Keterangan                                                          |
+| -------------- | ------------------------------------------------------------------- |
+| Proyek         | BattleArena                                                         |
+| Kelompok       | ErrorWeb — Kelas 5.2                                                |
+| Penyusun       | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058)            |
+| Dosen Pengampu | Zikrul Khalid                                                       |
+| Versi dokumen  | 1.1                                                                 |
+| Tanggal        | 26 November 2026                                                    |
+| Status         | Final                                                               |
+| Alamat lokal   | <http://EventBattleArena.test/>                                          |
+| Deployment     | Belum dideploy                                                      |
+| Referensi      | [`../../DESIGN.md`](../../DESIGN.md), [`../02_Rancangan_Sistem/rancangan-sistem.md`](../02_Rancangan_Sistem/rancangan-sistem.md) |
 
 ## Ringkasan Arah Desain
 
@@ -34,7 +38,7 @@ Detail token, komponen, responsif, aksesibilitas, dan aturan "jangan" ada di
 ## Screenshot
 
 Screenshot asli diambil dari aplikasi yang berjalan di
-`http://battlearena.test/` pada 25 Nov 2026. Seluruh berkas tersimpan di
+`http://EventBattleArena.test/` pada 25 Nov 2026. Seluruh berkas tersimpan di
 [`Screenshot/`](Screenshot/); penjelasan alur dan caption juga ada di
 [`../07_Laporan_Akhir/panduan-penggunaan-aplikasi.md`](../07_Laporan_Akhir/panduan-penggunaan-aplikasi.md).
 

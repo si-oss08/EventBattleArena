@@ -1,4 +1,4 @@
-# Wireframe BattleArena
+﻿# Wireframe BattleArena
 
 Wireframe low-fidelity grayscale untuk halaman utama. Setiap berkas berukuran
 1440×900 (desktop) dan memuat judul, peran, rute, serta blok konten utama.
