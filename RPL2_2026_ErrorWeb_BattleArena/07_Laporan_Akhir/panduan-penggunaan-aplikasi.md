@@ -1,11 +1,11 @@
 # Panduan Penggunaan Aplikasi
 
-## BattleArena — Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang
+## BattleArena - Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang
 
 | Atribut | Keterangan |
 | --- | --- |
 | Aplikasi | BattleArena |
-| Kelompok | ErrorWeb — Kelas 5.2 |
+| Kelompok | ErrorWeb - Kelas 5.2 |
 | Penyusun | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058) |
 | Dosen Pengampu | Zikrul Khalid |
 | Versi panduan | 1.1 |
@@ -448,7 +448,7 @@ komunikasi tim Anda. Aplikasi tidak menyediakan formulir bantuan khusus.
 
 ## Lampiran
 
-### Lampiran A — Daftar Screenshot
+### Lampiran A - Daftar Screenshot
 
 Seluruh berkas merupakan tangkapan layar asli aplikasi pada 25 Nov 2026,
 tersimpan di [`../03_Desain_UI_UX/Screenshot/`](../03_Desain_UI_UX/Screenshot/).
@@ -484,13 +484,13 @@ tersimpan di [`../03_Desain_UI_UX/Screenshot/`](../03_Desain_UI_UX/Screenshot/).
 Laporan konsol browser ada di
 [`konsol-browser.txt`](../03_Desain_UI_UX/Screenshot/konsol-browser.txt).
 
-### Lampiran B — Daftar Wireframe
+### Lampiran B - Daftar Wireframe
 
 18 wireframe SVG grayscale tersimpan di
 [`../03_Desain_UI_UX/Wireframe/`](../03_Desain_UI_UX/Wireframe/). Indeksnya ada
 di [`index.md`](../03_Desain_UI_UX/Wireframe/index.md).
 
-### Lampiran C — Peta Menu
+### Lampiran C - Peta Menu
 
 | Role          | Menu utama                                                                                 |
 | ------------- | ------------------------------------------------------------------------------------------ |
@@ -503,7 +503,7 @@ Halaman **Tim Saya**, **Pendaftaran**, dan aksi pengelolaan tim tetap terlihat
 oleh anggota, tetapi perubahan ditolak. Administrator tidak memiliki menu
 **Peserta**.
 
-### Lampiran D — Tautan Terkait
+### Lampiran D - Tautan Terkait
 
 - [Aplikasi publik](http://event-battle-arena.infinityfreeapp.com/)
 - [README proyek](../../README.md)
@@ -514,7 +514,7 @@ oleh anggota, tetapi perubahan ditolak. Administrator tidak memiliki menu
 - [Laporan pengujian](../05_Pengujian_Sistem/laporan-pengujian.md)
 - [Status aplikasi final](../06_Aplikasi_Final/README.md)
 
-### Lampiran E — Bantuan
+### Lampiran E - Bantuan
 
 Untuk pertanyaan penggunaan, hubungi administrator atau penyelenggara turnamen
 melalui kanal komunikasi yang telah disepakati tim. Dokumen ini menjadi acuan

@@ -5,14 +5,14 @@
 | Atribut | Keterangan |
 | --- | --- |
 | Proyek | BattleArena |
-| Kelompok | ErrorWeb — Kelas 5.2 |
+| Kelompok | ErrorWeb - Kelas 5.2 |
 | Penguji | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058) |
 | Dosen Pengampu | Zikrul Khalid |
 | Tanggal pengujian | 25 November 2026; verifikasi ulang 26 November 2026 |
 | Versi aplikasi | Laravel 13.43.0, PHP 8.4.28 |
 | Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://github.com/ferdimuhammed777-ux/EventBattleArena> |
 | Versi dokumen | 1.1 |
-| Status akhir | **Lulus** — 119 test otomatis, 407 assertion, 0 kegagalan |
+| Status akhir | **Lulus** - 119 test otomatis, 407 assertion, 0 kegagalan |
 | Referensi | `../01_Analisis_Kebutuhan/analisis-kebutuhan.md`, `../02_Rancangan_Sistem/rancangan-sistem.md`, `../04_Pengembangan_Aplikasi/README.md` |
 
 ## 1. Ringkasan Eksekutif
@@ -22,7 +22,7 @@ dengan **407 assertion**, semuanya lulus, tanpa kegagalan, dalam **8,272 detik**
 (`php artisan test --compact`). Angka tersebut adalah bukti tahap sebelum migrasi
 Firestore dan sengaja dipertahankan; setelah migrasi, verifikasi ulang pada
 26 Nov 2026 menghasilkan **119 test lulus, 407 assertion, 11,610 ms (11,610
-detik)** — lihat bagian 13. Cakupan mencakup 30 kebutuhan fungsional, 10
+detik)** - lihat bagian 13. Cakupan mencakup 30 kebutuhan fungsional, 10
 kebutuhan non-fungsional yang dapat diuji, dan 15 aturan bisnis. Seluruh F memiliki
 minimal satu test; seluruh BR memiliki minimal satu test negatif.
 
@@ -98,13 +98,13 @@ Data seed lokal untuk verifikasi browser: 10 pengguna, 8 tim, 5 turnamen,
 
 ## 5. Strategi dan Metode
 
-1. **Automated feature test** — perilaku HTTP dan repository melalui Pest.
-2. **Black-box** — skenario pengguna tanpa melihat implementasi, dibuktikan dengan
+1. **Automated feature test** - perilaku HTTP dan repository melalui Pest.
+2. **Black-box** - skenario pengguna tanpa melihat implementasi, dibuktikan dengan
    test otomatis yang setara atau tangkapan layar nyata.
-3. **UAT** — alur end-to-end per peran memakai akun demo dan data seed.
-4. **Keamanan** — 403 lintas peran, IDOR, mass assignment, hash kata sandi,
+3. **UAT** - alur end-to-end per peran memakai akun demo dan data seed.
+4. **Keamanan** - 403 lintas peran, IDOR, mass assignment, hash kata sandi,
    validasi unggahan, dan injeksi input.
-5. **Regresi** — seluruh suite dijalankan ulang setelah setiap perbaikan cacat.
+5. **Regresi** - seluruh suite dijalankan ulang setelah setiap perbaikan cacat.
 
 ## 6. Hasil Pengujian Otomatis
 
@@ -251,7 +251,7 @@ yang setara maupun melalui permintaan HTTP/screenshot browser nyata.
 | BB-05 | Publik     | Turnamen draf              | Buka detail, bracket, klasemen                       | 404 pada ketiganya                            | `PublicPagesTest` lolos                         | Lulus  |
 | BB-06 | Publik     | Bracket ada                | Buka halaman bracket                                 | 200 dan babak tampil                          | `PublicPagesTest`, screenshot `04-bracket.png`  | Lulus  |
 | BB-07 | Publik     | Pertandingan selesai       | Buka klasemen                                        | Kolom Main tampil                             | `PublicPagesTest` lolos                         | Lulus  |
-| BB-08 | Publik     | —                          | Buka slug tidak ada                                  | 404                                           | `PublicPagesTest`, screenshot `08-...png`       | Lulus  |
+| BB-08 | Publik     | -                          | Buka slug tidak ada                                  | 404                                           | `PublicPagesTest`, screenshot `08-...png`       | Lulus  |
 | BB-09 | Responsif  | Layar 375 px               | Buka beranda                                         | Tanpa overflow horizontal                     | Screenshot `09-beranda-mobile-375.png`          | Lulus  |
 | BB-10 | Autentikasi| Akun demo                  | Masuk sebagai admin, kapten, anggota                 | Diarahkan ke dasbor sesuai peran               | `Auth/AuthenticationTest`, `DashboardTest`      | Lulus  |
 | BB-11 | Autentikasi| Akun ada                   | Masuk dengan sandi salah                             | Tetap tamu                                    | `Auth/AuthenticationTest` lolos                 | Lulus  |
