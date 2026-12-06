@@ -11,7 +11,7 @@
 | Versi panduan | 1.1 |
 | Tanggal | 26 November 2026 |
 | Status | Final |
-| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
+| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://github.com/ferdimuhammed777-ux/EventBattleArena> |
 | URL lokal | <http://EventBattleArena.test/> |
 | URL hosting | <http://event-battle-arena.infinityfreeapp.com/> |
 | Pembaca | Pengunjung, kapten tim, anggota tim, administrator |

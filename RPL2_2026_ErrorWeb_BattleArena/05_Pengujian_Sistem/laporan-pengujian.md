@@ -10,7 +10,7 @@
 | Dosen Pengampu | Zikrul Khalid |
 | Tanggal pengujian | 25 November 2026; verifikasi ulang 26 November 2026 |
 | Versi aplikasi | Laravel 13.43.0, PHP 8.4.28 |
-| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
+| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://github.com/ferdimuhammed777-ux/EventBattleArena> |
 | Versi dokumen | 1.1 |
 | Status akhir | **Lulus** — 119 test otomatis, 407 assertion, 0 kegagalan |
 | Referensi | `../01_Analisis_Kebutuhan/analisis-kebutuhan.md`, `../02_Rancangan_Sistem/rancangan-sistem.md`, `../04_Pengembangan_Aplikasi/README.md` |
@@ -31,7 +31,7 @@ Tiga cacat nyata ditemukan dan diperbaiki sebelum tahap 06. Tiga risiko yang
 tersisa adalah: verifikasi lintas peramban belum mencakup Firefox, pemeriksaan
 aksesibilitas masih visual/manual, dan verifikasi produksi menyeluruh belum
 dilakukan meskipun aplikasi sudah dideploy di InfinityFree
-(<http://event-battle-arena.infinityfreeapp.com/>, HTTP).
+(<https://event-battle-arena.infinityfreeapp.com/>, HTTP).
 
 ## 2. Tujuan dan Ruang Lingkup
 

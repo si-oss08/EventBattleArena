@@ -11,7 +11,7 @@
 | Status | **Dideploy** — InfinityFree (HTTP) |
 | URL lokal (Herd) | <http://EventBattleArena.test/> |
 | URL hosting | <http://event-battle-arena.infinityfreeapp.com/> |
-| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
+| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://github.com/ferdimuhammed777-ux/EventBattleArena> |
 | Versi aplikasi | Laravel 13.43.0, PHP 8.4.28 |
 | Versi dokumen | 1.1 |
 | Tanggal | 26 November 2026 |
@@ -28,7 +28,8 @@
 
 Aplikasi berjalan dan terverifikasi secara lokal, serta dapat diakses publik di
 <http://event-battle-arena.infinityfreeapp.com/>. Kode sumber tersedia di
-<https://github.com/si-oss08/EventBattleArena> (branch `main`).
+<https://github.com/si-oss08/EventBattleArena> (branch `main`),
+<https://github.com/ferdimuhammed777-ux/EventBattleArena> (branch `main`).
 
 ## Akun Demo (Lokal)
 
@@ -84,7 +85,7 @@ dapat dibuka, tetapi pengujian peramban pada lingkungan produksi belum dicatat.
 ## Panduan Deployment Laravel Cloud (Opsional)
 
 Deployment aktual dilakukan melalui InfinityFree di
-<http://event-battle-arena.infinityfreeapp.com/>. Panduan Laravel Cloud berikut
+<https://event-battle-arena.infinityfreeapp.com/>. Panduan Laravel Cloud berikut
 dipertahankan sebagai opsi bila aplikasi dipindahkan ke hosting tersebut.
 
 1. Siapkan akun Laravel Cloud dan berikan akses organisasi.
@@ -177,7 +178,7 @@ lingkungan produksi belum dicatat pada pembaruan ini.
 
 ## Batasan
 
-- URL publik tersedia di <http://event-battle-arena.infinityfreeapp.com/>
+- URL publik tersedia di <https://event-battle-arena.infinityfreeapp.com/>
   (HTTP); verifikasi produksi menyeluruh belum dilakukan.
 - HTTPS belum diverifikasi; URL publik saat ini memakai HTTP.
 - Kredensial Firestore produksi belum diverifikasi; data demo perlu dibersihkan
@@ -199,7 +200,7 @@ lingkungan produksi belum dicatat pada pembaruan ini.
 ## Tautan Terkait
 
 - [Aplikasi lokal](http://EventBattleArena.test/)
-- [Aplikasi publik](http://event-battle-arena.infinityfreeapp.com/)
+- [Aplikasi publik](https://event-battle-arena.infinityfreeapp.com/)
 - [README proyek](../../README.md)
 - [Laporan pengujian](../05_Pengujian_Sistem/laporan-pengujian.md)
 - [Panduan penggunaan](../07_Laporan_Akhir/panduan-penggunaan-aplikasi.md)

@@ -11,7 +11,7 @@
 | Teknologi | Laravel 13, PHP 8.4, Inertia.js 3 + Vue 3 + TypeScript, Tailwind CSS 4, Firebase Firestore |
 | Aplikasi lokal | <http://EventBattleArena.test/> |
 | Aplikasi publik | <http://event-battle-arena.infinityfreeapp.com/> |
-| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
+| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://github.com/ferdimuhammed777-ux/EventBattleArena> |
 | Versi dokumen | 1.1 |
 | Tanggal | 26 November 2026 |
 | Status | Final |
@@ -45,7 +45,7 @@ dari `diagram-mermaid.md`.
 | Rancangan sistem | [rancangan-sistem.md](02_Rancangan_Sistem/rancangan-sistem.md) · [PDF](02_Rancangan_Sistem/rancangan-sistem.pdf) |
 | Diagram sistem | [diagram-mermaid.md](02_Rancangan_Sistem/diagram-mermaid.md) · [SVG](02_Rancangan_Sistem/Diagram) |
 | Desain UI/UX | [README desain](03_Desain_UI_UX/README.md) · [Wireframe](03_Desain_UI_UX/Wireframe) · [Screenshot](03_Desain_UI_UX/Screenshot) |
-| Pengembangan aplikasi | [README pengembangan](04_Pengembangan_Aplikasi/README.md) · [GitHub](https://github.com/si-oss08/EventBattleArena) · [GitHub Pages](https://ferdimuhammed777-ux.github.io/EventBattleArena/) |
+| Pengembangan aplikasi | [README pengembangan](04_Pengembangan_Aplikasi/README.md) · [GitHub](https://github.com/si-oss08/EventBattleArena) · [GitHub Pages](https://github.com/ferdimuhammed777-ux/EventBattleArena) |
 | Pengujian sistem | [laporan-pengujian.md](05_Pengujian_Sistem/laporan-pengujian.md) · [PDF](05_Pengujian_Sistem/laporan-pengujian.pdf) |
 | Aplikasi final | [README aplikasi final](06_Aplikasi_Final/README.md) |
 | Panduan penggunaan | [panduan-penggunaan-aplikasi.md](07_Laporan_Akhir/panduan-penggunaan-aplikasi.md) · [PDF](07_Laporan_Akhir/panduan-penggunaan-aplikasi.pdf) |

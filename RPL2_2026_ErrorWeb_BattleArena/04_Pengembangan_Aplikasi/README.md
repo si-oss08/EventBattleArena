@@ -29,7 +29,7 @@ Source code berada di repository proyek (`app/`, `routes/`, `resources/js/`,
 
 | Aspek            | Nilai                                                     |
 | ---------------- | --------------------------------------------------------- |
-| Repositori       | <https://github.com/si-oss08/EventBattleArena> (remote `origin`), <https://ferdimuhammed777-ux.github.io/EventBattleArena/> |
+| Repositori       | <https://github.com/si-oss08/EventBattleArena> (remote `origin`), <https://github.com/ferdimuhammed777-ux/EventBattleArena> |
 | Branch           | `main` (HEAD `bc0a441` saat verifikasi dokumen; working tree dapat berisi perubahan lokal) |
 | Framework        | Laravel 13.43.0                                           |
 | PHP              | 8.4.28                                                    |
