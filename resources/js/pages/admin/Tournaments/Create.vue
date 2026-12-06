@@ -31,7 +31,11 @@ defineProps<{
         />
 
         <div class="arena-panel p-6">
-            <TournamentForm :form="store.form()" :formats="formats" :statuses="statuses" />
+            <TournamentForm
+                :form="store.form()"
+                :formats="formats"
+                :statuses="statuses"
+            />
         </div>
     </div>
 </template>

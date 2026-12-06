@@ -59,7 +59,9 @@ function isWinner(match: BracketMatch, teamId?: number): boolean {
                         :key="match.id"
                         class="arena-panel p-3"
                     >
-                        <div class="mb-2 flex items-center justify-between gap-2">
+                        <div
+                            class="mb-2 flex items-center justify-between gap-2"
+                        >
                             <span class="text-xs text-arena-faint">
                                 Pertandingan {{ match.match_number }}
                             </span>
@@ -105,7 +107,10 @@ function isWinner(match: BracketMatch, teamId?: number): boolean {
                         <p class="mt-2 text-xs text-arena-faint">
                             {{ formatDateTime(match.scheduled_at) }}
                         </p>
-                        <p v-if="match.notes" class="text-xs text-arena-warning">
+                        <p
+                            v-if="match.notes"
+                            class="text-xs text-arena-warning"
+                        >
                             {{ match.notes }}
                         </p>
                     </article>

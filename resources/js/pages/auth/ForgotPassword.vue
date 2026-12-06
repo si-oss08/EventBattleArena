@@ -12,7 +12,8 @@ import { email } from '@/routes/password';
 defineOptions({
     layout: {
         title: 'Lupa kata sandi',
-        description: 'Masukkan email Anda untuk menerima tautan pengaturan ulang kata sandi.',
+        description:
+            'Masukkan email Anda untuk menerima tautan pengaturan ulang kata sandi.',
     },
 });
 

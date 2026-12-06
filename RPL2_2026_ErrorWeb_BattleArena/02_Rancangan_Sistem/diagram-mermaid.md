@@ -1,31 +1,31 @@
 # Diagram Sistem BattleArena
 
-| Atribut       | Keterangan                                                          |
-| ------------- | ------------------------------------------------------------------- |
-| Proyek        | BattleArena                                                         |
-| Kelompok      | ErrorWeb - Kelas 5.2                                                |
-| Penyusun      | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058)            |
-| Dosen Pengampu| Zikrul Khalid                                                       |
-| Versi dokumen | 1.1                                                                 |
-| Tanggal       | 26 November 2026                                                    |
-| Status        | Final                                                               |
-| Referensi     | `rancangan-sistem.md`, `../01_Analisis_Kebutuhan/analisis-kebutuhan.md` |
+| Atribut        | Keterangan                                                              |
+| -------------- | ----------------------------------------------------------------------- |
+| Proyek         | BattleArena                                                             |
+| Kelompok       | ErrorWeb - Kelas 5.2                                                    |
+| Penyusun       | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058)                |
+| Dosen Pengampu | Zikrul Khalid                                                           |
+| Versi dokumen  | 1.1                                                                     |
+| Tanggal        | 26 November 2026                                                        |
+| Status         | Final                                                                   |
+| Referensi      | `rancangan-sistem.md`, `../01_Analisis_Kebutuhan/analisis-kebutuhan.md` |
 
 Seluruh diagram memakai Mermaid dan disimpan sebagai sumber utama. Salinan SVG
 hasil render disimpan di [`Diagram/`](Diagram/) agar mudah dibuka tanpa peramban
 yang mendukung Mermaid. Mermaid tetap dapat dirender langsung oleh GitHub,
 GitLab, VS Code, atau Mermaid Live.
 
-| No | Bagian | Berkas SVG |
-| ---: | --- | --- |
-| 1 | DFD Diagram Konteks | [`Diagram/01-dfd-konteks.svg`](Diagram/01-dfd-konteks.svg) |
-| 2 | DFD Level 0 | [`Diagram/02-dfd-level-0.svg`](Diagram/02-dfd-level-0.svg) |
-| 3 | ERD | [`Diagram/03-erd.svg`](Diagram/03-erd.svg) |
-| 4 | UML Use Case | [`Diagram/04-uml-use-case.svg`](Diagram/04-uml-use-case.svg) |
-| 5 | UML Class | [`Diagram/05-uml-class.svg`](Diagram/05-uml-class.svg) |
-| 6 | Activity Pendaftaran Tim | [`Diagram/06-activity-pendaftaran.svg`](Diagram/06-activity-pendaftaran.svg) |
-| 7 | Activity Kelola Turnamen | [`Diagram/07-activity-kelola-turnamen.svg`](Diagram/07-activity-kelola-turnamen.svg) |
-| 8 | Activity Verifikasi dan Skor | [`Diagram/08-activity-verifikasi.svg`](Diagram/08-activity-verifikasi.svg) |
+|  No | Bagian                       | Berkas SVG                                                                           |
+| --: | ---------------------------- | ------------------------------------------------------------------------------------ |
+|   1 | DFD Diagram Konteks          | [`Diagram/01-dfd-konteks.svg`](Diagram/01-dfd-konteks.svg)                           |
+|   2 | DFD Level 0                  | [`Diagram/02-dfd-level-0.svg`](Diagram/02-dfd-level-0.svg)                           |
+|   3 | ERD                          | [`Diagram/03-erd.svg`](Diagram/03-erd.svg)                                           |
+|   4 | UML Use Case                 | [`Diagram/04-uml-use-case.svg`](Diagram/04-uml-use-case.svg)                         |
+|   5 | UML Class                    | [`Diagram/05-uml-class.svg`](Diagram/05-uml-class.svg)                               |
+|   6 | Activity Pendaftaran Tim     | [`Diagram/06-activity-pendaftaran.svg`](Diagram/06-activity-pendaftaran.svg)         |
+|   7 | Activity Kelola Turnamen     | [`Diagram/07-activity-kelola-turnamen.svg`](Diagram/07-activity-kelola-turnamen.svg) |
+|   8 | Activity Verifikasi dan Skor | [`Diagram/08-activity-verifikasi.svg`](Diagram/08-activity-verifikasi.svg)           |
 
 ## 1. DFD Diagram Konteks
 

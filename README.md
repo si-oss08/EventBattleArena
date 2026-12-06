@@ -6,15 +6,15 @@ BattleArena menyatukan pendaftaran tim, verifikasi roster, bracket, jadwal, hasi
 pertandingan, klasemen, pengumuman, dan laporan dalam satu aplikasi. Antarmuka
 memakai Bahasa Indonesia dengan tema gelap “Neon Arena”.
 
-| Aspek            | Nilai                                                      |
-| ---------------- | ---------------------------------------------------------- |
-| Versi aplikasi   | 1.0                                                        |
-| Alamat lokal     | `http://battlearena.test/`                                 |
-| Alamat publik    | <http://event-battle-arena.infinityfreeapp.com/>           |
-| Status deployment | **Dideploy** — InfinityFree (HTTP)                        |
-| Bahasa           | Indonesia                                                  |
-| Zona waktu       | `Asia/Jakarta`                                             |
-| Branch           | `master`                                                   |
+| Aspek             | Nilai                                            |
+| ----------------- | ------------------------------------------------ |
+| Versi aplikasi    | 1.0                                              |
+| Alamat lokal      | `http://battlearena.test/`                       |
+| Alamat publik     | <http://event-battle-arena.infinityfreeapp.com/> |
+| Status deployment | **Dideploy** — InfinityFree (HTTP)               |
+| Bahasa            | Indonesia                                        |
+| Zona waktu        | `Asia/Jakarta`                                   |
+| Branch            | `master`                                         |
 
 ## Fitur Utama
 
@@ -35,21 +35,21 @@ memakai Bahasa Indonesia dengan tema gelap “Neon Arena”.
 
 ## Teknologi
 
-| Lapisan       | Teknologi                                                     |
-| ------------- | ------------------------------------------------------------- |
-| Backend       | PHP 8.4, Laravel 13, Laravel Fortify                          |
-| Frontend      | Inertia.js 3, Vue 3, TypeScript, Tailwind CSS 4, Chart.js     |
-| Basis data    | Firebase Firestore — satu-satunya penyimpanan data domain     |
-| Firebase SDK  | `kreait/laravel-firebase` 7.3.0 (Admin SDK, server-side)       |
-| Pengujian     | Pest 5, PHPUnit 13; repositori `InMemoryRepository`            |
-| Build         | Vite, Laravel Wayfinder, Laravel Pint                         |
-| Lingkungan    | Laravel Herd pada `http://battlearena.test/`                  |
+| Lapisan      | Teknologi                                                 |
+| ------------ | --------------------------------------------------------- |
+| Backend      | PHP 8.4, Laravel 13, Laravel Fortify                      |
+| Frontend     | Inertia.js 3, Vue 3, TypeScript, Tailwind CSS 4, Chart.js |
+| Basis data   | Firebase Firestore — satu-satunya penyimpanan data domain |
+| Firebase SDK | `kreait/laravel-firebase` 7.3.0 (Admin SDK, server-side)  |
+| Pengujian    | Pest 5, PHPUnit 13; repositori `InMemoryRepository`       |
+| Build        | Vite, Laravel Wayfinder, Laravel Pint                     |
+| Lingkungan   | Laravel Herd pada `http://battlearena.test/`              |
 
 > **Catatan basis data:** Firestore adalah satu-satunya basis data aplikasi untuk
 > data domain; peramban tidak pernah mengakses Firebase langsung. Autentikasi
-> tetap memakai Laravel/Fortify, dengan token reset kata sandi pada *cache*
+> tetap memakai Laravel/Fortify, dengan token reset kata sandi pada _cache_
 > Laravel. Model tetap turun dari Eloquent melalui `App\Models\FirestoreModel`
-> agar factory, cast, relasi, *route binding*, dan test tetap berfungsi; akses
+> agar factory, cast, relasi, _route binding_, dan test tetap berfungsi; akses
 > data melewati abstraksi `DataRepository` (`FirestoreRepository` /
 > `InMemoryRepository`) dan `FirestoreQueryBuilder`. Migrasi SQL tersisa hanya
 > sebagai artefak desain historis. Kunci akses dinonaktifkan karena
@@ -105,7 +105,7 @@ Buka `http://battlearena.test/`. Untuk menjalankan server pengembangan
 composer run dev
 ```
 
-Jika muncul galat *Unable to locate file in Vite manifest*, jalankan
+Jika muncul galat _Unable to locate file in Vite manifest_, jalankan
 `npm run build` atau biarkan `composer run dev` menjalankan Vite.
 
 ## Akun Demo
@@ -157,16 +157,16 @@ DESIGN.md                # sistem desain
 
 ## Dokumentasi
 
-| Dokumen | Isi |
-| --- | --- |
-| [Indeks dokumentasi](docs/README.md) | Status dan tautan seluruh tahap |
-| [Analisis kebutuhan](docs/01_Analisis_Kebutuhan/analisis-kebutuhan.md) | F-01–F-30, NF-01–NF-10, BR-01–BR-15 |
-| [Rancangan sistem](docs/02_Rancangan_Sistem/rancangan-sistem.md) | Arsitektur, RBAC, ERD, rute, keterlacakan |
-| [Diagram](docs/02_Rancangan_Sistem/diagram-mermaid.md) | DFD, ERD, use case, class, activity |
-| [Desain UI/UX](docs/03_Desain_UI_UX/README.md) | Design system, wireframe, 25 screenshot |
-| [Pengembangan](docs/04_Pengembangan_Aplikasi/README.md) | Modul dan struktur implementasi |
-| [Pengujian](docs/05_Pengujian_Sistem/laporan-pengujian.md) | 119 test, 40 black-box, 14 UAT, cacat |
-| [Aplikasi final](docs/06_Aplikasi_Final/README.md) | Verifikasi lokal dan panduan deployment |
+| Dokumen                                                                    | Isi                                             |
+| -------------------------------------------------------------------------- | ----------------------------------------------- |
+| [Indeks dokumentasi](docs/README.md)                                       | Status dan tautan seluruh tahap                 |
+| [Analisis kebutuhan](docs/01_Analisis_Kebutuhan/analisis-kebutuhan.md)     | F-01–F-30, NF-01–NF-10, BR-01–BR-15             |
+| [Rancangan sistem](docs/02_Rancangan_Sistem/rancangan-sistem.md)           | Arsitektur, RBAC, ERD, rute, keterlacakan       |
+| [Diagram](docs/02_Rancangan_Sistem/diagram-mermaid.md)                     | DFD, ERD, use case, class, activity             |
+| [Desain UI/UX](docs/03_Desain_UI_UX/README.md)                             | Design system, wireframe, 25 screenshot         |
+| [Pengembangan](docs/04_Pengembangan_Aplikasi/README.md)                    | Modul dan struktur implementasi                 |
+| [Pengujian](docs/05_Pengujian_Sistem/laporan-pengujian.md)                 | 119 test, 40 black-box, 14 UAT, cacat           |
+| [Aplikasi final](docs/06_Aplikasi_Final/README.md)                         | Verifikasi lokal dan panduan deployment         |
 | [Panduan penggunaan](docs/07_Laporan_Akhir/panduan-penggunaan-aplikasi.md) | Alur lengkap per peran, status, troubleshooting |
 
 ## Batasan

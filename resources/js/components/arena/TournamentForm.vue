@@ -37,11 +37,7 @@ const model = (value?: string | number | null): string | number | undefined =>
 </script>
 
 <template>
-    <Form
-        v-bind="form"
-        v-slot="{ errors, processing }"
-        class="space-y-5"
-    >
+    <Form v-bind="form" v-slot="{ errors, processing }" class="space-y-5">
         <div class="grid gap-4 md:grid-cols-2">
             <div class="grid gap-2 md:col-span-2">
                 <Label for="name">Nama turnamen</Label>
@@ -64,7 +60,11 @@ const model = (value?: string | number | null): string | number | undefined =>
                     class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     :value="tournament?.format ?? formats[0]?.value"
                 >
-                    <option v-for="option in formats" :key="option.value" :value="option.value">
+                    <option
+                        v-for="option in formats"
+                        :key="option.value"
+                        :value="option.value"
+                    >
                         {{ option.label }}
                     </option>
                 </select>
@@ -79,7 +79,11 @@ const model = (value?: string | number | null): string | number | undefined =>
                     class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                     :value="tournament?.status ?? 'draft'"
                 >
-                    <option v-for="option in statuses" :key="option.value" :value="option.value">
+                    <option
+                        v-for="option in statuses"
+                        :key="option.value"
+                        :value="option.value"
+                    >
                         {{ option.label }}
                     </option>
                 </select>

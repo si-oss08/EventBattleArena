@@ -72,12 +72,18 @@ function opponent(match: Match): string {
                 </div>
 
                 <div class="flex items-center justify-between gap-3">
-                    <p class="font-display text-lg font-semibold">{{ team.name }}</p>
+                    <p class="font-display text-lg font-semibold">
+                        {{ team.name }}
+                    </p>
                     <span class="text-xs text-arena-faint">vs</span>
-                    <p class="text-right font-display text-lg font-semibold">{{ opponent(match) }}</p>
+                    <p class="text-right font-display text-lg font-semibold">
+                        {{ opponent(match) }}
+                    </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-4 border-t border-arena-line pt-3 text-xs text-arena-muted">
+                <div
+                    class="flex flex-wrap items-center gap-4 border-t border-arena-line pt-3 text-xs text-arena-muted"
+                >
                     <span class="inline-flex items-center gap-1">
                         <CalendarDays class="size-3.5" aria-hidden="true" />
                         {{ formatDateTime(match.scheduled_at) }}

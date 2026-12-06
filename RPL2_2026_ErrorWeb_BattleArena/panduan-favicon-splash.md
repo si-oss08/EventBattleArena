@@ -26,11 +26,11 @@ Semua path di bawah sudah memakai prefiks `/favicon/`, termasuk `src` ikon di
 
 ## URL di Herd
 
-| Proyek | Favicon | Splash |
-| --- | --- | --- |
+| Proyek      | Favicon                                            | Splash                                            |
+| ----------- | -------------------------------------------------- | ------------------------------------------------- |
 | BattleArena | `http://EventBattleArena.test/favicon/favicon.svg` | `http://EventBattleArena.test/splash/splash.html` |
-| event-kita | `http://event-kita.test/favicon/favicon.svg` | `http://event-kita.test/splash/splash.html` |
-| EventSphere | `http://eventsphere.test/favicon/favicon.svg` | `http://eventsphere.test/splash/splash.html` |
+| event-kita  | `http://event-kita.test/favicon/favicon.svg`       | `http://event-kita.test/splash/splash.html`       |
+| EventSphere | `http://eventsphere.test/favicon/favicon.svg`      | `http://eventsphere.test/splash/splash.html`      |
 
 Herd menyajikan situsnya otomatis, jadi tidak perlu menjalankan web server.
 
@@ -41,16 +41,16 @@ Herd menyajikan situsnya otomatis, jadi tidak perlu menjalankan web server.
 Tautan berikut sudah dipasang di `<head>` `resources/views/app.blade.php`:
 
 ```html
-<link rel="icon" href="/favicon/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
+<link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
 ```
 
 Manifest belum ditautkan. Tambahkan baris ini bila ikon Android dan nama aplikasi
 pada layar utama ingin dipakai:
 
 ```html
-<link rel="manifest" href="/favicon/site.webmanifest">
+<link rel="manifest" href="/favicon/site.webmanifest" />
 ```
 
 ### event-kita
@@ -59,10 +59,10 @@ Folder sudah disalin ke `public/`, tetapi tautannya **belum** dipasang. Tambahka
 ini ke `<head>` pada `resources/views/layouts/app.blade.php`:
 
 ```html
-<link rel="icon" href="/favicon/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png">
-<link rel="manifest" href="/favicon/site.webmanifest">
+<link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+<link rel="manifest" href="/favicon/site.webmanifest" />
 ```
 
 ### EventSphere
@@ -93,12 +93,12 @@ tujuan:
 
 Pengaturan cepat:
 
-| Bagian | Nilai | Keterangan |
-| --- | --- | --- |
-| `DURATION` | `2000` | Total animasi dalam milidetik |
-| `FADE` | `300` | Lama transisi memudar di akhir |
-| `--s` | otomatis | Skala kecepatan, dihitung dari `DURATION / 2000` |
-| `prefers-reduced-motion` | — | Animasi dimatikan, splash tetap singkat |
+| Bagian                   | Nilai    | Keterangan                                       |
+| ------------------------ | -------- | ------------------------------------------------ |
+| `DURATION`               | `2000`   | Total animasi dalam milidetik                    |
+| `FADE`                   | `300`    | Lama transisi memudar di akhir                   |
+| `--s`                    | otomatis | Skala kecepatan, dihitung dari `DURATION / 2000` |
+| `prefers-reduced-motion` | —        | Animasi dimatikan, splash tetap singkat          |
 
 Splash mengirim event `splash:done` setelah elemen dihapus:
 
@@ -116,5 +116,5 @@ window.addEventListener('splash:done', () => {
   `sizes` dan `type` sesuai.
 - Untuk menyebarkan ke proyek lain, salin ulang kedua folder ke `public/`
   proyek tersebut.
-- Setelah mengganti aset, lakukan *hard refresh* (Ctrl+F5) agar peramban tidak
+- Setelah mengganti aset, lakukan _hard refresh_ (Ctrl+F5) agar peramban tidak
   memakai favicon dari cache.

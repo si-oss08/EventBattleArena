@@ -32,7 +32,9 @@ const props = defineProps<{
     >
         <div class="flex items-start justify-between gap-3">
             <div class="space-y-1">
-                <p class="text-xs font-medium tracking-wide text-arena-faint uppercase">
+                <p
+                    class="text-xs font-medium tracking-wide text-arena-faint uppercase"
+                >
                     {{ tournament.format_label }}
                 </p>
                 <h2
@@ -53,7 +55,10 @@ const props = defineProps<{
 
         <dl class="mt-auto grid grid-cols-2 gap-3 text-sm">
             <div class="flex items-center gap-2 text-arena-muted">
-                <CalendarDays class="size-4 text-arena-faint" aria-hidden="true" />
+                <CalendarDays
+                    class="size-4 text-arena-faint"
+                    aria-hidden="true"
+                />
                 <span>{{ formatDate(tournament.start_date) }}</span>
             </div>
             <div class="flex items-center gap-2 text-arena-muted">

@@ -72,7 +72,9 @@ const mainNavItems = isAdmin ? adminNav : pesertaNav;
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton size="lg" as-child>
-                        <Link :href="isAdmin ? dashboard() : pesertaDashboard()">
+                        <Link
+                            :href="isAdmin ? dashboard() : pesertaDashboard()"
+                        >
                             <AppLogo />
                         </Link>
                     </SidebarMenuButton>
@@ -81,7 +83,10 @@ const mainNavItems = isAdmin ? adminNav : pesertaNav;
         </SidebarHeader>
 
         <SidebarContent>
-            <NavMain :items="mainNavItems" :label="isAdmin ? 'Administrasi' : 'Peserta'" />
+            <NavMain
+                :items="mainNavItems"
+                :label="isAdmin ? 'Administrasi' : 'Peserta'"
+            />
         </SidebarContent>
 
         <SidebarFooter>

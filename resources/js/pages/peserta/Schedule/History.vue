@@ -61,7 +61,9 @@ function isWin(match: Match): boolean {
         <div v-if="team && matches.length" class="arena-panel overflow-hidden">
             <div class="scrollbar-thin overflow-x-auto">
                 <table class="w-full min-w-[760px] text-sm">
-                    <thead class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase">
+                    <thead
+                        class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase"
+                    >
                         <tr>
                             <th class="px-4 py-3">Turnamen</th>
                             <th class="px-4 py-3">Lawan</th>
@@ -71,17 +73,25 @@ function isWin(match: Match): boolean {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="match in matches" :key="match.id" class="border-t border-arena-line">
+                        <tr
+                            v-for="match in matches"
+                            :key="match.id"
+                            class="border-t border-arena-line"
+                        >
                             <td class="px-4 py-3">
                                 <Link
-                                    :href="tournamentShow(match.tournament.slug)"
+                                    :href="
+                                        tournamentShow(match.tournament.slug)
+                                    "
                                     class="hover:text-arena-accent"
                                 >
                                     {{ match.tournament.name }}
                                 </Link>
                             </td>
                             <td class="px-4 py-3">{{ opponent(match) }}</td>
-                            <td class="px-4 py-3 text-center font-display font-semibold tabular-nums">
+                            <td
+                                class="px-4 py-3 text-center font-display font-semibold tabular-nums"
+                            >
                                 {{ score(match) }}
                             </td>
                             <td class="px-4 py-3">

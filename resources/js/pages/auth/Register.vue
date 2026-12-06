@@ -17,7 +17,8 @@ defineProps<{
 defineOptions({
     layout: {
         title: 'Buat akun BattleArena',
-        description: 'Isi data diri Anda untuk mulai mengelola tim dan mengikuti turnamen.',
+        description:
+            'Isi data diri Anda untuk mulai mengelola tim dan mengikuti turnamen.',
     },
 });
 </script>

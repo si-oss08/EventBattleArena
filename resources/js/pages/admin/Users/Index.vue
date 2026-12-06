@@ -60,7 +60,11 @@ function changeRole(user: UserRow, event: Event): void {
 }
 
 function remove(user: UserRow): void {
-    if (!confirm(`Hapus akun ${user.name} (${user.email})? Tindakan ini tidak dapat dibatalkan.`)) {
+    if (
+        !confirm(
+            `Hapus akun ${user.name} (${user.email})? Tindakan ini tidak dapat dibatalkan.`,
+        )
+    ) {
         return;
     }
 
@@ -79,8 +83,16 @@ function remove(user: UserRow): void {
         />
 
         <div class="grid gap-4 sm:grid-cols-3">
-            <StatCard label="Administrator" :value="counts.admin" accent="violet" />
-            <StatCard label="Kapten tim" :value="counts.kapten" accent="accent" />
+            <StatCard
+                label="Administrator"
+                :value="counts.admin"
+                accent="violet"
+            />
+            <StatCard
+                label="Kapten tim"
+                :value="counts.kapten"
+                accent="accent"
+            />
             <StatCard label="Anggota" :value="counts.anggota" />
         </div>
 
@@ -112,7 +124,11 @@ function remove(user: UserRow): void {
                     class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                     <option value="">Semua peran</option>
-                    <option v-for="(label, value) in roles" :key="value" :value="value">
+                    <option
+                        v-for="(label, value) in roles"
+                        :key="value"
+                        :value="value"
+                    >
                         {{ label }}
                     </option>
                 </select>
@@ -123,7 +139,11 @@ function remove(user: UserRow): void {
                 <Button
                     type="button"
                     variant="outline"
-                    @click="filtersState.q = ''; filtersState.role = ''; submit()"
+                    @click="
+                        filtersState.q = '';
+                        filtersState.role = '';
+                        submit();
+                    "
                 >
                     Reset
                 </Button>
@@ -133,7 +153,9 @@ function remove(user: UserRow): void {
         <div v-if="users.data.length" class="arena-panel overflow-hidden">
             <div class="scrollbar-thin overflow-x-auto">
                 <table class="w-full min-w-[880px] text-sm">
-                    <thead class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase">
+                    <thead
+                        class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase"
+                    >
                         <tr>
                             <th class="px-4 py-3">Pengguna</th>
                             <th class="px-4 py-3">Peran</th>
@@ -144,10 +166,16 @@ function remove(user: UserRow): void {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="user in users.data" :key="user.id" class="border-t border-arena-line">
+                        <tr
+                            v-for="user in users.data"
+                            :key="user.id"
+                            class="border-t border-arena-line"
+                        >
                             <td class="px-4 py-3">
                                 <p class="font-medium">{{ user.name }}</p>
-                                <p class="text-xs text-arena-faint">{{ user.email }}</p>
+                                <p class="text-xs text-arena-faint">
+                                    {{ user.email }}
+                                </p>
                             </td>
                             <td class="px-4 py-3">
                                 <select
@@ -156,14 +184,24 @@ function remove(user: UserRow): void {
                                     :aria-label="`Peran ${user.name}`"
                                     @change="changeRole(user, $event)"
                                 >
-                                    <option v-for="(label, value) in roles" :key="value" :value="value">
+                                    <option
+                                        v-for="(label, value) in roles"
+                                        :key="value"
+                                        :value="value"
+                                    >
                                         {{ label }}
                                     </option>
                                 </select>
                             </td>
-                            <td class="px-4 py-3 text-right tabular-nums">{{ user.team_count }}</td>
-                            <td class="px-4 py-3 text-right tabular-nums">{{ user.team_members_count }}</td>
-                            <td class="px-4 py-3 text-xs text-arena-muted">{{ formatDate(user.created_at) }}</td>
+                            <td class="px-4 py-3 text-right tabular-nums">
+                                {{ user.team_count }}
+                            </td>
+                            <td class="px-4 py-3 text-right tabular-nums">
+                                {{ user.team_members_count }}
+                            </td>
+                            <td class="px-4 py-3 text-xs text-arena-muted">
+                                {{ formatDate(user.created_at) }}
+                            </td>
                             <td class="px-4 py-3 text-right">
                                 <button
                                     type="button"

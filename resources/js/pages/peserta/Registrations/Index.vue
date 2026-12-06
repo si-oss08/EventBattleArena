@@ -64,7 +64,9 @@ function register(tournamentId: number): void {
 }
 
 function cancel(registration: Registration): void {
-    if (!confirm(`Batalkan pendaftaran pada ${registration.tournament?.name}?`)) {
+    if (
+        !confirm(`Batalkan pendaftaran pada ${registration.tournament?.name}?`)
+    ) {
         return;
     }
 
@@ -86,18 +88,35 @@ function cancel(registration: Registration): void {
 
         <template v-if="team">
             <div class="grid gap-4 sm:grid-cols-3">
-                <StatCard label="Menunggu" :value="summary.pending" accent="warning" />
-                <StatCard label="Disetujui" :value="summary.approved" accent="accent" />
-                <StatCard label="Ditolak" :value="summary.rejected" accent="danger" />
+                <StatCard
+                    label="Menunggu"
+                    :value="summary.pending"
+                    accent="warning"
+                />
+                <StatCard
+                    label="Disetujui"
+                    :value="summary.approved"
+                    accent="accent"
+                />
+                <StatCard
+                    label="Ditolak"
+                    :value="summary.rejected"
+                    accent="danger"
+                />
             </div>
 
             <section class="space-y-3">
                 <h2 class="text-xl font-bold">Riwayat Pendaftaran</h2>
 
-                <div v-if="team.registrations.length" class="arena-panel overflow-hidden">
+                <div
+                    v-if="team.registrations.length"
+                    class="arena-panel overflow-hidden"
+                >
                     <div class="scrollbar-thin overflow-x-auto">
                         <table class="w-full min-w-[720px] text-sm">
-                            <thead class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase">
+                            <thead
+                                class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase"
+                            >
                                 <tr>
                                     <th class="px-4 py-3">Turnamen</th>
                                     <th class="px-4 py-3">Dikirim</th>
@@ -115,36 +134,59 @@ function cancel(registration: Registration): void {
                                     <td class="px-4 py-3">
                                         <Link
                                             v-if="registration.tournament"
-                                            :href="tournamentShow(registration.tournament.slug)"
+                                            :href="
+                                                tournamentShow(
+                                                    registration.tournament
+                                                        .slug,
+                                                )
+                                            "
                                             class="font-medium hover:text-arena-accent"
                                         >
                                             {{ registration.tournament.name }}
                                         </Link>
-                                        <span v-else class="text-arena-muted">Turnamen dihapus</span>
+                                        <span v-else class="text-arena-muted"
+                                            >Turnamen dihapus</span
+                                        >
                                     </td>
                                     <td class="px-4 py-3 text-arena-muted">
-                                        {{ formatDate(registration.created_at) }}
+                                        {{
+                                            formatDate(registration.created_at)
+                                        }}
                                     </td>
                                     <td class="px-4 py-3">
                                         <StatusBadge
                                             :label="registration.status_label"
-                                            :badge-class="registration.status_badge"
+                                            :badge-class="
+                                                registration.status_badge
+                                            "
                                         />
                                     </td>
-                                    <td class="max-w-[240px] px-4 py-3 text-xs text-arena-muted">
+                                    <td
+                                        class="max-w-[240px] px-4 py-3 text-xs text-arena-muted"
+                                    >
                                         {{ registration.note ?? '—' }}
                                     </td>
                                     <td class="px-4 py-3 text-right">
                                         <button
-                                            v-if="registration.status === 'pending'"
+                                            v-if="
+                                                registration.status ===
+                                                'pending'
+                                            "
                                             type="button"
                                             class="inline-flex h-8 items-center gap-1 rounded-md border border-arena-danger/40 px-3 text-xs font-medium text-arena-danger hover:bg-arena-danger/10"
                                             @click="cancel(registration)"
                                         >
-                                            <X class="size-3" aria-hidden="true" />
+                                            <X
+                                                class="size-3"
+                                                aria-hidden="true"
+                                            />
                                             Batalkan
                                         </button>
-                                        <span v-else class="text-xs text-arena-faint">—</span>
+                                        <span
+                                            v-else
+                                            class="text-xs text-arena-faint"
+                                            >—</span
+                                        >
                                     </td>
                                 </tr>
                             </tbody>
@@ -160,9 +202,14 @@ function cancel(registration: Registration): void {
             </section>
 
             <section class="space-y-3">
-                <h2 class="text-xl font-bold">Turnamen yang Membuka Pendaftaran</h2>
+                <h2 class="text-xl font-bold">
+                    Turnamen yang Membuka Pendaftaran
+                </h2>
 
-                <div v-if="openTournaments.length" class="grid gap-4 md:grid-cols-2">
+                <div
+                    v-if="openTournaments.length"
+                    class="grid gap-4 md:grid-cols-2"
+                >
                     <article
                         v-for="tournament in openTournaments"
                         :key="tournament.id"
@@ -175,25 +222,40 @@ function cancel(registration: Registration): void {
                             >
                                 {{ tournament.name }}
                             </Link>
-                            <span class="text-xs text-arena-muted">{{ tournament.format_label }}</span>
+                            <span class="text-xs text-arena-muted">{{
+                                tournament.format_label
+                            }}</span>
                         </div>
                         <p class="text-xs text-arena-muted">
-                            Pendaftaran ditutup {{ formatDate(tournament.registration_end) }} ·
-                            {{ tournament.approved_registrations_count }}/{{ tournament.max_teams }} tim
+                            Pendaftaran ditutup
+                            {{ formatDate(tournament.registration_end) }} ·
+                            {{ tournament.approved_registrations_count }}/{{
+                                tournament.max_teams
+                            }}
+                            tim
                         </p>
 
-                        <div class="mt-auto flex items-center justify-between gap-3 border-t border-arena-line pt-3">
+                        <div
+                            class="mt-auto flex items-center justify-between gap-3 border-t border-arena-line pt-3"
+                        >
                             <p
                                 v-if="team.members.length < 5"
                                 class="text-xs text-arena-warning"
                             >
-                                Roster kurang {{ 5 - team.members.length }} anggota.
+                                Roster kurang
+                                {{ 5 - team.members.length }} anggota.
                             </p>
-                            <p v-else class="text-xs text-arena-muted">Roster memenuhi syarat.</p>
+                            <p v-else class="text-xs text-arena-muted">
+                                Roster memenuhi syarat.
+                            </p>
 
                             <Button
                                 size="sm"
-                                :disabled="team.members.length < 5 || tournament.approved_registrations_count >= tournament.max_teams"
+                                :disabled="
+                                    team.members.length < 5 ||
+                                    tournament.approved_registrations_count >=
+                                        tournament.max_teams
+                                "
                                 @click="register(tournament.id)"
                             >
                                 <Plus class="size-4" aria-hidden="true" />

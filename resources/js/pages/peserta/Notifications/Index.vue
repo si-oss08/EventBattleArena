@@ -38,22 +38,36 @@ defineProps<{
                 <span
                     class="flex size-10 shrink-0 items-center justify-center rounded-full border border-arena-line-strong text-arena-muted"
                 >
-                    <ClipboardList v-if="item.type === 'registration'" class="size-4" aria-hidden="true" />
+                    <ClipboardList
+                        v-if="item.type === 'registration'"
+                        class="size-4"
+                        aria-hidden="true"
+                    />
                     <CalendarDays v-else class="size-4" aria-hidden="true" />
                 </span>
 
                 <div class="min-w-0 space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
-                        <h2 class="font-display text-base font-semibold">{{ item.title }}</h2>
+                        <h2 class="font-display text-base font-semibold">
+                            {{ item.title }}
+                        </h2>
                         <span
                             class="inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium"
                             :class="item.badge"
                         >
-                            {{ item.type === 'registration' ? 'Pendaftaran' : 'Pertandingan' }}
+                            {{
+                                item.type === 'registration'
+                                    ? 'Pendaftaran'
+                                    : 'Pertandingan'
+                            }}
                         </span>
                     </div>
-                    <p class="text-sm text-arena-muted">{{ item.description }}</p>
-                    <p class="text-xs text-arena-faint">{{ formatDateTime(item.at) }}</p>
+                    <p class="text-sm text-arena-muted">
+                        {{ item.description }}
+                    </p>
+                    <p class="text-xs text-arena-faint">
+                        {{ formatDateTime(item.at) }}
+                    </p>
                 </div>
             </article>
         </div>

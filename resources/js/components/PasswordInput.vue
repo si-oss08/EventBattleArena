@@ -39,9 +39,7 @@ defineExpose({
                 )
             "
             :aria-label="
-                showPassword
-                    ? 'Sembunyikan kata sandi'
-                    : 'Tampilkan kata sandi'
+                showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'
             "
             :tabindex="-1"
         >

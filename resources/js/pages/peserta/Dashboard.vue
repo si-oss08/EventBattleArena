@@ -34,7 +34,12 @@ const props = defineProps<{
         name: string;
         slug: string;
         city: string;
-        members: { id: number; name: string; nickname: string; role_label: string }[];
+        members: {
+            id: number;
+            name: string;
+            nickname: string;
+            role_label: string;
+        }[];
         registrations: {
             id: number;
             status_label: string;
@@ -100,24 +105,43 @@ function isWin(match: Match): boolean {
 
         <template v-if="team">
             <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                <StatCard label="Anggota roster" :value="stats.members" hint="Minimal 5 untuk mendaftar" />
+                <StatCard
+                    label="Anggota roster"
+                    :value="stats.members"
+                    hint="Minimal 5 untuk mendaftar"
+                />
                 <StatCard
                     label="Pendaftaran disetujui"
                     :value="stats.registrations.approved"
                     accent="accent"
                     :hint="`${stats.registrations.pending} menunggu verifikasi`"
                 />
-                <StatCard label="Pertandingan selesai" :value="stats.played" hint="Dari seluruh turnamen" />
-                <StatCard label="Kemenangan" :value="stats.wins" accent="violet" hint="Hasil pertandingan tim" />
+                <StatCard
+                    label="Pertandingan selesai"
+                    :value="stats.played"
+                    hint="Dari seluruh turnamen"
+                />
+                <StatCard
+                    label="Kemenangan"
+                    :value="stats.wins"
+                    accent="violet"
+                    hint="Hasil pertandingan tim"
+                />
             </div>
 
             <div class="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
                 <section class="arena-panel p-5">
-                    <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-3"
+                    >
                         <div>
                             <p class="arena-eyebrow">Tim Saya</p>
-                            <h2 class="mt-1 font-display text-xl font-semibold">{{ team.name }}</h2>
-                            <p class="text-sm text-arena-muted">{{ team.city }}</p>
+                            <h2 class="mt-1 font-display text-xl font-semibold">
+                                {{ team.name }}
+                            </h2>
+                            <p class="text-sm text-arena-muted">
+                                {{ team.city }}
+                            </p>
                         </div>
                         <Link
                             :href="teamEdit(team.slug)"
@@ -134,15 +158,26 @@ function isWin(match: Match): boolean {
                             class="flex items-center justify-between gap-3 border-b border-arena-line py-2 text-sm last:border-0"
                         >
                             <div class="min-w-0">
-                                <p class="truncate font-medium">{{ member.name }}</p>
-                                <p class="text-xs text-arena-muted">{{ member.nickname }}</p>
+                                <p class="truncate font-medium">
+                                    {{ member.name }}
+                                </p>
+                                <p class="text-xs text-arena-muted">
+                                    {{ member.nickname }}
+                                </p>
                             </div>
-                            <span class="text-xs text-arena-faint">{{ member.role_label }}</span>
+                            <span class="text-xs text-arena-faint">{{
+                                member.role_label
+                            }}</span>
                         </div>
                     </div>
 
-                    <div class="mt-4 flex items-center gap-2 text-sm text-arena-muted">
-                        <Users class="size-4 text-arena-faint" aria-hidden="true" />
+                    <div
+                        class="mt-4 flex items-center gap-2 text-sm text-arena-muted"
+                    >
+                        <Users
+                            class="size-4 text-arena-faint"
+                            aria-hidden="true"
+                        />
                         {{ team.members.length }} anggota terdaftar
                     </div>
                 </section>
@@ -150,7 +185,10 @@ function isWin(match: Match): boolean {
                 <section class="arena-panel flex flex-col gap-4 p-5">
                     <div class="flex items-center justify-between">
                         <p class="arena-eyebrow">Pertandingan Berikutnya</p>
-                        <CalendarDays class="size-4 text-arena-faint" aria-hidden="true" />
+                        <CalendarDays
+                            class="size-4 text-arena-faint"
+                            aria-hidden="true"
+                        />
                     </div>
 
                     <template v-if="upcoming.length">
@@ -159,8 +197,12 @@ function isWin(match: Match): boolean {
                             :key="match.id"
                             class="border-b border-arena-line pb-3 last:border-0 last:pb-0"
                         >
-                            <p class="text-xs text-arena-faint">{{ match.tournament.name }}</p>
-                            <p class="mt-1 font-display text-base font-semibold">
+                            <p class="text-xs text-arena-faint">
+                                {{ match.tournament.name }}
+                            </p>
+                            <p
+                                class="mt-1 font-display text-base font-semibold"
+                            >
                                 {{ team.name }} vs {{ opponent(match) }}
                             </p>
                             <p class="mt-1 text-xs text-arena-muted">
@@ -183,10 +225,15 @@ function isWin(match: Match): boolean {
 
             <section class="space-y-3">
                 <h2 class="text-xl font-bold">Status Pendaftaran</h2>
-                <div v-if="team.registrations.length" class="arena-panel overflow-hidden">
+                <div
+                    v-if="team.registrations.length"
+                    class="arena-panel overflow-hidden"
+                >
                     <div class="scrollbar-thin overflow-x-auto">
                         <table class="w-full min-w-[560px] text-sm">
-                            <thead class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase">
+                            <thead
+                                class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase"
+                            >
                                 <tr>
                                     <th class="px-4 py-3">Turnamen</th>
                                     <th class="px-4 py-3">Status</th>
@@ -199,12 +246,17 @@ function isWin(match: Match): boolean {
                                     class="border-t border-arena-line"
                                 >
                                     <td class="px-4 py-3">
-                                        {{ registration.tournament?.name ?? 'Turnamen dihapus' }}
+                                        {{
+                                            registration.tournament?.name ??
+                                            'Turnamen dihapus'
+                                        }}
                                     </td>
                                     <td class="px-4 py-3">
                                         <StatusBadge
                                             :label="registration.status_label"
-                                            :badge-class="registration.status_badge"
+                                            :badge-class="
+                                                registration.status_badge
+                                            "
                                         />
                                     </td>
                                 </tr>

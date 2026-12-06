@@ -36,13 +36,25 @@ import { store } from '@/routes/peserta/teams';
         >
             <div class="grid gap-2">
                 <Label for="name">Nama tim</Label>
-                <Input id="name" name="name" required maxlength="100" placeholder="Contoh: Garuda Syndicate" />
+                <Input
+                    id="name"
+                    name="name"
+                    required
+                    maxlength="100"
+                    placeholder="Contoh: Garuda Syndicate"
+                />
                 <InputError :message="errors.name" />
             </div>
 
             <div class="grid gap-2">
                 <Label for="city">Kota</Label>
-                <Input id="city" name="city" required maxlength="80" placeholder="Contoh: Jakarta" />
+                <Input
+                    id="city"
+                    name="city"
+                    required
+                    maxlength="80"
+                    placeholder="Contoh: Jakarta"
+                />
                 <InputError :message="errors.city" />
             </div>
 
@@ -68,7 +80,9 @@ import { store } from '@/routes/peserta/teams';
                     accept="image/png,image/jpeg,image/webp"
                     class="block w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm file:mr-3 file:rounded-sm file:border-0 file:bg-arena-surface-2 file:px-3 file:py-1.5 file:text-sm file:text-arena-ink"
                 />
-                <p class="text-xs text-arena-muted">Format JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
+                <p class="text-xs text-arena-muted">
+                    Format JPG, PNG, atau WEBP. Maksimal 2 MB.
+                </p>
                 <InputError :message="errors.logo" />
             </div>
 

@@ -82,7 +82,10 @@ function switchTournament(slug: string): void {
             </template>
         </PageHeader>
 
-        <div v-if="tournaments.length" class="arena-panel flex flex-wrap gap-2 p-3">
+        <div
+            v-if="tournaments.length"
+            class="arena-panel flex flex-wrap gap-2 p-3"
+        >
             <button
                 v-for="option in tournaments"
                 :key="option.id"
@@ -108,7 +111,11 @@ function switchTournament(slug: string): void {
                     :hint="`${summary.registrations.pending} menunggu · ${summary.registrations.rejected} ditolak`"
                 />
                 <StatCard label="Total pertandingan" :value="summary.matches" />
-                <StatCard label="Pertandingan selesai" :value="summary.completedMatches" accent="violet" />
+                <StatCard
+                    label="Pertandingan selesai"
+                    :value="summary.completedMatches"
+                    accent="violet"
+                />
                 <StatCard
                     label="Juara"
                     :value="summary.champion?.name ?? 'Belum ada'"
@@ -127,10 +134,15 @@ function switchTournament(slug: string): void {
                     </Link>
                 </div>
 
-                <div v-if="standings.length" class="arena-panel overflow-hidden">
+                <div
+                    v-if="standings.length"
+                    class="arena-panel overflow-hidden"
+                >
                     <div class="scrollbar-thin overflow-x-auto">
                         <table class="w-full min-w-[760px] text-sm">
-                            <thead class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase">
+                            <thead
+                                class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase"
+                            >
                                 <tr>
                                     <th class="px-4 py-3">#</th>
                                     <th class="px-4 py-3">Tim</th>
@@ -139,7 +151,9 @@ function switchTournament(slug: string): void {
                                     <th class="px-4 py-3 text-right">Menang</th>
                                     <th class="px-4 py-3 text-right">Kalah</th>
                                     <th class="px-4 py-3 text-right">Poin</th>
-                                    <th class="px-4 py-3 text-right">Selisih</th>
+                                    <th class="px-4 py-3 text-right">
+                                        Selisih
+                                    </th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -148,19 +162,42 @@ function switchTournament(slug: string): void {
                                     :key="row.team.id"
                                     class="border-t border-arena-line"
                                 >
-                                    <td class="px-4 py-3 font-display font-semibold text-arena-faint">
+                                    <td
+                                        class="px-4 py-3 font-display font-semibold text-arena-faint"
+                                    >
                                         {{ index + 1 }}
                                     </td>
-                                    <td class="px-4 py-3 font-semibold">{{ row.team.name }}</td>
-                                    <td class="px-4 py-3 text-arena-muted">{{ row.team.city ?? '—' }}</td>
-                                    <td class="px-4 py-3 text-right tabular-nums">{{ row.played }}</td>
-                                    <td class="px-4 py-3 text-right tabular-nums">{{ row.wins }}</td>
-                                    <td class="px-4 py-3 text-right tabular-nums">{{ row.losses }}</td>
-                                    <td class="px-4 py-3 text-right font-display font-bold text-arena-accent tabular-nums">
+                                    <td class="px-4 py-3 font-semibold">
+                                        {{ row.team.name }}
+                                    </td>
+                                    <td class="px-4 py-3 text-arena-muted">
+                                        {{ row.team.city ?? '—' }}
+                                    </td>
+                                    <td
+                                        class="px-4 py-3 text-right tabular-nums"
+                                    >
+                                        {{ row.played }}
+                                    </td>
+                                    <td
+                                        class="px-4 py-3 text-right tabular-nums"
+                                    >
+                                        {{ row.wins }}
+                                    </td>
+                                    <td
+                                        class="px-4 py-3 text-right tabular-nums"
+                                    >
+                                        {{ row.losses }}
+                                    </td>
+                                    <td
+                                        class="px-4 py-3 text-right font-display font-bold text-arena-accent tabular-nums"
+                                    >
                                         {{ row.points }}
                                     </td>
-                                    <td class="px-4 py-3 text-right tabular-nums">
-                                        {{ row.difference > 0 ? '+' : '' }}{{ row.difference }}
+                                    <td
+                                        class="px-4 py-3 text-right tabular-nums"
+                                    >
+                                        {{ row.difference > 0 ? '+' : ''
+                                        }}{{ row.difference }}
                                     </td>
                                 </tr>
                             </tbody>
@@ -185,12 +222,22 @@ function switchTournament(slug: string): void {
                         class="arena-panel flex flex-wrap items-center justify-between gap-3 p-4"
                     >
                         <div class="flex items-center gap-2 text-sm">
-                            <Trophy class="size-4 text-arena-accent" aria-hidden="true" />
-                            <span class="font-medium">{{ match.team1?.name ?? 'TBD' }}</span>
-                            <span class="font-display font-bold text-arena-accent tabular-nums">
-                                {{ match.team1_score }} - {{ match.team2_score }}
+                            <Trophy
+                                class="size-4 text-arena-accent"
+                                aria-hidden="true"
+                            />
+                            <span class="font-medium">{{
+                                match.team1?.name ?? 'TBD'
+                            }}</span>
+                            <span
+                                class="font-display font-bold text-arena-accent tabular-nums"
+                            >
+                                {{ match.team1_score }} -
+                                {{ match.team2_score }}
                             </span>
-                            <span class="font-medium">{{ match.team2?.name ?? 'TBD' }}</span>
+                            <span class="font-medium">{{
+                                match.team2?.name ?? 'TBD'
+                            }}</span>
                         </div>
                         <p class="text-xs text-arena-faint">
                             Pemenang: {{ match.winner?.name ?? '—' }} ·

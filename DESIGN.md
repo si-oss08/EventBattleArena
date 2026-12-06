@@ -1,13 +1,13 @@
 # DESIGN.md — Neon Arena
 
-| Atribut       | Keterangan                                                  |
-| ------------- | ----------------------------------------------------------- |
-| Proyek        | BattleArena                                                 |
-| Versi dokumen | 1.0                                                         |
-| Tanggal       | 24 Nov 2026                                                 |
-| Status        | Final                                                       |
-| Penyusun      | Tim BattleArena                                             |
-| Referensi     | `docs/02_Rancangan_Sistem/rancangan-sistem.md` bagian 6      |
+| Atribut       | Keterangan                                              |
+| ------------- | ------------------------------------------------------- |
+| Proyek        | BattleArena                                             |
+| Versi dokumen | 1.0                                                     |
+| Tanggal       | 24 Nov 2026                                             |
+| Status        | Final                                                   |
+| Penyusun      | Tim BattleArena                                         |
+| Referensi     | `docs/02_Rancangan_Sistem/rancangan-sistem.md` bagian 6 |
 
 ## 1. Warna
 
@@ -17,22 +17,22 @@ aksen sekunder pada grafik dan ilustrasi, bukan pada tombol utama.
 
 ### 1.1 Permukaan
 
-| Token          | Hex       | Pemakaian                                       |
-| -------------- | --------- | ----------------------------------------------- |
-| `canvas`       | `#060A10` | Latar halaman dan area kosong                   |
-| `surface`      | `#0B111B` | Kartu, panel, sidebar, navbar                   |
-| `surface-2`    | `#121A27` | Header tabel, input, hover panel                |
-| `raised`       | `#162233` | Elemen terangkat, state aktif menu              |
-| `line`         | `#1E2A3A` | Border 1 px seluruh komponen                    |
-| `line-strong`  | `#2C3E55` | Border fokus, pemisah tabel, scrollbar          |
+| Token         | Hex       | Pemakaian                              |
+| ------------- | --------- | -------------------------------------- |
+| `canvas`      | `#060A10` | Latar halaman dan area kosong          |
+| `surface`     | `#0B111B` | Kartu, panel, sidebar, navbar          |
+| `surface-2`   | `#121A27` | Header tabel, input, hover panel       |
+| `raised`      | `#162233` | Elemen terangkat, state aktif menu     |
+| `line`        | `#1E2A3A` | Border 1 px seluruh komponen           |
+| `line-strong` | `#2C3E55` | Border fokus, pemisah tabel, scrollbar |
 
 ### 1.2 Teks
 
-| Token   | Hex       | Pemakaian                                      |
-| ------- | --------- | ---------------------------------------------- |
-| `ink`   | `#F1F6FF` | Judul, angka utama, teks penting               |
-| `muted` | `#9AA7B8` | Deskripsi, label sekunder, metadata            |
-| `faint` | `#5E6B7E` | Placeholder, teks nonaktif, keterangan kecil   |
+| Token   | Hex       | Pemakaian                                    |
+| ------- | --------- | -------------------------------------------- |
+| `ink`   | `#F1F6FF` | Judul, angka utama, teks penting             |
+| `muted` | `#9AA7B8` | Deskripsi, label sekunder, metadata          |
+| `faint` | `#5E6B7E` | Placeholder, teks nonaktif, keterangan kecil |
 
 ### 1.3 Aksen dan Semantik
 
@@ -62,20 +62,20 @@ glassmorphism, atau bayangan berwarna besar.
 
 ## 2. Tipografi
 
-| Peran   | Font       | Berat       | Pemakaian                                  |
-| ------- | ---------- | ----------- | ------------------------------------------ |
-| Display | `Rajdhani` | 600–700     | Judul halaman, angka statistik, nama tim    |
-| Body    | `Inter`    | 400–600     | Paragraf, label, tombol, tabel              |
+| Peran   | Font       | Berat   | Pemakaian                                |
+| ------- | ---------- | ------- | ---------------------------------------- |
+| Display | `Rajdhani` | 600–700 | Judul halaman, angka statistik, nama tim |
+| Body    | `Inter`    | 400–600 | Paragraf, label, tombol, tabel           |
 
 Skala:
 
-| Kelas          | Ukuran / line-height | Pemakaian                        |
-| -------------- | -------------------- | -------------------------------- |
-| `text-4xl`     | 36 / 40              | Hero judul                       |
-| `text-2xl`     | 24 / 32              | Judul halaman                    |
-| `text-xl`      | 20 / 28              | Judul kartu                      |
-| `text-sm`      | 14 / 20              | Body standar, tabel              |
-| `text-xs`      | 12 / 16              | Eyebrow, metadata, badge         |
+| Kelas      | Ukuran / line-height | Pemakaian                |
+| ---------- | -------------------- | ------------------------ |
+| `text-4xl` | 36 / 40              | Hero judul               |
+| `text-2xl` | 24 / 32              | Judul halaman            |
+| `text-xl`  | 20 / 28              | Judul kartu              |
+| `text-sm`  | 14 / 20              | Body standar, tabel      |
+| `text-xs`  | 12 / 16              | Eyebrow, metadata, badge |
 
 Aturan:
 
@@ -86,14 +86,14 @@ Aturan:
 
 ## 3. Bentuk dan Elevation
 
-| Token         | Nilai                        | Pemakaian                          |
-| ------------- | ---------------------------- | ---------------------------------- |
-| Radius kecil  | `4px` (`rounded-sm`)         | Badge, input kecil                 |
-| Radius sedang | `8px` (`rounded-lg`)         | Kartu, tombol, panel               |
-| Radius besar  | `12px` (`rounded-xl`)        | Modal, hero panel                  |
-| Border        | `1px solid #1E2A3A`          | Semua permukaan                    |
-| Shadow        | `0 1px 0 rgba(0,0,0,.4)`     | Hanya kartu terangkat, sangat tipis |
-| Neon line     | `1px` aksen, opacity 20–35%  | Pemisah hero dan aksen dekoratif   |
+| Token         | Nilai                       | Pemakaian                           |
+| ------------- | --------------------------- | ----------------------------------- |
+| Radius kecil  | `4px` (`rounded-sm`)        | Badge, input kecil                  |
+| Radius sedang | `8px` (`rounded-lg`)        | Kartu, tombol, panel                |
+| Radius besar  | `12px` (`rounded-xl`)       | Modal, hero panel                   |
+| Border        | `1px solid #1E2A3A`         | Semua permukaan                     |
+| Shadow        | `0 1px 0 rgba(0,0,0,.4)`    | Hanya kartu terangkat, sangat tipis |
+| Neon line     | `1px` aksen, opacity 20–35% | Pemisah hero dan aksen dekoratif    |
 
 Jangan memakai shadow besar, glow menyeluruh, atau radius > 16 px.
 
@@ -101,12 +101,12 @@ Jangan memakai shadow besar, glow menyeluruh, atau radius > 16 px.
 
 ### 4.1 Tombol
 
-| Varian    | Latar            | Teks              | Border             | Pemakaian              |
-| --------- | ---------------- | ----------------- | ------------------ | ---------------------- |
-| Primary   | `#2EE59B`        | `#04140D`         | transparan         | Aksi utama             |
-| Secondary | `#121A27`        | `#F1F6FF`         | `#1E2A3A`          | Aksi sekunder          |
-| Ghost     | transparan       | `#9AA7B8`         | transparan         | Aksi tersier, ikon      |
-| Danger    | `#FF4D6D`        | `#1A0208`         | transparan         | Hapus, tolak           |
+| Varian    | Latar      | Teks      | Border     | Pemakaian          |
+| --------- | ---------- | --------- | ---------- | ------------------ |
+| Primary   | `#2EE59B`  | `#04140D` | transparan | Aksi utama         |
+| Secondary | `#121A27`  | `#F1F6FF` | `#1E2A3A`  | Aksi sekunder      |
+| Ghost     | transparan | `#9AA7B8` | transparan | Aksi tersier, ikon |
+| Danger    | `#FF4D6D`  | `#1A0208` | transparan | Hapus, tolak       |
 
 - Tinggi minimum 40 px desktop, 44 px mobile.
 - Fokus: ring 2 px `accent` dengan offset 2 px.
@@ -136,16 +136,16 @@ Jangan memakai shadow besar, glow menyeluruh, atau radius > 16 px.
 
 ### 4.5 Badge Status
 
-| Status                 | Gaya                                       |
-| ---------------------- | ------------------------------------------ |
-| Draf                   | Abu `surface-2`, teks `muted`              |
-| Pendaftaran            | Biru `info` 15% latar, teks `info`         |
-| Berlangsung            | Hijau `accent` 15% latar, teks `accent`    |
-| Selesai                | Ungu `violet` 15% latar, teks `violet`     |
-| Dibatalkan/Ditolak     | Merah `danger` 15% latar, teks `danger`    |
-| Menunggu               | Kuning `warning` 15% latar, teks `warning` |
-| Disetujui              | Hijau `accent` 15% latar, teks `accent`    |
-| Dijadwalkan            | Biru `info` 15% latar, teks `info`         |
+| Status             | Gaya                                       |
+| ------------------ | ------------------------------------------ |
+| Draf               | Abu `surface-2`, teks `muted`              |
+| Pendaftaran        | Biru `info` 15% latar, teks `info`         |
+| Berlangsung        | Hijau `accent` 15% latar, teks `accent`    |
+| Selesai            | Ungu `violet` 15% latar, teks `violet`     |
+| Dibatalkan/Ditolak | Merah `danger` 15% latar, teks `danger`    |
+| Menunggu           | Kuning `warning` 15% latar, teks `warning` |
+| Disetujui          | Hijau `accent` 15% latar, teks `accent`    |
+| Dijadwalkan        | Biru `info` 15% latar, teks `info`         |
 
 Badge selalu memuat teks; titik warna hanya pendukung.
 
@@ -192,8 +192,8 @@ Badge selalu memuat teks; titik warna hanya pendukung.
 | Lebar   | Perilaku                                                                  |
 | ------- | ------------------------------------------------------------------------- |
 | 375 px  | Satu kolom, sidebar drawer, tabel scroll/kartu, bracket scroll horizontal |
-| 768 px  | Dua kolom statistik/form, navigasi tetap ringkas                           |
-| 1280 px | Sidebar tetap, tiga kolom statistik, tabel penuh                           |
+| 768 px  | Dua kolom statistik/form, navigasi tetap ringkas                          |
+| 1280 px | Sidebar tetap, tiga kolom statistik, tabel penuh                          |
 
 Tidak boleh ada overflow horizontal pada body. Tabel dan bracket yang lebar
 memakai kontainer scroll sendiri.

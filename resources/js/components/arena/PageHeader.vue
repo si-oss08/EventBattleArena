@@ -7,7 +7,9 @@ defineProps<{
 </script>
 
 <template>
-    <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div
+        class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+    >
         <div class="space-y-2">
             <p v-if="eyebrow" class="arena-eyebrow">{{ eyebrow }}</p>
             <h1 class="text-2xl font-bold md:text-3xl">{{ title }}</h1>

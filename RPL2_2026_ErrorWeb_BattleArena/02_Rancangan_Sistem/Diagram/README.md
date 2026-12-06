@@ -5,16 +5,16 @@ Folder ini berisi salinan **SVG** dari seluruh diagram Mermaid pada
 Mermaid tersebut; SVG hanya bentuk siap-lihat agar diagram dapat dibuka tanpa
 peramban atau editor yang mendukung Mermaid.
 
-| No | Berkas | Diagram |
-| ---: | --- | --- |
-| 1 | [`01-dfd-konteks.svg`](01-dfd-konteks.svg) | DFD diagram konteks |
-| 2 | [`02-dfd-level-0.svg`](02-dfd-level-0.svg) | DFD level 0 |
-| 3 | [`03-erd.svg`](03-erd.svg) | Entity Relationship Diagram (ERD) |
-| 4 | [`04-uml-use-case.svg`](04-uml-use-case.svg) | UML use case diagram |
-| 5 | [`05-uml-class.svg`](05-uml-class.svg) | UML class diagram |
-| 6 | [`06-activity-pendaftaran.svg`](06-activity-pendaftaran.svg) | Activity diagram pendaftaran tim |
-| 7 | [`07-activity-kelola-turnamen.svg`](07-activity-kelola-turnamen.svg) | Activity diagram pengelolaan turnamen dan bracket |
-| 8 | [`08-activity-verifikasi.svg`](08-activity-verifikasi.svg) | Activity diagram verifikasi, input skor, dan pemenang |
+|  No | Berkas                                                               | Diagram                                               |
+| --: | -------------------------------------------------------------------- | ----------------------------------------------------- |
+|   1 | [`01-dfd-konteks.svg`](01-dfd-konteks.svg)                           | DFD diagram konteks                                   |
+|   2 | [`02-dfd-level-0.svg`](02-dfd-level-0.svg)                           | DFD level 0                                           |
+|   3 | [`03-erd.svg`](03-erd.svg)                                           | Entity Relationship Diagram (ERD)                     |
+|   4 | [`04-uml-use-case.svg`](04-uml-use-case.svg)                         | UML use case diagram                                  |
+|   5 | [`05-uml-class.svg`](05-uml-class.svg)                               | UML class diagram                                     |
+|   6 | [`06-activity-pendaftaran.svg`](06-activity-pendaftaran.svg)         | Activity diagram pendaftaran tim                      |
+|   7 | [`07-activity-kelola-turnamen.svg`](07-activity-kelola-turnamen.svg) | Activity diagram pengelolaan turnamen dan bracket     |
+|   8 | [`08-activity-verifikasi.svg`](08-activity-verifikasi.svg)           | Activity diagram verifikasi, input skor, dan pemenang |
 
 ## Cara Merender Ulang
 

@@ -8,7 +8,12 @@ import { formatDate } from '@/lib/format';
 import { index as tournamentsIndex } from '@/routes/admin/tournaments';
 import { show as bracketShow } from '@/routes/admin/brackets';
 
-type Team = { id: number; name: string; city?: string; members?: { id: number; name: string }[] };
+type Team = {
+    id: number;
+    name: string;
+    city?: string;
+    members?: { id: number; name: string }[];
+};
 
 defineProps<{
     tournament: { name: string; slug: string; status_label: string };
@@ -56,45 +61,83 @@ defineProps<{
         <div class="grid gap-4 sm:grid-cols-3">
             <StatCard label="Tim peserta" :value="stats.teams" />
             <StatCard label="Pertandingan" :value="stats.totalMatches" />
-            <StatCard label="Selesai" :value="stats.completedMatches" accent="accent" />
+            <StatCard
+                label="Selesai"
+                :value="stats.completedMatches"
+                accent="accent"
+            />
         </div>
 
         <template v-if="winner">
-            <section class="arena-panel relative overflow-hidden border-arena-accent/40 p-8 text-center">
-                <div class="arena-grid absolute inset-0 opacity-40" aria-hidden="true" />
+            <section
+                class="arena-panel relative overflow-hidden border-arena-accent/40 p-8 text-center"
+            >
+                <div
+                    class="arena-grid absolute inset-0 opacity-40"
+                    aria-hidden="true"
+                />
                 <div class="relative space-y-3">
-                    <span class="mx-auto flex size-16 items-center justify-center rounded-full bg-arena-accent text-arena-canvas">
+                    <span
+                        class="mx-auto flex size-16 items-center justify-center rounded-full bg-arena-accent text-arena-canvas"
+                    >
                         <Trophy class="size-8" aria-hidden="true" />
                     </span>
                     <p class="arena-eyebrow">Juara Turnamen</p>
-                    <h2 class="font-display text-3xl font-bold md:text-4xl">{{ winner.name }}</h2>
-                    <p v-if="winner.city" class="text-sm text-arena-muted">{{ winner.city }}</p>
+                    <h2 class="font-display text-3xl font-bold md:text-4xl">
+                        {{ winner.name }}
+                    </h2>
+                    <p v-if="winner.city" class="text-sm text-arena-muted">
+                        {{ winner.city }}
+                    </p>
                 </div>
             </section>
 
             <div class="grid gap-5 md:grid-cols-2">
                 <section class="arena-panel p-5">
-                    <h2 class="font-display text-lg font-semibold">Pertandingan Final</h2>
+                    <h2 class="font-display text-lg font-semibold">
+                        Pertandingan Final
+                    </h2>
                     <div class="mt-4 flex items-center justify-between gap-4">
-                        <p class="font-display text-lg font-semibold">{{ final?.team1?.name ?? 'TBD' }}</p>
-                        <p class="font-display text-2xl font-bold text-arena-accent tabular-nums">
-                            {{ final?.team1_score ?? '-' }} : {{ final?.team2_score ?? '-' }}
+                        <p class="font-display text-lg font-semibold">
+                            {{ final?.team1?.name ?? 'TBD' }}
                         </p>
-                        <p class="text-right font-display text-lg font-semibold">{{ final?.team2?.name ?? 'TBD' }}</p>
+                        <p
+                            class="font-display text-2xl font-bold text-arena-accent tabular-nums"
+                        >
+                            {{ final?.team1_score ?? '-' }} :
+                            {{ final?.team2_score ?? '-' }}
+                        </p>
+                        <p
+                            class="text-right font-display text-lg font-semibold"
+                        >
+                            {{ final?.team2?.name ?? 'TBD' }}
+                        </p>
                     </div>
                     <p class="mt-3 text-xs text-arena-faint">
-                        {{ final?.scheduled_at ? formatDate(final.scheduled_at) : 'Jadwal final belum tercatat' }}
+                        {{
+                            final?.scheduled_at
+                                ? formatDate(final.scheduled_at)
+                                : 'Jadwal final belum tercatat'
+                        }}
                     </p>
                 </section>
 
                 <section class="arena-panel p-5">
-                    <h2 class="font-display text-lg font-semibold">Runner-up</h2>
-                    <p v-if="runnerUp" class="mt-3 font-display text-xl font-semibold">{{ runnerUp.name }}</p>
+                    <h2 class="font-display text-lg font-semibold">
+                        Runner-up
+                    </h2>
+                    <p
+                        v-if="runnerUp"
+                        class="mt-3 font-display text-xl font-semibold"
+                    >
+                        {{ runnerUp.name }}
+                    </p>
                     <p class="mt-1 text-sm text-arena-muted">
                         {{ runnerUp?.city ?? 'Kota belum diisi' }}
                     </p>
                     <p class="mt-4 text-xs text-arena-faint">
-                        Posisi runner-up diambil dari tim yang kalah pada pertandingan final.
+                        Posisi runner-up diambil dari tim yang kalah pada
+                        pertandingan final.
                     </p>
                 </section>
             </div>

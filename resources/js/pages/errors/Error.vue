@@ -22,7 +22,9 @@ const title = titles[props.status] ?? 'Terjadi kesalahan';
 <template>
     <Head :title="title" />
 
-    <div class="arena-container flex min-h-[70vh] items-center justify-center py-16">
+    <div
+        class="arena-container flex min-h-[70vh] items-center justify-center py-16"
+    >
         <div class="arena-panel max-w-lg p-8 text-center">
             <span
                 class="mx-auto flex size-14 items-center justify-center rounded-full border border-arena-danger/40 bg-arena-danger/10 text-arena-danger"
@@ -34,7 +36,9 @@ const title = titles[props.status] ?? 'Terjadi kesalahan';
             </p>
             <h1 class="mt-2 text-xl font-bold">{{ title }}</h1>
             <p class="mt-3 text-sm text-arena-muted">
-                {{ message ?? 'Permintaan Anda tidak dapat diproses saat ini.' }}
+                {{
+                    message ?? 'Permintaan Anda tidak dapat diproses saat ini.'
+                }}
             </p>
             <Link
                 :href="home()"

@@ -6,7 +6,10 @@ import StatusBadge from '@/components/arena/StatusBadge.vue';
 import { Button } from '@/components/ui/button';
 import { formatCurrency, formatDate } from '@/lib/format';
 import { login } from '@/routes';
-import { store as registrationStore, index as registrationsIndex } from '@/routes/peserta/registrations';
+import {
+    store as registrationStore,
+    index as registrationsIndex,
+} from '@/routes/peserta/registrations';
 import { create as teamCreate, edit as teamEdit } from '@/routes/peserta/teams';
 import {
     bracket as tournamentBracket,
@@ -88,7 +91,9 @@ function register(): void {
 
     <div class="arena-container space-y-8 py-10">
         <nav class="flex items-center gap-2 text-xs text-arena-faint">
-            <Link :href="tournamentsIndex()" class="hover:text-arena-accent">Turnamen</Link>
+            <Link :href="tournamentsIndex()" class="hover:text-arena-accent"
+                >Turnamen</Link
+            >
             <ChevronRight class="size-3" aria-hidden="true" />
             <span class="text-arena-muted">{{ tournament.name }}</span>
         </nav>
@@ -100,7 +105,9 @@ function register(): void {
                         :label="tournament.status_label"
                         :badge-class="tournament.status_badge"
                     />
-                    <span class="text-xs font-medium tracking-wide text-arena-faint uppercase">
+                    <span
+                        class="text-xs font-medium tracking-wide text-arena-faint uppercase"
+                    >
                         {{ tournament.format_label }}
                     </span>
                 </div>
@@ -112,11 +119,18 @@ function register(): void {
                     {{ tournament.description }}
                 </p>
 
-                <dl class="grid gap-4 border-t border-arena-line pt-5 sm:grid-cols-2">
+                <dl
+                    class="grid gap-4 border-t border-arena-line pt-5 sm:grid-cols-2"
+                >
                     <div class="flex items-start gap-3">
-                        <CalendarDays class="mt-0.5 size-4 text-arena-accent" aria-hidden="true" />
+                        <CalendarDays
+                            class="mt-0.5 size-4 text-arena-accent"
+                            aria-hidden="true"
+                        />
                         <div>
-                            <dt class="text-xs text-arena-faint">Jadwal turnamen</dt>
+                            <dt class="text-xs text-arena-faint">
+                                Jadwal turnamen
+                            </dt>
                             <dd class="text-sm">
                                 {{ formatDate(tournament.start_date) }} –
                                 {{ formatDate(tournament.end_date) }}
@@ -124,36 +138,55 @@ function register(): void {
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <Trophy class="mt-0.5 size-4 text-arena-accent" aria-hidden="true" />
+                        <Trophy
+                            class="mt-0.5 size-4 text-arena-accent"
+                            aria-hidden="true"
+                        />
                         <div>
-                            <dt class="text-xs text-arena-faint">Total hadiah</dt>
+                            <dt class="text-xs text-arena-faint">
+                                Total hadiah
+                            </dt>
                             <dd class="font-display text-base font-semibold">
                                 {{ formatCurrency(tournament.prize_pool) }}
                             </dd>
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <Users class="mt-0.5 size-4 text-arena-accent" aria-hidden="true" />
+                        <Users
+                            class="mt-0.5 size-4 text-arena-accent"
+                            aria-hidden="true"
+                        />
                         <div>
-                            <dt class="text-xs text-arena-faint">Peserta terverifikasi</dt>
+                            <dt class="text-xs text-arena-faint">
+                                Peserta terverifikasi
+                            </dt>
                             <dd class="text-sm">
-                                {{ teams.length }} / {{ tournament.max_teams }} tim
+                                {{ teams.length }} /
+                                {{ tournament.max_teams }} tim
                             </dd>
                         </div>
                     </div>
                     <div class="flex items-start gap-3">
-                        <CalendarDays class="mt-0.5 size-4 text-arena-accent" aria-hidden="true" />
+                        <CalendarDays
+                            class="mt-0.5 size-4 text-arena-accent"
+                            aria-hidden="true"
+                        />
                         <div>
-                            <dt class="text-xs text-arena-faint">Periode pendaftaran</dt>
+                            <dt class="text-xs text-arena-faint">
+                                Periode pendaftaran
+                            </dt>
                             <dd class="text-sm">
-                                {{ formatDate(tournament.registration_start) }} –
+                                {{ formatDate(tournament.registration_start) }}
+                                –
                                 {{ formatDate(tournament.registration_end) }}
                             </dd>
                         </div>
                     </div>
                 </dl>
 
-                <div class="flex flex-wrap gap-2 border-t border-arena-line pt-5">
+                <div
+                    class="flex flex-wrap gap-2 border-t border-arena-line pt-5"
+                >
                     <Link
                         :href="tournamentBracket(tournament.slug)"
                         class="inline-flex h-9 items-center rounded-md border border-arena-line-strong px-4 text-sm font-medium text-arena-ink transition-colors hover:border-arena-accent hover:text-arena-accent"
@@ -191,11 +224,17 @@ function register(): void {
                         :badge-class="registration.status_badge"
                     />
                     <p class="text-sm text-arena-muted">
-                        Tim <strong class="text-arena-ink">{{ myTeam?.name }}</strong>
+                        Tim
+                        <strong class="text-arena-ink">{{
+                            myTeam?.name
+                        }}</strong>
                         sudah mengirim pendaftaran. Status saat ini:
                         {{ registration.status_label.toLowerCase() }}.
                     </p>
-                    <p v-if="registration.note" class="rounded-sm border border-arena-danger/30 bg-arena-danger/10 p-3 text-xs text-arena-danger">
+                    <p
+                        v-if="registration.note"
+                        class="rounded-sm border border-arena-danger/30 bg-arena-danger/10 p-3 text-xs text-arena-danger"
+                    >
                         Catatan admin: {{ registration.note }}
                     </p>
                     <Link
@@ -208,8 +247,9 @@ function register(): void {
 
                 <template v-else-if="!myTeam">
                     <p class="text-sm text-arena-muted">
-                        Anda belum membuat tim. Buat tim terlebih dahulu, lengkapi
-                        roster minimal lima anggota, lalu kembali ke halaman ini.
+                        Anda belum membuat tim. Buat tim terlebih dahulu,
+                        lengkapi roster minimal lima anggota, lalu kembali ke
+                        halaman ini.
                     </p>
                     <Link
                         :href="teamCreate()"
@@ -221,9 +261,12 @@ function register(): void {
 
                 <template v-else-if="canRegister">
                     <p class="text-sm text-arena-muted">
-                        Tim <strong class="text-arena-ink">{{ myTeam.name }}</strong>
-                        memenuhi syarat untuk mendaftar. Pastikan data roster sudah
-                        benar sebelum mengirim.
+                        Tim
+                        <strong class="text-arena-ink">{{
+                            myTeam.name
+                        }}</strong>
+                        memenuhi syarat untuk mendaftar. Pastikan data roster
+                        sudah benar sebelum mengirim.
                     </p>
                     <Button class="w-full" @click="register">
                         Daftarkan Tim Saya
@@ -244,9 +287,14 @@ function register(): void {
                     </Link>
                 </template>
 
-                <div v-if="tournament.rules" class="border-t border-arena-line pt-4">
+                <div
+                    v-if="tournament.rules"
+                    class="border-t border-arena-line pt-4"
+                >
                     <h3 class="text-sm font-semibold">Peraturan singkat</h3>
-                    <p class="mt-2 text-xs leading-relaxed whitespace-pre-line text-arena-muted">
+                    <p
+                        class="mt-2 text-xs leading-relaxed whitespace-pre-line text-arena-muted"
+                    >
                         {{ tournament.rules }}
                     </p>
                 </div>
@@ -255,7 +303,10 @@ function register(): void {
 
         <section class="space-y-4">
             <h2 class="text-xl font-bold">Tim Peserta</h2>
-            <div v-if="teams.length" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div
+                v-if="teams.length"
+                class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            >
                 <article
                     v-for="team in teams"
                     :key="team.id"
@@ -288,7 +339,9 @@ function register(): void {
                     <h3 class="font-display text-base font-semibold">
                         {{ announcement.title }}
                     </h3>
-                    <p class="mt-2 whitespace-pre-line text-sm text-arena-muted">
+                    <p
+                        class="mt-2 text-sm whitespace-pre-line text-arena-muted"
+                    >
                         {{ announcement.body }}
                     </p>
                     <p class="mt-3 text-xs text-arena-faint">

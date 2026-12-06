@@ -15,7 +15,8 @@ import { request } from '@/routes/password';
 defineOptions({
     layout: {
         title: 'Masuk ke akun Anda',
-        description: 'Masukkan email dan kata sandi untuk mengakses BattleArena.',
+        description:
+            'Masukkan email dan kata sandi untuk mengakses BattleArena.',
     },
 });
 
@@ -101,7 +102,9 @@ defineProps<{
 
         <div class="text-center text-sm text-muted-foreground">
             Belum memiliki akun?
-            <TextLink :href="register()" :tabindex="5">Daftar sekarang</TextLink>
+            <TextLink :href="register()" :tabindex="5"
+                >Daftar sekarang</TextLink
+            >
         </div>
     </Form>
 </template>

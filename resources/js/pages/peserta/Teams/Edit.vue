@@ -68,7 +68,9 @@ function removeMember(member: Member): void {
 
         <div class="grid gap-6 xl:grid-cols-[1fr_1fr]">
             <section class="arena-panel p-6">
-                <h2 class="font-display text-lg font-semibold">Identitas Tim</h2>
+                <h2 class="font-display text-lg font-semibold">
+                    Identitas Tim
+                </h2>
 
                 <Form
                     v-bind="update.form({ team: team.slug })"
@@ -124,7 +126,9 @@ function removeMember(member: Member): void {
                                     :alt="`Logo ${team.name}`"
                                     class="size-full object-cover"
                                 />
-                                <span v-else>{{ team.name.slice(0, 2).toUpperCase() }}</span>
+                                <span v-else>{{
+                                    team.name.slice(0, 2).toUpperCase()
+                                }}</span>
                             </div>
                             <input
                                 id="team-logo"
@@ -137,7 +141,9 @@ function removeMember(member: Member): void {
                         <InputError :message="errors.logo" />
                     </div>
 
-                    <div class="flex justify-end border-t border-arena-line pt-4">
+                    <div
+                        class="flex justify-end border-t border-arena-line pt-4"
+                    >
                         <Button type="submit" :disabled="processing">
                             <Spinner v-if="processing" />
                             Simpan Perubahan
@@ -147,9 +153,12 @@ function removeMember(member: Member): void {
             </section>
 
             <section class="arena-panel p-6">
-                <h2 class="font-display text-lg font-semibold">Tambah Anggota</h2>
+                <h2 class="font-display text-lg font-semibold">
+                    Tambah Anggota
+                </h2>
                 <p class="mt-1 text-sm text-arena-muted">
-                    Roster minimal lima anggota. ID MLBB harus unik di dalam tim.
+                    Roster minimal lima anggota. ID MLBB harus unik di dalam
+                    tim.
                 </p>
 
                 <Form
@@ -161,14 +170,24 @@ function removeMember(member: Member): void {
                     <div class="grid gap-2 sm:grid-cols-2">
                         <div class="grid gap-2">
                             <Label for="member-name">Nama lengkap</Label>
-                            <Input id="member-name" name="name" required maxlength="100" />
+                            <Input
+                                id="member-name"
+                                name="name"
+                                required
+                                maxlength="100"
+                            />
                             <InputError :message="errors.name" />
                         </div>
                         <div class="grid gap-2">
                             <Label for="member-nickname"
                                 >Nama panggilan MLBB</Label
                             >
-                            <Input id="member-nickname" name="nickname" required maxlength="60" />
+                            <Input
+                                id="member-nickname"
+                                name="nickname"
+                                required
+                                maxlength="60"
+                            />
                             <InputError :message="errors.nickname" />
                         </div>
                     </div>
@@ -176,7 +195,12 @@ function removeMember(member: Member): void {
                     <div class="grid gap-2 sm:grid-cols-2">
                         <div class="grid gap-2">
                             <Label for="member-mlbb">ID MLBB</Label>
-                            <Input id="member-mlbb" name="mlbb_id" required maxlength="30" />
+                            <Input
+                                id="member-mlbb"
+                                name="mlbb_id"
+                                required
+                                maxlength="30"
+                            />
                             <InputError :message="errors.mlbb_id" />
                         </div>
                         <div class="grid gap-2">
@@ -210,8 +234,12 @@ function removeMember(member: Member): void {
 
         <section class="arena-panel overflow-hidden">
             <div class="border-b border-arena-line px-5 py-4">
-                <h2 class="font-display text-lg font-semibold">Roster Saat Ini</h2>
-                <p class="text-sm text-arena-muted">{{ team.members.length }} anggota terdaftar</p>
+                <h2 class="font-display text-lg font-semibold">
+                    Roster Saat Ini
+                </h2>
+                <p class="text-sm text-arena-muted">
+                    {{ team.members.length }} anggota terdaftar
+                </p>
             </div>
 
             <div v-if="team.members.length" class="divide-y divide-arena-line">
@@ -220,14 +248,19 @@ function removeMember(member: Member): void {
                     :key="member.id"
                     class="p-4"
                 >
-                    <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-3"
+                    >
                         <div>
                             <p class="font-medium">
                                 {{ member.name }}
-                                <span class="ml-2 text-xs text-arena-muted">{{ member.nickname }}</span>
+                                <span class="ml-2 text-xs text-arena-muted">{{
+                                    member.nickname
+                                }}</span>
                             </p>
                             <p class="text-xs text-arena-faint">
-                                ID MLBB: {{ member.mlbb_id }} · {{ member.role_label }}
+                                ID MLBB: {{ member.mlbb_id }} ·
+                                {{ member.role_label }}
                             </p>
                         </div>
                         <div class="flex items-center gap-2">
@@ -238,12 +271,19 @@ function removeMember(member: Member): void {
                                     Ubah
                                 </summary>
                                 <Form
-                                    v-bind="memberUpdate.form({ team: team.slug, member: member.id })"
+                                    v-bind="
+                                        memberUpdate.form({
+                                            team: team.slug,
+                                            member: member.id,
+                                        })
+                                    "
                                     v-slot="{ errors, processing }"
                                     class="mt-3 grid gap-3 rounded-md border border-arena-line bg-arena-surface-2 p-3 sm:grid-cols-2"
                                 >
                                     <div class="grid gap-1">
-                                        <Label :for="`name-${member.id}`">Nama</Label>
+                                        <Label :for="`name-${member.id}`"
+                                            >Nama</Label
+                                        >
                                         <Input
                                             :id="`name-${member.id}`"
                                             name="name"
@@ -262,10 +302,14 @@ function removeMember(member: Member): void {
                                             required
                                             :default-value="member.nickname"
                                         />
-                                        <InputError :message="errors.nickname" />
+                                        <InputError
+                                            :message="errors.nickname"
+                                        />
                                     </div>
                                     <div class="grid gap-1">
-                                        <Label :for="`mlbb-${member.id}`">ID MLBB</Label>
+                                        <Label :for="`mlbb-${member.id}`"
+                                            >ID MLBB</Label
+                                        >
                                         <Input
                                             :id="`mlbb-${member.id}`"
                                             name="mlbb_id"
@@ -275,7 +319,9 @@ function removeMember(member: Member): void {
                                         <InputError :message="errors.mlbb_id" />
                                     </div>
                                     <div class="grid gap-1">
-                                        <Label :for="`role-${member.id}`">Peran</Label>
+                                        <Label :for="`role-${member.id}`"
+                                            >Peran</Label
+                                        >
                                         <select
                                             :id="`role-${member.id}`"
                                             name="role"
@@ -293,7 +339,11 @@ function removeMember(member: Member): void {
                                         <InputError :message="errors.role" />
                                     </div>
                                     <div class="flex justify-end sm:col-span-2">
-                                        <Button type="submit" size="sm" :disabled="processing">
+                                        <Button
+                                            type="submit"
+                                            size="sm"
+                                            :disabled="processing"
+                                        >
                                             Simpan Anggota
                                         </Button>
                                     </div>

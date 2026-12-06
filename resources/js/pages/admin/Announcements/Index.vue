@@ -92,7 +92,11 @@ function remove(announcement: Announcement): void {
                     </p>
                     <p class="text-xs text-arena-faint">
                         Dipublikasikan
-                        {{ announcement.published_at ? formatDateTime(announcement.published_at) : 'segera' }}
+                        {{
+                            announcement.published_at
+                                ? formatDateTime(announcement.published_at)
+                                : 'segera'
+                        }}
                     </p>
                 </div>
 

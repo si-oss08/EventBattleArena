@@ -12,7 +12,12 @@ import { index as tournamentsIndex } from '@/routes/admin/tournaments';
 import { show as bracketShow } from '@/routes/admin/brackets';
 import { index as matchesIndex, schedule, score } from '@/routes/admin/matches';
 
-type Team = { id: number; name: string; slug: string; logo_path: string | null } | null;
+type Team = {
+    id: number;
+    name: string;
+    slug: string;
+    logo_path: string | null;
+} | null;
 
 type Match = {
     id: number;
@@ -32,7 +37,14 @@ type Match = {
 
 const props = defineProps<{
     tournaments: { id: number; name: string; slug: string; status: string }[];
-    tournament: { id: number; name: string; slug: string; status: string; start_date: string; end_date: string } | null;
+    tournament: {
+        id: number;
+        name: string;
+        slug: string;
+        status: string;
+        start_date: string;
+        end_date: string;
+    } | null;
     matches: Match[];
     roundLabels: Record<string, string>;
     statuses: Record<string, string>;
@@ -50,7 +62,11 @@ for (const match of props.matches) {
 }
 
 function switchTournament(slug: string): void {
-    router.get(matchesIndex.url({ tournament: slug }), {}, { preserveState: false });
+    router.get(
+        matchesIndex.url({ tournament: slug }),
+        {},
+        { preserveState: false },
+    );
 }
 
 function saveSchedule(match: Match): void {
@@ -103,7 +119,10 @@ function isWinner(match: Match, teamId?: number): boolean {
             </template>
         </PageHeader>
 
-        <div v-if="tournaments.length" class="arena-panel flex flex-wrap gap-2 p-3">
+        <div
+            v-if="tournaments.length"
+            class="arena-panel flex flex-wrap gap-2 p-3"
+        >
             <button
                 v-for="option in tournaments"
                 :key="option.id"
@@ -121,8 +140,12 @@ function isWinner(match: Match, teamId?: number): boolean {
         </div>
 
         <template v-if="tournament">
-            <div class="flex flex-wrap items-center gap-3 text-sm text-arena-muted">
-                <span class="font-medium text-arena-ink">{{ tournament.name }}</span>
+            <div
+                class="flex flex-wrap items-center gap-3 text-sm text-arena-muted"
+            >
+                <span class="font-medium text-arena-ink">{{
+                    tournament.name
+                }}</span>
                 <span>·</span>
                 <span>{{ matches.length }} pertandingan</span>
             </div>
@@ -132,18 +155,26 @@ function isWinner(match: Match, teamId?: number): boolean {
                     v-for="(round, key) in Object.keys(roundLabels)"
                     :key="key"
                 >
-                    <h2 class="mb-3 font-display text-sm font-semibold tracking-[0.16em] text-arena-accent uppercase">
+                    <h2
+                        class="mb-3 font-display text-sm font-semibold tracking-[0.16em] text-arena-accent uppercase"
+                    >
                         {{ roundLabels[round] }}
                     </h2>
 
                     <div class="space-y-3">
                         <article
-                            v-for="match in matches.filter((item) => item.round === Number(round))"
+                            v-for="match in matches.filter(
+                                (item) => item.round === Number(round),
+                            )"
                             :key="match.id"
                             class="arena-panel p-4"
                         >
-                            <div class="flex flex-wrap items-center justify-between gap-3">
-                                <div class="flex flex-wrap items-center gap-2 text-sm">
+                            <div
+                                class="flex flex-wrap items-center justify-between gap-3"
+                            >
+                                <div
+                                    class="flex flex-wrap items-center gap-2 text-sm"
+                                >
                                     <span class="text-xs text-arena-faint">
                                         Pertandingan {{ match.match_number }}
                                     </span>
@@ -152,13 +183,24 @@ function isWinner(match: Match, teamId?: number): boolean {
                                         :badge-class="match.status_badge"
                                     />
                                 </div>
-                                <p class="flex items-center gap-1 text-xs text-arena-muted">
-                                    <CalendarClock class="size-3.5" aria-hidden="true" />
-                                    {{ match.scheduled_at ? formatDateTime(match.scheduled_at) : 'Belum dijadwalkan' }}
+                                <p
+                                    class="flex items-center gap-1 text-xs text-arena-muted"
+                                >
+                                    <CalendarClock
+                                        class="size-3.5"
+                                        aria-hidden="true"
+                                    />
+                                    {{
+                                        match.scheduled_at
+                                            ? formatDateTime(match.scheduled_at)
+                                            : 'Belum dijadwalkan'
+                                    }}
                                 </p>
                             </div>
 
-                            <div class="mt-3 grid gap-4 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
+                            <div
+                                class="mt-3 grid gap-4 lg:grid-cols-[1fr_1fr_auto] lg:items-end"
+                            >
                                 <div class="space-y-2">
                                     <div
                                         class="flex items-center justify-between rounded-sm border px-3 py-2"
@@ -168,10 +210,14 @@ function isWinner(match: Match, teamId?: number): boolean {
                                                 : 'border-arena-line'
                                         "
                                     >
-                                        <span class="truncate text-sm font-medium">
+                                        <span
+                                            class="truncate text-sm font-medium"
+                                        >
                                             {{ match.team1?.name ?? 'TBD' }}
                                         </span>
-                                        <span class="font-display text-base font-bold tabular-nums">
+                                        <span
+                                            class="font-display text-base font-bold tabular-nums"
+                                        >
                                             {{ match.team1_score ?? '–' }}
                                         </span>
                                     </div>
@@ -183,10 +229,14 @@ function isWinner(match: Match, teamId?: number): boolean {
                                                 : 'border-arena-line'
                                         "
                                     >
-                                        <span class="truncate text-sm font-medium">
+                                        <span
+                                            class="truncate text-sm font-medium"
+                                        >
                                             {{ match.team2?.name ?? 'TBD' }}
                                         </span>
-                                        <span class="font-display text-base font-bold tabular-nums">
+                                        <span
+                                            class="font-display text-base font-bold tabular-nums"
+                                        >
                                             {{ match.team2_score ?? '–' }}
                                         </span>
                                     </div>
@@ -211,13 +261,19 @@ function isWinner(match: Match, teamId?: number): boolean {
                                             :aria-label="`Simpan jadwal match ${match.match_number}`"
                                             @click="saveSchedule(match)"
                                         >
-                                            <Save class="size-4" aria-hidden="true" />
+                                            <Save
+                                                class="size-4"
+                                                aria-hidden="true"
+                                            />
                                         </Button>
                                     </div>
                                 </div>
 
                                 <div class="grid gap-2">
-                                    <span class="text-xs font-medium text-arena-muted">Skor akhir</span>
+                                    <span
+                                        class="text-xs font-medium text-arena-muted"
+                                        >Skor akhir</span
+                                    >
                                     <div class="flex items-end gap-2">
                                         <Input
                                             v-model="scores[match.id].team1"
@@ -227,7 +283,9 @@ function isWinner(match: Match, teamId?: number): boolean {
                                             class="w-16 text-center"
                                             :aria-label="`Skor ${match.team1?.name ?? 'tim 1'}`"
                                         />
-                                        <span class="pb-2 text-arena-faint">:</span>
+                                        <span class="pb-2 text-arena-faint"
+                                            >:</span
+                                        >
                                         <Input
                                             v-model="scores[match.id].team2"
                                             type="number"
@@ -236,14 +294,20 @@ function isWinner(match: Match, teamId?: number): boolean {
                                             class="w-16 text-center"
                                             :aria-label="`Skor ${match.team2?.name ?? 'tim 2'}`"
                                         />
-                                        <Button size="sm" @click="saveScore(match)">
+                                        <Button
+                                            size="sm"
+                                            @click="saveScore(match)"
+                                        >
                                             Simpan
                                         </Button>
                                     </div>
                                 </div>
                             </div>
 
-                            <p v-if="match.notes" class="mt-2 text-xs text-arena-warning">
+                            <p
+                                v-if="match.notes"
+                                class="mt-2 text-xs text-arena-warning"
+                            >
                                 {{ match.notes }}
                             </p>
                         </article>

@@ -105,9 +105,21 @@ function rejectRegistration(registration: Registration): void {
         />
 
         <div class="grid gap-4 sm:grid-cols-3">
-            <StatCard label="Menunggu" :value="counts.pending" accent="warning" />
-            <StatCard label="Disetujui" :value="counts.approved" accent="accent" />
-            <StatCard label="Ditolak" :value="counts.rejected" accent="danger" />
+            <StatCard
+                label="Menunggu"
+                :value="counts.pending"
+                accent="warning"
+            />
+            <StatCard
+                label="Disetujui"
+                :value="counts.approved"
+                accent="accent"
+            />
+            <StatCard
+                label="Ditolak"
+                :value="counts.rejected"
+                accent="danger"
+            />
         </div>
 
         <form
@@ -133,7 +145,9 @@ function rejectRegistration(registration: Registration): void {
             </div>
 
             <div class="grid gap-2">
-                <label for="tournament" class="text-sm font-medium">Turnamen</label>
+                <label for="tournament" class="text-sm font-medium"
+                    >Turnamen</label
+                >
                 <select
                     id="tournament"
                     v-model="filtersState.tournament"
@@ -160,7 +174,9 @@ function rejectRegistration(registration: Registration): void {
                 :key="registration.id"
                 class="arena-panel overflow-hidden"
             >
-                <div class="flex flex-col gap-4 p-5 lg:flex-row lg:items-start lg:justify-between">
+                <div
+                    class="flex flex-col gap-4 p-5 lg:flex-row lg:items-start lg:justify-between"
+                >
                     <div class="space-y-2">
                         <div class="flex flex-wrap items-center gap-2">
                             <h2 class="font-display text-lg font-semibold">
@@ -178,11 +194,16 @@ function rejectRegistration(registration: Registration): void {
                         <p class="flex flex-wrap items-center gap-2 text-sm">
                             <span class="text-arena-muted">Turnamen:</span>
                             <Link
-                                :href="tournamentShow(registration.tournament.slug)"
+                                :href="
+                                    tournamentShow(registration.tournament.slug)
+                                "
                                 class="inline-flex items-center gap-1 font-medium hover:text-arena-accent"
                             >
                                 {{ registration.tournament.name }}
-                                <ExternalLink class="size-3" aria-hidden="true" />
+                                <ExternalLink
+                                    class="size-3"
+                                    aria-hidden="true"
+                                />
                             </Link>
                         </p>
                         <p class="text-xs text-arena-faint">
@@ -192,7 +213,10 @@ function rejectRegistration(registration: Registration): void {
                                 ({{ registration.team.captain.email }})
                             </span>
                         </p>
-                        <p v-if="registration.verifier" class="text-xs text-arena-faint">
+                        <p
+                            v-if="registration.verifier"
+                            class="text-xs text-arena-faint"
+                        >
                             Diverifikasi oleh {{ registration.verifier.name }} ·
                             {{ formatDate(registration.verified_at) }}
                         </p>
@@ -218,23 +242,38 @@ function rejectRegistration(registration: Registration): void {
                             size="sm"
                             variant="outline"
                             class="border-arena-danger/40 text-arena-danger hover:bg-arena-danger/10"
-                            @click="openReject = openReject === registration.id ? null : registration.id"
+                            @click="
+                                openReject =
+                                    openReject === registration.id
+                                        ? null
+                                        : registration.id
+                            "
                         >
                             <X class="size-4" aria-hidden="true" />
                             Tolak
                         </Button>
-                        <span v-else class="inline-flex items-center gap-1 text-xs text-arena-faint">
+                        <span
+                            v-else
+                            class="inline-flex items-center gap-1 text-xs text-arena-faint"
+                        >
                             <ShieldCheck class="size-3.5" aria-hidden="true" />
                             Sudah diproses
                         </span>
                     </div>
                 </div>
 
-                <div class="border-t border-arena-line bg-arena-surface-2 px-5 py-4">
+                <div
+                    class="border-t border-arena-line bg-arena-surface-2 px-5 py-4"
+                >
                     <button
                         type="button"
                         class="flex w-full items-center justify-between text-left text-xs font-semibold tracking-wide text-arena-muted uppercase"
-                        @click="openReject = openReject === -registration.id ? null : -registration.id"
+                        @click="
+                            openReject =
+                                openReject === -registration.id
+                                    ? null
+                                    : -registration.id
+                        "
                     >
                         Roster ({{ registration.team.members.length }} anggota)
                         <ChevronDown class="size-4" aria-hidden="true" />
@@ -251,9 +290,13 @@ function rejectRegistration(registration: Registration): void {
                         >
                             <p class="font-medium">
                                 {{ member.name }}
-                                <span class="text-xs text-arena-muted">{{ member.nickname }}</span>
+                                <span class="text-xs text-arena-muted">{{
+                                    member.nickname
+                                }}</span>
                             </p>
-                            <p class="text-xs text-arena-faint">ID MLBB: {{ member.mlbb_id }}</p>
+                            <p class="text-xs text-arena-faint">
+                                ID MLBB: {{ member.mlbb_id }}
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -277,10 +320,17 @@ function rejectRegistration(registration: Registration): void {
                         placeholder="Contoh: roster belum memenuhi lima anggota."
                     />
                     <div class="mt-3 flex justify-end gap-2">
-                        <Button size="sm" variant="outline" @click="openReject = null">
+                        <Button
+                            size="sm"
+                            variant="outline"
+                            @click="openReject = null"
+                        >
                             Batal
                         </Button>
-                        <Button size="sm" @click="rejectRegistration(registration)">
+                        <Button
+                            size="sm"
+                            @click="rejectRegistration(registration)"
+                        >
                             Kirim Penolakan
                         </Button>
                     </div>

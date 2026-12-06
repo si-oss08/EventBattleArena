@@ -4,7 +4,10 @@ import { ArrowRight, Radio, Swords, Trophy, Users } from '@lucide/vue';
 import TournamentCard from '@/components/arena/TournamentCard.vue';
 import { formatDate, formatNumber } from '@/lib/format';
 import { dashboard, register } from '@/routes';
-import { bracket as tournamentBracket, index as tournamentsIndex } from '@/routes/tournaments';
+import {
+    bracket as tournamentBracket,
+    index as tournamentsIndex,
+} from '@/routes/tournaments';
 import type { User } from '@/types';
 
 type Tournament = {
@@ -50,20 +53,27 @@ const isAuthenticated = Boolean(page.props.auth?.user as User | undefined);
     <Head title="Beranda" />
 
     <section class="relative overflow-hidden border-b border-arena-line">
-        <div class="arena-grid absolute inset-0 opacity-60" aria-hidden="true" />
+        <div
+            class="arena-grid absolute inset-0 opacity-60"
+            aria-hidden="true"
+        />
         <div class="arena-container relative py-16 md:py-24">
-            <div class="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+            <div
+                class="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center"
+            >
                 <div class="space-y-6">
                     <p class="arena-eyebrow">Arena Mobile Legends Indonesia</p>
-                    <h1 class="max-w-2xl text-4xl leading-tight font-bold md:text-5xl">
+                    <h1
+                        class="max-w-2xl text-4xl leading-tight font-bold md:text-5xl"
+                    >
                         Turnamen MLBB,
                         <span class="text-arena-accent">satu arena</span>
                         untuk tim dan penyelenggara.
                     </h1>
                     <p class="max-w-xl text-base text-arena-muted">
-                        BattleArena mengelola pendaftaran tim, verifikasi roster,
-                        bracket otomatis, jadwal pertandingan, hasil, klasemen,
-                        hingga laporan turnamen dalam satu platform.
+                        BattleArena mengelola pendaftaran tim, verifikasi
+                        roster, bracket otomatis, jadwal pertandingan, hasil,
+                        klasemen, hingga laporan turnamen dalam satu platform.
                     </p>
                     <div class="flex flex-wrap gap-3">
                         <Link
@@ -88,28 +98,42 @@ const isAuthenticated = Boolean(page.props.auth?.user as User | undefined);
                             Buka Dasbor
                         </Link>
                     </div>
-                    <dl class="grid max-w-lg grid-cols-3 gap-4 border-t border-arena-line pt-6">
+                    <dl
+                        class="grid max-w-lg grid-cols-3 gap-4 border-t border-arena-line pt-6"
+                    >
                         <div>
-                            <dt class="text-xs tracking-wide text-arena-faint uppercase">
+                            <dt
+                                class="text-xs tracking-wide text-arena-faint uppercase"
+                            >
                                 Turnamen
                             </dt>
-                            <dd class="font-display text-2xl font-bold text-arena-ink">
+                            <dd
+                                class="font-display text-2xl font-bold text-arena-ink"
+                            >
                                 {{ formatNumber(stats.tournaments) }}
                             </dd>
                         </div>
                         <div>
-                            <dt class="text-xs tracking-wide text-arena-faint uppercase">
+                            <dt
+                                class="text-xs tracking-wide text-arena-faint uppercase"
+                            >
                                 Tim terdaftar
                             </dt>
-                            <dd class="font-display text-2xl font-bold text-arena-ink">
+                            <dd
+                                class="font-display text-2xl font-bold text-arena-ink"
+                            >
                                 {{ formatNumber(stats.teams) }}
                             </dd>
                         </div>
                         <div>
-                            <dt class="text-xs tracking-wide text-arena-faint uppercase">
+                            <dt
+                                class="text-xs tracking-wide text-arena-faint uppercase"
+                            >
                                 Pertandingan
                             </dt>
-                            <dd class="font-display text-2xl font-bold text-arena-ink">
+                            <dd
+                                class="font-display text-2xl font-bold text-arena-ink"
+                            >
                                 {{ formatNumber(stats.matches) }}
                             </dd>
                         </div>
@@ -154,23 +178,34 @@ const isAuthenticated = Boolean(page.props.auth?.user as User | undefined);
                         halaman turnamen untuk jadwal terbaru.
                     </p>
 
-                    <div class="mt-6 grid grid-cols-3 gap-3 border-t border-arena-line pt-5 text-center">
+                    <div
+                        class="mt-6 grid grid-cols-3 gap-3 border-t border-arena-line pt-5 text-center"
+                    >
                         <div>
-                            <Swords class="mx-auto size-4 text-arena-faint" aria-hidden="true" />
+                            <Swords
+                                class="mx-auto size-4 text-arena-faint"
+                                aria-hidden="true"
+                            />
                             <p class="mt-1 font-display text-lg font-bold">
                                 {{ formatNumber(stats.matches) }}
                             </p>
                             <p class="text-xs text-arena-faint">Selesai</p>
                         </div>
                         <div>
-                            <Users class="mx-auto size-4 text-arena-faint" aria-hidden="true" />
+                            <Users
+                                class="mx-auto size-4 text-arena-faint"
+                                aria-hidden="true"
+                            />
                             <p class="mt-1 font-display text-lg font-bold">
                                 {{ formatNumber(stats.registrations) }}
                             </p>
                             <p class="text-xs text-arena-faint">Disetujui</p>
                         </div>
                         <div>
-                            <Trophy class="mx-auto size-4 text-arena-faint" aria-hidden="true" />
+                            <Trophy
+                                class="mx-auto size-4 text-arena-faint"
+                                aria-hidden="true"
+                            />
                             <p class="mt-1 font-display text-lg font-bold">
                                 {{ formatNumber(stats.tournaments) }}
                             </p>
@@ -183,7 +218,9 @@ const isAuthenticated = Boolean(page.props.auth?.user as User | undefined);
     </section>
 
     <section class="arena-container py-14">
-        <div class="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+        <div
+            class="mb-6 flex flex-col gap-2 md:flex-row md:items-end md:justify-between"
+        >
             <div>
                 <p class="arena-eyebrow">Sorotan</p>
                 <h2 class="mt-1 text-2xl font-bold">Turnamen terbaru</h2>
@@ -197,20 +234,28 @@ const isAuthenticated = Boolean(page.props.auth?.user as User | undefined);
             </Link>
         </div>
 
-        <div v-if="featured.length" class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div
+            v-if="featured.length"
+            class="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+        >
             <TournamentCard
                 v-for="tournament in featured"
                 :key="tournament.slug"
                 :tournament="tournament"
             />
         </div>
-        <div v-else class="arena-panel p-8 text-center text-sm text-arena-muted">
+        <div
+            v-else
+            class="arena-panel p-8 text-center text-sm text-arena-muted"
+        >
             Belum ada turnamen yang dipublikasikan.
         </div>
     </section>
 
     <section class="border-y border-arena-line bg-arena-surface">
-        <div class="arena-container grid gap-8 py-14 lg:grid-cols-[0.9fr_1.1fr]">
+        <div
+            class="arena-container grid gap-8 py-14 lg:grid-cols-[0.9fr_1.1fr]"
+        >
             <div>
                 <p class="arena-eyebrow">Informasi</p>
                 <h2 class="mt-1 text-2xl font-bold">Pengumuman terbaru</h2>
@@ -244,7 +289,10 @@ const isAuthenticated = Boolean(page.props.auth?.user as User | undefined);
                         {{ formatDate(announcement.published_at) }}
                     </p>
                 </article>
-                <p v-if="!announcements.length" class="text-sm text-arena-muted">
+                <p
+                    v-if="!announcements.length"
+                    class="text-sm text-arena-muted"
+                >
                     Belum ada pengumuman.
                 </p>
             </div>

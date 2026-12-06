@@ -14,7 +14,12 @@ defineProps<{
         city: string;
         description: string | null;
         logo_path: string | null;
-        members: { id: number; name: string; nickname: string; role_label: string }[];
+        members: {
+            id: number;
+            name: string;
+            nickname: string;
+            role_label: string;
+        }[];
         registrations: {
             id: number;
             status_label: string;
@@ -56,7 +61,9 @@ defineProps<{
 
         <template v-if="team">
             <section class="arena-panel overflow-hidden">
-                <div class="flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between">
+                <div
+                    class="flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between"
+                >
                     <div class="flex items-center gap-4">
                         <div
                             class="flex size-16 shrink-0 items-center justify-center rounded-lg border border-arena-line-strong bg-arena-surface-2 font-display text-2xl font-bold text-arena-accent"
@@ -64,8 +71,12 @@ defineProps<{
                             {{ team.name.slice(0, 2).toUpperCase() }}
                         </div>
                         <div>
-                            <h2 class="font-display text-2xl font-bold">{{ team.name }}</h2>
-                            <p class="mt-1 flex items-center gap-1 text-sm text-arena-muted">
+                            <h2 class="font-display text-2xl font-bold">
+                                {{ team.name }}
+                            </h2>
+                            <p
+                                class="mt-1 flex items-center gap-1 text-sm text-arena-muted"
+                            >
                                 <MapPin class="size-4" aria-hidden="true" />
                                 {{ team.city }}
                             </p>
@@ -73,31 +84,46 @@ defineProps<{
                     </div>
                     <div class="flex gap-3 text-sm">
                         <div class="arena-panel px-4 py-3 text-center">
-                            <p class="font-display text-xl font-bold">{{ team.members.length }}</p>
+                            <p class="font-display text-xl font-bold">
+                                {{ team.members.length }}
+                            </p>
                             <p class="text-xs text-arena-muted">Anggota</p>
                         </div>
                         <div class="arena-panel px-4 py-3 text-center">
-                            <p class="font-display text-xl font-bold">{{ team.registrations.length }}</p>
+                            <p class="font-display text-xl font-bold">
+                                {{ team.registrations.length }}
+                            </p>
                             <p class="text-xs text-arena-muted">Pendaftaran</p>
                         </div>
                     </div>
                 </div>
-                <p v-if="team.description" class="border-t border-arena-line px-6 py-4 text-sm text-arena-muted">
+                <p
+                    v-if="team.description"
+                    class="border-t border-arena-line px-6 py-4 text-sm text-arena-muted"
+                >
                     {{ team.description }}
                 </p>
             </section>
 
             <section class="arena-panel overflow-hidden">
-                <div class="flex items-center justify-between border-b border-arena-line px-5 py-4">
-                    <h2 class="font-display text-lg font-semibold">Roster Tim</h2>
-                    <span class="inline-flex items-center gap-1 text-xs text-arena-muted">
+                <div
+                    class="flex items-center justify-between border-b border-arena-line px-5 py-4"
+                >
+                    <h2 class="font-display text-lg font-semibold">
+                        Roster Tim
+                    </h2>
+                    <span
+                        class="inline-flex items-center gap-1 text-xs text-arena-muted"
+                    >
                         <Users class="size-4" aria-hidden="true" />
                         {{ team.members.length }} anggota
                     </span>
                 </div>
                 <div class="scrollbar-thin overflow-x-auto">
                     <table class="w-full min-w-[520px] text-sm">
-                        <thead class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase">
+                        <thead
+                            class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase"
+                        >
                             <tr>
                                 <th class="px-4 py-3">Nama</th>
                                 <th class="px-4 py-3">Nama Panggilan</th>
@@ -105,10 +131,20 @@ defineProps<{
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="member in team.members" :key="member.id" class="border-t border-arena-line">
-                                <td class="px-4 py-3 font-medium">{{ member.name }}</td>
-                                <td class="px-4 py-3 text-arena-muted">{{ member.nickname }}</td>
-                                <td class="px-4 py-3">{{ member.role_label }}</td>
+                            <tr
+                                v-for="member in team.members"
+                                :key="member.id"
+                                class="border-t border-arena-line"
+                            >
+                                <td class="px-4 py-3 font-medium">
+                                    {{ member.name }}
+                                </td>
+                                <td class="px-4 py-3 text-arena-muted">
+                                    {{ member.nickname }}
+                                </td>
+                                <td class="px-4 py-3">
+                                    {{ member.role_label }}
+                                </td>
                             </tr>
                         </tbody>
                     </table>
@@ -124,7 +160,10 @@ defineProps<{
                         class="arena-panel flex flex-wrap items-center justify-between gap-3 p-4"
                     >
                         <p class="text-sm font-medium">
-                            {{ registration.tournament?.name ?? 'Turnamen dihapus' }}
+                            {{
+                                registration.tournament?.name ??
+                                'Turnamen dihapus'
+                            }}
                         </p>
                         <StatusBadge
                             :label="registration.status_label"

@@ -9,7 +9,9 @@ defineProps<{
 
 <template>
     <div class="arena-panel flex flex-col gap-1 p-5">
-        <span class="text-xs font-semibold tracking-[0.14em] text-arena-faint uppercase">
+        <span
+            class="text-xs font-semibold tracking-[0.14em] text-arena-faint uppercase"
+        >
             {{ label }}
         </span>
         <span

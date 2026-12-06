@@ -3,7 +3,10 @@ import { Head, Link } from '@inertiajs/vue3';
 import { ArrowLeft } from '@lucide/vue';
 import AnnouncementForm from '@/components/arena/AnnouncementForm.vue';
 import PageHeader from '@/components/arena/PageHeader.vue';
-import { index as announcementsIndex, store } from '@/routes/admin/announcements';
+import {
+    index as announcementsIndex,
+    store,
+} from '@/routes/admin/announcements';
 
 defineProps<{
     tournaments: { id: number; name: string; slug: string }[];
@@ -29,10 +32,7 @@ defineProps<{
         />
 
         <div class="arena-panel p-6">
-            <AnnouncementForm
-                :form="store.form()"
-                :tournaments="tournaments"
-            />
+            <AnnouncementForm :form="store.form()" :tournaments="tournaments" />
         </div>
     </div>
 </template>

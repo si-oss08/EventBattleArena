@@ -56,7 +56,8 @@ const modalConfig = computed<TwoFactorConfigContent>(() => {
     if (showVerificationStep.value) {
         return {
             title: 'Verifikasi kode autentikasi',
-            description: 'Masukkan kode 6 digit dari aplikasi autentikator Anda',
+            description:
+                'Masukkan kode 6 digit dari aplikasi autentikator Anda',
             buttonText: 'Lanjutkan',
         };
     }

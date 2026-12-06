@@ -26,7 +26,8 @@ defineProps<{
         v-if="status === 'verification-link-sent'"
         class="mb-4 text-center text-sm font-medium text-arena-accent"
     >
-        Tautan verifikasi baru telah dikirim ke alamat email yang Anda daftarkan.
+        Tautan verifikasi baru telah dikirim ke alamat email yang Anda
+        daftarkan.
     </div>
 
     <Form

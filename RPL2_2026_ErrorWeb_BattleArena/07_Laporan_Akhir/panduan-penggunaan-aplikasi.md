@@ -2,37 +2,37 @@
 
 ## BattleArena - Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang
 
-| Atribut | Keterangan |
-| --- | --- |
-| Aplikasi | BattleArena |
-| Kelompok | ErrorWeb - Kelas 5.2 |
-| Penyusun | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058) |
-| Dosen Pengampu | Zikrul Khalid |
-| Versi panduan | 1.1 |
-| Tanggal | 26 November 2026 |
-| Status | Final |
-| Repositori | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://github.com/ferdimuhammed777-ux/EventBattleArena> |
-| URL lokal | <http://EventBattleArena.test/> |
-| URL hosting | <http://event-battle-arena.infinityfreeapp.com/> |
-| Pembaca | Pengunjung, kapten tim, anggota tim, administrator |
+| Atribut        | Keterangan                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Aplikasi       | BattleArena                                                                                                               |
+| Kelompok       | ErrorWeb - Kelas 5.2                                                                                                      |
+| Penyusun       | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058)                                                                  |
+| Dosen Pengampu | Zikrul Khalid                                                                                                             |
+| Versi panduan  | 1.1                                                                                                                       |
+| Tanggal        | 26 November 2026                                                                                                          |
+| Status         | Final                                                                                                                     |
+| Repositori     | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://github.com/ferdimuhammed777-ux/EventBattleArena> |
+| URL lokal      | <http://EventBattleArena.test/>                                                                                           |
+| URL hosting    | <http://event-battle-arena.infinityfreeapp.com/>                                                                          |
+| Pembaca        | Pengunjung, kapten tim, anggota tim, administrator                                                                        |
 
 ---
 
 ## Daftar Isi
 
-| Bagian | Cakupan |
-| --- | --- |
-| 1 | Tentang aplikasi, fitur, peran, dan kebutuhan perangkat |
-| 2 | Memulai: akses, akun demo, masuk, registrasi, keluar, lupa kata sandi |
-| 3 | Panduan pengunjung publik |
-| 4 | Panduan kapten tim |
-| 5 | Panduan anggota tim |
-| 6 | Panduan administrator |
-| 7 | Pengelolaan profil |
-| 8 | Arti status dan istilah |
-| 9 | Penanganan masalah umum |
-| 10 | Batasan aplikasi dan rekomendasi |
-| Lampiran | Daftar screenshot, wireframe, peta menu, tautan, dan bantuan |
+| Bagian   | Cakupan                                                               |
+| -------- | --------------------------------------------------------------------- |
+| 1        | Tentang aplikasi, fitur, peran, dan kebutuhan perangkat               |
+| 2        | Memulai: akses, akun demo, masuk, registrasi, keluar, lupa kata sandi |
+| 3        | Panduan pengunjung publik                                             |
+| 4        | Panduan kapten tim                                                    |
+| 5        | Panduan anggota tim                                                   |
+| 6        | Panduan administrator                                                 |
+| 7        | Pengelolaan profil                                                    |
+| 8        | Arti status dan istilah                                               |
+| 9        | Penanganan masalah umum                                               |
+| 10       | Batasan aplikasi dan rekomendasi                                      |
+| Lampiran | Daftar screenshot, wireframe, peta menu, tautan, dan bantuan          |
 
 ---
 
@@ -55,12 +55,12 @@ hasil pertandingan, klasemen, pengumuman, dan laporan.
 
 ### 1.2 Peran Pengguna
 
-| Peran         | Yang dapat dilakukan                                                    |
-| ------------- | ----------------------------------------------------------------------- |
-| Pengunjung    | Membuka halaman publik dan membuat akun baru                             |
-| Anggota       | Melihat dasbor, tim, jadwal, riwayat, notifikasi, dan mengatur profil     |
-| Kapten        | Semua yang dapat dilakukan anggota, plus mengelola tim dan pendaftaran   |
-| Administrator | Mengelola seluruh data turnamen dan pengguna                             |
+| Peran         | Yang dapat dilakukan                                                   |
+| ------------- | ---------------------------------------------------------------------- |
+| Pengunjung    | Membuka halaman publik dan membuat akun baru                           |
+| Anggota       | Melihat dasbor, tim, jadwal, riwayat, notifikasi, dan mengatur profil  |
+| Kapten        | Semua yang dapat dilakukan anggota, plus mengelola tim dan pendaftaran |
+| Administrator | Mengelola seluruh data turnamen dan pengguna                           |
 
 Akun baru otomatis berperan sebagai **Anggota**. Setelah membuat tim pertama,
 peran berubah menjadi **Kapten**. Hanya administrator yang dapat mengubah peran
@@ -68,13 +68,13 @@ pengguna melalui halaman **Pengguna**.
 
 ### 1.3 Kebutuhan untuk Menggunakan Aplikasi
 
-| Komponen | Kebutuhan |
-| --- | --- |
-| Perangkat | Komputer, laptop, tablet, atau ponsel |
-| Peramban | Microsoft Edge atau Chrome versi terbaru; Firefox dan Safari belum diuji |
-| Layar | Minimum 375 piksel; tata letak menyesuaikan tablet dan komputer |
-| Koneksi | Diperlukan untuk membuka aplikasi; versi lokal berjalan di `http://EventBattleArena.test/` |
-| Aplikasi tambahan | Tidak diperlukan untuk seluruh alur utama |
+| Komponen          | Kebutuhan                                                                                  |
+| ----------------- | ------------------------------------------------------------------------------------------ |
+| Perangkat         | Komputer, laptop, tablet, atau ponsel                                                      |
+| Peramban          | Microsoft Edge atau Chrome versi terbaru; Firefox dan Safari belum diuji                   |
+| Layar             | Minimum 375 piksel; tata letak menyesuaikan tablet dan komputer                            |
+| Koneksi           | Diperlukan untuk membuka aplikasi; versi lokal berjalan di `http://EventBattleArena.test/` |
+| Aplikasi tambahan | Tidak diperlukan untuk seluruh alur utama                                                  |
 
 ---
 
@@ -82,10 +82,10 @@ pengguna melalui halaman **Pengguna**.
 
 ### 2.1 Membuka Aplikasi
 
-| Lingkungan | Alamat |
-| --- | --- |
-| Lokal (Laravel Herd) | <http://EventBattleArena.test/> |
-| Publik | <http://event-battle-arena.infinityfreeapp.com/> |
+| Lingkungan           | Alamat                                           |
+| -------------------- | ------------------------------------------------ |
+| Lokal (Laravel Herd) | <http://EventBattleArena.test/>                  |
+| Publik               | <http://event-battle-arena.infinityfreeapp.com/> |
 
 1. Buka peramban.
 2. Ketik `http://EventBattleArena.test/` (lokal) atau
@@ -353,64 +353,64 @@ mengirim pendaftaran.
 
 ### 8.1 Status turnamen
 
-| Status        | Arti                                                  | Kapan terjadi                                      |
-| ------------- | ----------------------------------------------------- | -------------------------------------------------- |
-| Draf          | Belum tampil di halaman publik                        | Saat turnamen dibuat atau sengaja disembunyikan    |
-| Pendaftaran   | Tim kapten dapat mengirim pendaftaran                 | Saat periode pendaftaran dibuka                    |
-| Berlangsung   | Pertandingan berjalan dan bracket dapat dibuat        | Setelah administrator mengubah status              |
-| Selesai       | Turnamen diarsipkan dan juara dapat ditetapkan        | Setelah pertandingan final selesai                 |
-| Dibatalkan    | Turnamen tidak dilanjutkan                            | Saat administrator membatalkan                     |
+| Status      | Arti                                           | Kapan terjadi                                   |
+| ----------- | ---------------------------------------------- | ----------------------------------------------- |
+| Draf        | Belum tampil di halaman publik                 | Saat turnamen dibuat atau sengaja disembunyikan |
+| Pendaftaran | Tim kapten dapat mengirim pendaftaran          | Saat periode pendaftaran dibuka                 |
+| Berlangsung | Pertandingan berjalan dan bracket dapat dibuat | Setelah administrator mengubah status           |
+| Selesai     | Turnamen diarsipkan dan juara dapat ditetapkan | Setelah pertandingan final selesai              |
+| Dibatalkan  | Turnamen tidak dilanjutkan                     | Saat administrator membatalkan                  |
 
 ### 8.2 Status pendaftaran
 
-| Status     | Arti                                                   | Kapan terjadi                                  |
-| ---------- | ------------------------------------------------------ | ---------------------------------------------- |
-| Menunggu   | Pendaftaran masuk dan belum diperiksa                  | Setelah kapten menekan **Daftar**              |
-| Disetujui  | Tim menjadi peserta dan tampil di detail turnamen      | Setelah administrator menekan **Setujui**      |
-| Ditolak    | Tim tidak lolos; catatan perbaikan dapat dibaca        | Setelah administrator menekan **Tolak**        |
+| Status    | Arti                                              | Kapan terjadi                             |
+| --------- | ------------------------------------------------- | ----------------------------------------- |
+| Menunggu  | Pendaftaran masuk dan belum diperiksa             | Setelah kapten menekan **Daftar**         |
+| Disetujui | Tim menjadi peserta dan tampil di detail turnamen | Setelah administrator menekan **Setujui** |
+| Ditolak   | Tim tidak lolos; catatan perbaikan dapat dibaca   | Setelah administrator menekan **Tolak**   |
 
 ### 8.3 Status pertandingan
 
-| Status        | Arti                                               | Kapan terjadi                                  |
-| ------------- | -------------------------------------------------- | ---------------------------------------------- |
-| Dijadwalkan   | Belum ada skor akhir                               | Saat bracket dibuat atau jadwal disusun        |
-| Berlangsung   | Pertandingan sedang berjalan                       | Saat administrator menandai sedang berlangsung |
-| Selesai       | Skor akhir tersimpan dan klasemen diperbarui       | Setelah skor disimpan                          |
+| Status      | Arti                                         | Kapan terjadi                                  |
+| ----------- | -------------------------------------------- | ---------------------------------------------- |
+| Dijadwalkan | Belum ada skor akhir                         | Saat bracket dibuat atau jadwal disusun        |
+| Berlangsung | Pertandingan sedang berjalan                 | Saat administrator menandai sedang berlangsung |
+| Selesai     | Skor akhir tersimpan dan klasemen diperbarui | Setelah skor disimpan                          |
 
 ### 8.4 Istilah
 
-| Istilah           | Arti singkat                                                        |
-| ----------------- | ------------------------------------------------------------------- |
-| Bracket           | Peta babak pertandingan dari babak pertama hingga final              |
-| Roster            | Daftar pemain yang mendaftar untuk satu tim                          |
-| Kapten            | Pemilik tim yang mengelola roster dan pendaftaran                    |
-| Kuota tim         | Jumlah maksimum tim yang diterima turnamen                           |
-| Best of 3         | Format pertandingan dengan maksimal tiga game                        |
-| Poin              | Nilai klasemen: menang 3 poin, seri sesuai aturan turnamen           |
-| Selisih           | Selisih game menang dikurangi game kalah                             |
-| Catatan           | Pesan administrator yang menjelaskan persetujuan atau penolakan      |
-| TBD               | Tim belum ditentukan karena babak sebelumnya belum selesai           |
-| Slug              | Alamat teks unik untuk halaman turnamen                              |
+| Istilah   | Arti singkat                                                    |
+| --------- | --------------------------------------------------------------- |
+| Bracket   | Peta babak pertandingan dari babak pertama hingga final         |
+| Roster    | Daftar pemain yang mendaftar untuk satu tim                     |
+| Kapten    | Pemilik tim yang mengelola roster dan pendaftaran               |
+| Kuota tim | Jumlah maksimum tim yang diterima turnamen                      |
+| Best of 3 | Format pertandingan dengan maksimal tiga game                   |
+| Poin      | Nilai klasemen: menang 3 poin, seri sesuai aturan turnamen      |
+| Selisih   | Selisih game menang dikurangi game kalah                        |
+| Catatan   | Pesan administrator yang menjelaskan persetujuan atau penolakan |
+| TBD       | Tim belum ditentukan karena babak sebelumnya belum selesai      |
+| Slug      | Alamat teks unik untuk halaman turnamen                         |
 
 ---
 
 ## 9. Penanganan Masalah Umum
 
-| Gejala                                                  | Penyebab mungkin                                             | Solusi                                                                 |
-| ------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------- |
-| Tidak bisa masuk                                        | Email atau kata sandi salah                                  | Periksa tulisan email; gunakan **Lupa kata sandi?** untuk mengganti      |
-| Email sudah terdaftar                                   | Akun dengan email itu sudah ada                              | Gunakan email lain atau masuk dengan akun yang sudah ada                |
-| Email verifikasi tidak muncul                           | Pesan masuk ke folder spam                                   | Periksa spam, lalu minta **Kirim Ulang Tautan Verifikasi**               |
-| Tombol **Daftar** tidak tampil pada detail turnamen     | Periode tutup, kuota penuh, atau roster kurang dari lima      | Cek **Kelola roster tim (X anggota)** dan periode pada halaman detail    |
-| Pendaftaran tetap **Menunggu**                          | Administrator belum memeriksa                                | Tunggu hingga status berubah; baca **Notifikasi**                        |
-| Pendaftaran **Ditolak**                                 | Roster atau data tim tidak memenuhi syarat                   | Baca **Catatan**, perbaiki tim, lalu daftar lagi                         |
-| Bracket belum tersedia                                  | Turnamen masih **Draf** atau tim disetujui kurang dari dua    | Ubah status menjadi **Berlangsung** dan setujui minimal dua tim          |
-| Skor tidak tersimpan                                    | Skor negatif, seri pada format eliminasi, atau turnamen selesai | Isi skor bilangan bulat bukan negatif dan lakukan sebelum status selesai |
-| Muncul halaman **Akses ditolak**                        | Akun membuka area peran lain                                 | Kembali ke **Beranda** atau gunakan menu sesuai peran                    |
-| Muncul halaman **Halaman tidak ditemukan**              | Alamat salah, turnamen draf, atau data dihapus               | Periksa alamat, lalu klik **Kembali ke Beranda**                          |
-| Logo tim tidak tersimpan                                | Berkas bukan PNG/JPG atau ukuran terlalu besar               | Pilih gambar PNG/JPG dengan ukuran kecil, lalu ulangi                    |
-| Grafik atau klasemen kosong                             | Belum ada pertandingan selesai                               | Input skor pada halaman **Jadwal & Hasil**, lalu **Muat ulang data**      |
-| Warna tampilan tidak sesuai                             | Pengaturan peramban bertentangan dengan pilihan **Sistem**   | Buka **Pengaturan** → **Tampilan**, lalu pilih **Terang** atau **Gelap** |
+| Gejala                                              | Penyebab mungkin                                                | Solusi                                                                   |
+| --------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Tidak bisa masuk                                    | Email atau kata sandi salah                                     | Periksa tulisan email; gunakan **Lupa kata sandi?** untuk mengganti      |
+| Email sudah terdaftar                               | Akun dengan email itu sudah ada                                 | Gunakan email lain atau masuk dengan akun yang sudah ada                 |
+| Email verifikasi tidak muncul                       | Pesan masuk ke folder spam                                      | Periksa spam, lalu minta **Kirim Ulang Tautan Verifikasi**               |
+| Tombol **Daftar** tidak tampil pada detail turnamen | Periode tutup, kuota penuh, atau roster kurang dari lima        | Cek **Kelola roster tim (X anggota)** dan periode pada halaman detail    |
+| Pendaftaran tetap **Menunggu**                      | Administrator belum memeriksa                                   | Tunggu hingga status berubah; baca **Notifikasi**                        |
+| Pendaftaran **Ditolak**                             | Roster atau data tim tidak memenuhi syarat                      | Baca **Catatan**, perbaiki tim, lalu daftar lagi                         |
+| Bracket belum tersedia                              | Turnamen masih **Draf** atau tim disetujui kurang dari dua      | Ubah status menjadi **Berlangsung** dan setujui minimal dua tim          |
+| Skor tidak tersimpan                                | Skor negatif, seri pada format eliminasi, atau turnamen selesai | Isi skor bilangan bulat bukan negatif dan lakukan sebelum status selesai |
+| Muncul halaman **Akses ditolak**                    | Akun membuka area peran lain                                    | Kembali ke **Beranda** atau gunakan menu sesuai peran                    |
+| Muncul halaman **Halaman tidak ditemukan**          | Alamat salah, turnamen draf, atau data dihapus                  | Periksa alamat, lalu klik **Kembali ke Beranda**                         |
+| Logo tim tidak tersimpan                            | Berkas bukan PNG/JPG atau ukuran terlalu besar                  | Pilih gambar PNG/JPG dengan ukuran kecil, lalu ulangi                    |
+| Grafik atau klasemen kosong                         | Belum ada pertandingan selesai                                  | Input skor pada halaman **Jadwal & Hasil**, lalu **Muat ulang data**     |
+| Warna tampilan tidak sesuai                         | Pengaturan peramban bertentangan dengan pilihan **Sistem**      | Buka **Pengaturan** → **Tampilan**, lalu pilih **Terang** atau **Gelap** |
 
 Jika masalah tidak terselesaikan, hubungi administrator turnamen melalui kanal
 komunikasi tim Anda. Aplikasi tidak menyediakan formulir bantuan khusus.
@@ -453,33 +453,33 @@ komunikasi tim Anda. Aplikasi tidak menyediakan formulir bantuan khusus.
 Seluruh berkas merupakan tangkapan layar asli aplikasi pada 25 Nov 2026,
 tersimpan di [`../03_Desain_UI_UX/Screenshot/`](../03_Desain_UI_UX/Screenshot/).
 
-| No  | Berkas                            | Caption                                                    |
-| --- | --------------------------------- | ---------------------------------------------------------- |
-| 1   | `01-beranda.png`                  | Beranda publik dengan statistik dan turnamen terbaru       |
-| 2   | `02-daftar-turnamen.png`          | Halaman **Daftar Turnamen** beserta filter                 |
-| 3   | `03-detail-turnamen.png`          | Detail turnamen dengan jadwal, hadiah, dan tim peserta      |
-| 4   | `04-bracket.png`                  | Bracket publik dengan babak dan status pertandingan        |
-| 5   | `05-klasemen.png`                 | Klasemen publik dengan poin dan hasil terbaru              |
-| 6   | `06-login.png`                    | Formulir **Masuk**                                         |
-| 7   | `07-register.png`                 | Formulir **Buat akun BattleArena**                         |
-| 8   | `08-halaman-tidak-ditemukan.png`  | Halaman **404**                                            |
-| 9   | `09-beranda-mobile-375.png`       | Beranda pada layar 375 piksel                              |
-| 10  | `10-turnamen-tablet-768.png`      | Daftar turnamen pada layar 768 piksel                      |
-| 11  | `11-dasbor-admin.png`             | **Dasbor Administrator** dengan grafik dan ringkasan       |
-| 12  | `12-kelola-turnamen.png`          | Halaman **Kelola Turnamen**                                |
-| 13  | `13-verifikasi-pendaftaran.png`   | Halaman **Verifikasi Pendaftaran**                         |
-| 14  | `14-bracket-admin.png`            | Halaman bracket administrator                              |
-| 15  | `15-input-hasil.png`              | Halaman **Jadwal & Hasil** untuk menginput skor             |
-| 16  | `16-laporan.png`                  | Halaman **Laporan Turnamen**                               |
-| 17  | `17-pengguna.png`                 | Halaman **Kelola Pengguna**                                |
-| 18  | `18-pengumuman.png`               | Halaman **Kelola Pengumuman**                              |
-| 19  | `19-dasbor-peserta.png`           | **Dasbor Peserta** sebagai kapten                          |
-| 20  | `20-tim-saya.png`                 | Halaman **Tim Saya** dengan roster                         |
-| 21  | `21-pendaftaran-saya.png`         | Halaman **Pendaftaran Saya**                               |
-| 22  | `22-jadwal.png`                   | Halaman **Jadwal Pertandingan** kapten                     |
-| 23  | `23-riwayat.png`                  | Halaman **Riwayat Pertandingan** kapten                    |
-| 24  | `24-notifikasi.png`               | Halaman **Notifikasi** kapten                              |
-| 25  | `25-jadwal-anggota.png`           | Halaman **Jadwal Pertandingan** sebagai anggota            |
+| No  | Berkas                           | Caption                                                |
+| --- | -------------------------------- | ------------------------------------------------------ |
+| 1   | `01-beranda.png`                 | Beranda publik dengan statistik dan turnamen terbaru   |
+| 2   | `02-daftar-turnamen.png`         | Halaman **Daftar Turnamen** beserta filter             |
+| 3   | `03-detail-turnamen.png`         | Detail turnamen dengan jadwal, hadiah, dan tim peserta |
+| 4   | `04-bracket.png`                 | Bracket publik dengan babak dan status pertandingan    |
+| 5   | `05-klasemen.png`                | Klasemen publik dengan poin dan hasil terbaru          |
+| 6   | `06-login.png`                   | Formulir **Masuk**                                     |
+| 7   | `07-register.png`                | Formulir **Buat akun BattleArena**                     |
+| 8   | `08-halaman-tidak-ditemukan.png` | Halaman **404**                                        |
+| 9   | `09-beranda-mobile-375.png`      | Beranda pada layar 375 piksel                          |
+| 10  | `10-turnamen-tablet-768.png`     | Daftar turnamen pada layar 768 piksel                  |
+| 11  | `11-dasbor-admin.png`            | **Dasbor Administrator** dengan grafik dan ringkasan   |
+| 12  | `12-kelola-turnamen.png`         | Halaman **Kelola Turnamen**                            |
+| 13  | `13-verifikasi-pendaftaran.png`  | Halaman **Verifikasi Pendaftaran**                     |
+| 14  | `14-bracket-admin.png`           | Halaman bracket administrator                          |
+| 15  | `15-input-hasil.png`             | Halaman **Jadwal & Hasil** untuk menginput skor        |
+| 16  | `16-laporan.png`                 | Halaman **Laporan Turnamen**                           |
+| 17  | `17-pengguna.png`                | Halaman **Kelola Pengguna**                            |
+| 18  | `18-pengumuman.png`              | Halaman **Kelola Pengumuman**                          |
+| 19  | `19-dasbor-peserta.png`          | **Dasbor Peserta** sebagai kapten                      |
+| 20  | `20-tim-saya.png`                | Halaman **Tim Saya** dengan roster                     |
+| 21  | `21-pendaftaran-saya.png`        | Halaman **Pendaftaran Saya**                           |
+| 22  | `22-jadwal.png`                  | Halaman **Jadwal Pertandingan** kapten                 |
+| 23  | `23-riwayat.png`                 | Halaman **Riwayat Pertandingan** kapten                |
+| 24  | `24-notifikasi.png`              | Halaman **Notifikasi** kapten                          |
+| 25  | `25-jadwal-anggota.png`          | Halaman **Jadwal Pertandingan** sebagai anggota        |
 
 Laporan konsol browser ada di
 [`konsol-browser.txt`](../03_Desain_UI_UX/Screenshot/konsol-browser.txt).
@@ -492,11 +492,11 @@ di [`index.md`](../03_Desain_UI_UX/Wireframe/index.md).
 
 ### Lampiran C - Peta Menu
 
-| Role          | Menu utama                                                                                 |
-| ------------- | ------------------------------------------------------------------------------------------ |
-| Pengunjung    | Beranda · Turnamen · Masuk · Daftar                                                         |
-| Kapten        | Dasbor · Tim Saya · Pendaftaran · Jadwal · Riwayat · Notifikasi · Situs Publik · Pengaturan · Keluar |
-| Anggota       | Dasbor · Tim Saya · Pendaftaran · Jadwal · Riwayat · Notifikasi · Situs Publik · Pengaturan · Keluar |
+| Role          | Menu utama                                                                                            |
+| ------------- | ----------------------------------------------------------------------------------------------------- |
+| Pengunjung    | Beranda · Turnamen · Masuk · Daftar                                                                   |
+| Kapten        | Dasbor · Tim Saya · Pendaftaran · Jadwal · Riwayat · Notifikasi · Situs Publik · Pengaturan · Keluar  |
+| Anggota       | Dasbor · Tim Saya · Pendaftaran · Jadwal · Riwayat · Notifikasi · Situs Publik · Pengaturan · Keluar  |
 | Administrator | Dasbor · Turnamen · Verifikasi · Pengguna · Pengumuman · Laporan · Situs Publik · Pengaturan · Keluar |
 
 Halaman **Tim Saya**, **Pendaftaran**, dan aksi pengelolaan tim tetap terlihat

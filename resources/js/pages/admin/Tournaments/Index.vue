@@ -56,7 +56,11 @@ function submit(): void {
 }
 
 function remove(tournament: Tournament): void {
-    if (!confirm(`Hapus turnamen "${tournament.name}"? Tindakan ini tidak dapat dibatalkan.`)) {
+    if (
+        !confirm(
+            `Hapus turnamen "${tournament.name}"? Tindakan ini tidak dapat dibatalkan.`,
+        )
+    ) {
         return;
     }
 
@@ -93,8 +97,16 @@ function remove(tournament: Tournament): void {
             <div class="grid gap-2">
                 <label for="q" class="text-sm font-medium">Cari turnamen</label>
                 <div class="relative">
-                    <Search class="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-arena-faint" aria-hidden="true" />
-                    <Input id="q" v-model="filters.q" class="pl-9" placeholder="Nama turnamen" />
+                    <Search
+                        class="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-arena-faint"
+                        aria-hidden="true"
+                    />
+                    <Input
+                        id="q"
+                        v-model="filters.q"
+                        class="pl-9"
+                        placeholder="Nama turnamen"
+                    />
                 </div>
             </div>
 
@@ -106,7 +118,11 @@ function remove(tournament: Tournament): void {
                     class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
                 >
                     <option value="">Semua status</option>
-                    <option v-for="option in statuses" :key="option.value" :value="option.value">
+                    <option
+                        v-for="option in statuses"
+                        :key="option.value"
+                        :value="option.value"
+                    >
                         {{ option.label }}
                     </option>
                 </select>
@@ -114,7 +130,15 @@ function remove(tournament: Tournament): void {
 
             <div class="flex gap-2">
                 <Button type="submit">Terapkan</Button>
-                <Button type="button" variant="outline" @click="filters.q = ''; filters.status = ''; submit()">
+                <Button
+                    type="button"
+                    variant="outline"
+                    @click="
+                        filters.q = '';
+                        filters.status = '';
+                        submit();
+                    "
+                >
                     Reset
                 </Button>
             </div>
@@ -123,7 +147,9 @@ function remove(tournament: Tournament): void {
         <div v-if="tournaments.data.length" class="arena-panel overflow-hidden">
             <div class="scrollbar-thin overflow-x-auto">
                 <table class="w-full min-w-[960px] text-sm">
-                    <thead class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase">
+                    <thead
+                        class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase"
+                    >
                         <tr>
                             <th class="px-4 py-3">Turnamen</th>
                             <th class="px-4 py-3">Format</th>
@@ -135,28 +161,76 @@ function remove(tournament: Tournament): void {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="tournament in tournaments.data" :key="tournament.slug" class="border-t border-arena-line">
+                        <tr
+                            v-for="tournament in tournaments.data"
+                            :key="tournament.slug"
+                            class="border-t border-arena-line"
+                        >
                             <td class="px-4 py-3">
                                 <p class="font-medium">{{ tournament.name }}</p>
-                                <p class="text-xs text-arena-faint">{{ tournament.slug }}</p>
+                                <p class="text-xs text-arena-faint">
+                                    {{ tournament.slug }}
+                                </p>
                             </td>
-                            <td class="px-4 py-3 text-arena-muted">{{ tournament.format_label }}</td>
+                            <td class="px-4 py-3 text-arena-muted">
+                                {{ tournament.format_label }}
+                            </td>
                             <td class="px-4 py-3">
-                                <StatusBadge :label="tournament.status_label" :badge-class="tournament.status_badge" />
+                                <StatusBadge
+                                    :label="tournament.status_label"
+                                    :badge-class="tournament.status_badge"
+                                />
                             </td>
                             <td class="px-4 py-3 text-xs text-arena-muted">
-                                {{ formatDate(tournament.start_date) }} – {{ formatDate(tournament.end_date) }}
+                                {{ formatDate(tournament.start_date) }} –
+                                {{ formatDate(tournament.end_date) }}
                             </td>
                             <td class="px-4 py-3 text-right tabular-nums">
-                                {{ tournament.approved_registrations_count }}/{{ tournament.max_teams }}
+                                {{ tournament.approved_registrations_count }}/{{
+                                    tournament.max_teams
+                                }}
                             </td>
-                            <td class="px-4 py-3 text-right tabular-nums">{{ tournament.matches_count }}</td>
+                            <td class="px-4 py-3 text-right tabular-nums">
+                                {{ tournament.matches_count }}
+                            </td>
                             <td class="px-4 py-3">
                                 <div class="flex flex-wrap justify-end gap-1.5">
-                                    <Link :href="edit({ tournament: tournament.slug })" class="rounded-sm border border-arena-line px-2 py-1 text-xs hover:border-arena-accent hover:text-arena-accent">Ubah</Link>
-                                    <Link :href="bracketShow({ tournament: tournament.slug })" class="rounded-sm border border-arena-line px-2 py-1 text-xs hover:border-arena-accent hover:text-arena-accent">Bracket</Link>
-                                    <Link :href="matchesIndex({ tournament: tournament.slug })" class="rounded-sm border border-arena-line px-2 py-1 text-xs hover:border-arena-accent hover:text-arena-accent">Jadwal</Link>
-                                    <Link :href="winner({ tournament: tournament.slug })" class="rounded-sm border border-arena-line px-2 py-1 text-xs hover:border-arena-accent hover:text-arena-accent">Juara</Link>
+                                    <Link
+                                        :href="
+                                            edit({
+                                                tournament: tournament.slug,
+                                            })
+                                        "
+                                        class="rounded-sm border border-arena-line px-2 py-1 text-xs hover:border-arena-accent hover:text-arena-accent"
+                                        >Ubah</Link
+                                    >
+                                    <Link
+                                        :href="
+                                            bracketShow({
+                                                tournament: tournament.slug,
+                                            })
+                                        "
+                                        class="rounded-sm border border-arena-line px-2 py-1 text-xs hover:border-arena-accent hover:text-arena-accent"
+                                        >Bracket</Link
+                                    >
+                                    <Link
+                                        :href="
+                                            matchesIndex({
+                                                tournament: tournament.slug,
+                                            })
+                                        "
+                                        class="rounded-sm border border-arena-line px-2 py-1 text-xs hover:border-arena-accent hover:text-arena-accent"
+                                        >Jadwal</Link
+                                    >
+                                    <Link
+                                        :href="
+                                            winner({
+                                                tournament: tournament.slug,
+                                            })
+                                        "
+                                        class="rounded-sm border border-arena-line px-2 py-1 text-xs hover:border-arena-accent hover:text-arena-accent"
+                                        >Juara</Link
+                                    >
                                     <button
                                         type="button"
                                         class="rounded-sm border border-arena-danger/40 px-2 py-1 text-xs text-arena-danger hover:bg-arena-danger/10"

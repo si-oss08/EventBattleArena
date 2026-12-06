@@ -76,7 +76,9 @@ defineProps<{
             </span>
             <div>
                 <p class="arena-eyebrow">Juara Turnamen</p>
-                <p class="font-display text-xl font-bold">{{ champion.name }}</p>
+                <p class="font-display text-xl font-bold">
+                    {{ champion.name }}
+                </p>
             </div>
         </div>
 

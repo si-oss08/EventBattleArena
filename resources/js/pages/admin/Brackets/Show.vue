@@ -46,7 +46,11 @@ function generateBracket(): void {
         return;
     }
 
-    router.post(generate.url({ tournament: props.tournament.slug }), {}, { preserveScroll: true });
+    router.post(
+        generate.url({ tournament: props.tournament.slug }),
+        {},
+        { preserveScroll: true },
+    );
 }
 </script>
 
@@ -86,9 +90,17 @@ function generateBracket(): void {
         </PageHeader>
 
         <div class="flex flex-wrap items-center gap-3">
-            <StatusBadge :label="tournament.status_label" :badge-class="tournament.status_badge" />
-            <span class="text-xs text-arena-muted">Tim disetujui: {{ teams.length }}</span>
-            <span v-if="tournament.status_label !== 'Berlangsung' && !hasBracket" class="text-xs text-arena-warning">
+            <StatusBadge
+                :label="tournament.status_label"
+                :badge-class="tournament.status_badge"
+            />
+            <span class="text-xs text-arena-muted"
+                >Tim disetujui: {{ teams.length }}</span
+            >
+            <span
+                v-if="tournament.status_label !== 'Berlangsung' && !hasBracket"
+                class="text-xs text-arena-warning"
+            >
                 Bracket hanya dapat dibuat saat status turnamen Berlangsung.
             </span>
         </div>

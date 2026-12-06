@@ -4,10 +4,7 @@ import { ChevronLeft } from '@lucide/vue';
 import EmptyState from '@/components/arena/EmptyState.vue';
 import PageHeader from '@/components/arena/PageHeader.vue';
 import { formatDate } from '@/lib/format';
-import {
-    bracket as tournamentBracket,
-    show,
-} from '@/routes/tournaments';
+import { bracket as tournamentBracket, show } from '@/routes/tournaments';
 
 type StandingRow = {
     team: { id: number; name: string; city: string };
@@ -70,7 +67,9 @@ defineProps<{
         <div v-if="standings.length" class="arena-panel overflow-hidden">
             <div class="scrollbar-thin overflow-x-auto">
                 <table class="w-full min-w-[720px] text-sm">
-                    <thead class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase">
+                    <thead
+                        class="bg-arena-surface-2 text-left text-xs tracking-wide text-arena-muted uppercase"
+                    >
                         <tr>
                             <th class="px-4 py-3">#</th>
                             <th class="px-4 py-3">Tim</th>
@@ -88,19 +87,34 @@ defineProps<{
                             :key="row.team.id"
                             class="border-t border-arena-line"
                         >
-                            <td class="px-4 py-3 font-display font-semibold text-arena-faint">
+                            <td
+                                class="px-4 py-3 font-display font-semibold text-arena-faint"
+                            >
                                 {{ index + 1 }}
                             </td>
-                            <td class="px-4 py-3 font-semibold">{{ row.team.name }}</td>
-                            <td class="px-4 py-3 text-arena-muted">{{ row.team.city }}</td>
-                            <td class="px-4 py-3 text-right tabular-nums">{{ row.played }}</td>
-                            <td class="px-4 py-3 text-right tabular-nums">{{ row.wins }}</td>
-                            <td class="px-4 py-3 text-right tabular-nums">{{ row.losses }}</td>
-                            <td class="px-4 py-3 text-right font-display font-bold text-arena-accent tabular-nums">
+                            <td class="px-4 py-3 font-semibold">
+                                {{ row.team.name }}
+                            </td>
+                            <td class="px-4 py-3 text-arena-muted">
+                                {{ row.team.city }}
+                            </td>
+                            <td class="px-4 py-3 text-right tabular-nums">
+                                {{ row.played }}
+                            </td>
+                            <td class="px-4 py-3 text-right tabular-nums">
+                                {{ row.wins }}
+                            </td>
+                            <td class="px-4 py-3 text-right tabular-nums">
+                                {{ row.losses }}
+                            </td>
+                            <td
+                                class="px-4 py-3 text-right font-display font-bold text-arena-accent tabular-nums"
+                            >
                                 {{ row.points }}
                             </td>
                             <td class="px-4 py-3 text-right tabular-nums">
-                                {{ row.difference > 0 ? '+' : '' }}{{ row.difference }}
+                                {{ row.difference > 0 ? '+' : ''
+                                }}{{ row.difference }}
                             </td>
                         </tr>
                     </tbody>
@@ -124,7 +138,9 @@ defineProps<{
                 >
                     <p class="text-sm font-medium">
                         {{ match.team1?.name ?? 'TBD' }}
-                        <span class="mx-1 font-display font-bold text-arena-accent">
+                        <span
+                            class="mx-1 font-display font-bold text-arena-accent"
+                        >
                             {{ match.team1_score }} - {{ match.team2_score }}
                         </span>
                         {{ match.team2?.name ?? 'TBD' }}

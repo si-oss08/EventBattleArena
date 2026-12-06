@@ -58,11 +58,7 @@ onMounted(async () => {
                         :is="isRecoveryCodesVisible ? EyeOff : Eye"
                         class="size-4"
                     />
-                    {{
-                        isRecoveryCodesVisible
-                            ? 'Sembunyikan'
-                            : 'Lihat'
-                    }}
+                    {{ isRecoveryCodesVisible ? 'Sembunyikan' : 'Lihat' }}
                     kode pemulihan
                 </Button>
 

@@ -12,7 +12,9 @@ const user = page.props.auth?.user as User | undefined;
 
 <template>
     <div class="flex min-h-svh flex-col bg-background">
-        <header class="sticky top-0 z-40 border-b border-arena-line bg-arena-canvas">
+        <header
+            class="sticky top-0 z-40 border-b border-arena-line bg-arena-canvas"
+        >
             <div
                 class="arena-container flex h-16 items-center justify-between gap-4"
             >

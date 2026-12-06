@@ -21,8 +21,8 @@ defineProps<{
         class="flex flex-col items-center justify-between gap-3 pt-2 sm:flex-row"
     >
         <p class="text-xs text-arena-muted">
-            Halaman {{ paginator.current_page }} dari {{ paginator.last_page }}
-            · {{ paginator.total }} data
+            Halaman {{ paginator.current_page }} dari
+            {{ paginator.last_page }} · {{ paginator.total }} data
         </p>
         <div class="flex items-center gap-2">
             <Link

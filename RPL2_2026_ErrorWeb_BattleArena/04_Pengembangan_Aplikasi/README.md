@@ -2,15 +2,15 @@
 
 **Platform Manajemen Turnamen Esports Mobile Legends: Bang Bang Berbasis Web**
 
-| Atribut        | Keterangan                                                          |
-| -------------- | ------------------------------------------------------------------- |
-| Proyek         | BattleArena                                                         |
-| Kelompok       | ErrorWeb — Kelas 5.2                                                |
-| Penyusun       | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058)            |
-| Dosen Pengampu | Zikrul Khalid                                                       |
-| Versi dokumen  | 1.1                                                                 |
-| Tanggal        | 26 November 2026                                                    |
-| Status         | Selesai                                                             |
+| Atribut        | Keterangan                                                                                                                                                                                                                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Proyek         | BattleArena                                                                                                                                                                                                                                                                                          |
+| Kelompok       | ErrorWeb — Kelas 5.2                                                                                                                                                                                                                                                                                 |
+| Penyusun       | Ozra Ferdian (24105111054), Muhammed Ferdy (24105111058)                                                                                                                                                                                                                                             |
+| Dosen Pengampu | Zikrul Khalid                                                                                                                                                                                                                                                                                        |
+| Versi dokumen  | 1.1                                                                                                                                                                                                                                                                                                  |
+| Tanggal        | 26 November 2026                                                                                                                                                                                                                                                                                     |
+| Status         | Selesai                                                                                                                                                                                                                                                                                              |
 | Referensi      | [`../01_Analisis_Kebutuhan/analisis-kebutuhan.md`](../01_Analisis_Kebutuhan/analisis-kebutuhan.md), [`../02_Rancangan_Sistem/rancangan-sistem.md`](../02_Rancangan_Sistem/rancangan-sistem.md), [`../03_Desain_UI_UX/README.md`](../03_Desain_UI_UX/README.md), [`../../AGENTS.md`](../../AGENTS.md) |
 
 ## Ringkasan
@@ -27,19 +27,19 @@ Source code berada di repository proyek (`app/`, `routes/`, `resources/js/`,
 
 ## Informasi Proyek
 
-| Aspek            | Nilai                                                     |
-| ---------------- | --------------------------------------------------------- |
-| Repositori       | <https://github.com/si-oss08/EventBattleArena> (remote `origin`), <https://github.com/ferdimuhammed777-ux/EventBattleArena> |
-| Branch           | `main` (HEAD `bc0a441` saat verifikasi dokumen; working tree dapat berisi perubahan lokal) |
-| Framework        | Laravel 13.43.0                                           |
-| PHP              | 8.4.28                                                    |
-| Antarmuka        | Inertia.js 3.7.0, Vue 3, Tailwind CSS 4                   |
-| Autentikasi      | Laravel Fortify 1.43.0                                    |
-| Basis data       | Firebase Firestore (satu-satunya untuk data domain)        |
-| Firebase SDK     | `kreait/laravel-firebase` 7.3.0 (Admin SDK, server-side)   |
-| Basis data uji   | `InMemoryRepository` — fake dalam memori, tanpa SQL        |
-| Pengujian        | Pest 5.3.7 + PHPUnit 13.4.7                               |
-| Grafik           | Chart.js (dependency disetujui)                           |
+| Aspek          | Nilai                                                                                                                       |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Repositori     | <https://github.com/si-oss08/EventBattleArena> (remote `origin`), <https://github.com/ferdimuhammed777-ux/EventBattleArena> |
+| Branch         | `main` (HEAD `bc0a441` saat verifikasi dokumen; working tree dapat berisi perubahan lokal)                                  |
+| Framework      | Laravel 13.43.0                                                                                                             |
+| PHP            | 8.4.28                                                                                                                      |
+| Antarmuka      | Inertia.js 3.7.0, Vue 3, Tailwind CSS 4                                                                                     |
+| Autentikasi    | Laravel Fortify 1.43.0                                                                                                      |
+| Basis data     | Firebase Firestore (satu-satunya untuk data domain)                                                                         |
+| Firebase SDK   | `kreait/laravel-firebase` 7.3.0 (Admin SDK, server-side)                                                                    |
+| Basis data uji | `InMemoryRepository` — fake dalam memori, tanpa SQL                                                                         |
+| Pengujian      | Pest 5.3.7 + PHPUnit 13.4.7                                                                                                 |
+| Grafik         | Chart.js (dependency disetujui)                                                                                             |
 
 ## Cara Menjalankan
 
@@ -59,21 +59,21 @@ composer run dev
 
 ## Struktur Implementasi
 
-| Lapisan               | Lokasi                                                                 |
-| --------------------- | ---------------------------------------------------------------------- |
-| Rute                  | `routes/web.php`, `routes/settings.php`                                |
-| Controller            | `app/Http/Controllers/` (`Admin/`, `Peserta/`, `Settings/`)             |
-| Form Request          | `app/Http/Requests/`                                                   |
-| Service               | `app/Services/TeamService.php`, `RegistrationService.php`, `BracketService.php`, `MatchService.php`, `StandingService.php` |
-| Abstraksi dan repositori | `app/Services/DataRepository.php`, `FirestoreRepository.php`, `InMemoryRepository.php` |
-| Model dan enum        | `app/Models/FirestoreModel.php`, `FirestoreQueryBuilder.php`, `FirestoreBelongsToMany.php`, `app/Enums/` |
-| Policy dan middleware | `app/Policies/`, `app/Http/Middleware/EnsureUserHasRole.php`            |
-| Factory dan seeder    | `database/factories/`, `database/seeders/` (migrasi SQL hanya artefak historis) |
-| Halaman Vue           | `resources/js/pages/` (`public/`, `peserta/`, `admin/`, `settings/`, `auth/`, `errors/`) |
-| Komponen bersama      | `resources/js/components/arena/`                                       |
-| Sistem desain         | `DESIGN.md`, `resources/css/app.css`                                   |
-| Splash screen         | `resources/views/app.blade.php` (inline, sumber demo di `public/splash/splash.html`) |
-| Test                  | `tests/Feature/`, `tests/Unit/`                                        |
+| Lapisan                  | Lokasi                                                                                                                     |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Rute                     | `routes/web.php`, `routes/settings.php`                                                                                    |
+| Controller               | `app/Http/Controllers/` (`Admin/`, `Peserta/`, `Settings/`)                                                                |
+| Form Request             | `app/Http/Requests/`                                                                                                       |
+| Service                  | `app/Services/TeamService.php`, `RegistrationService.php`, `BracketService.php`, `MatchService.php`, `StandingService.php` |
+| Abstraksi dan repositori | `app/Services/DataRepository.php`, `FirestoreRepository.php`, `InMemoryRepository.php`                                     |
+| Model dan enum           | `app/Models/FirestoreModel.php`, `FirestoreQueryBuilder.php`, `FirestoreBelongsToMany.php`, `app/Enums/`                   |
+| Policy dan middleware    | `app/Policies/`, `app/Http/Middleware/EnsureUserHasRole.php`                                                               |
+| Factory dan seeder       | `database/factories/`, `database/seeders/` (migrasi SQL hanya artefak historis)                                            |
+| Halaman Vue              | `resources/js/pages/` (`public/`, `peserta/`, `admin/`, `settings/`, `auth/`, `errors/`)                                   |
+| Komponen bersama         | `resources/js/components/arena/`                                                                                           |
+| Sistem desain            | `DESIGN.md`, `resources/css/app.css`                                                                                       |
+| Splash screen            | `resources/views/app.blade.php` (inline, sumber demo di `public/splash/splash.html`)                                       |
+| Test                     | `tests/Feature/`, `tests/Unit/`                                                                                            |
 
 ## Modul yang Selesai
 
@@ -82,7 +82,7 @@ composer run dev
 2. **Autentikasi** — registrasi, masuk, keluar, lupa kata sandi, verifikasi email,
    konfirmasi kata sandi, dan dua faktor memakai Fortify. Kunci akses
    dinonaktifkan karena `PasskeyUser` Fortify mensyaratkan relasi Eloquent
-   `HasMany`; token reset kata sandi memakai *cache* Laravel.
+   `HasMany`; token reset kata sandi memakai _cache_ Laravel.
 3. **Peserta** — dasbor, tim saya, buat/ubah tim, kelola roster, pendaftaran
    turnamen, jadwal, riwayat, notifikasi, profil, dan keamanan akun.
 4. **Administrator** — dasbor dengan grafik, kelola turnamen, verifikasi
@@ -148,7 +148,7 @@ npm run build:ssr                           -> berhasil, klien 7,08 s dan SSR 4,
 
 Test memakai `InMemoryRepository` melalui `DataRepository`; tidak ada basis data
 SQL yang dipakai atau disentuh saat pengujian. Model tetap kompatibel dengan
-Eloquent (`FirestoreModel`) sehingga factory, cast, relasi, *route binding*, dan
+Eloquent (`FirestoreModel`) sehingga factory, cast, relasi, _route binding_, dan
 helper `assertDatabase*` terus berfungsi terhadap fake tersebut.
 
 ## Batasan yang Disengaja
