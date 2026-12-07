@@ -10,7 +10,7 @@
 | Dosen Pengampu   | Zikrul Khalid                                                                                                                        |
 | Status           | **Dideploy** — InfinityFree (HTTP)                                                                                                   |
 | URL lokal (Herd) | <http://EventBattleArena.test/>                                                                                                      |
-| URL hosting      | <http://event-battle-arena.infinityfreeapp.com/>                                                                                     |
+| URL hosting      | <https://event-battle-arena.infinityfreeapp.com/>                                                                                     |
 | Repositori       | <https://github.com/si-oss08/EventBattleArena> (branch `main`), <https://github.com/ferdimuhammed777-ux/EventBattleArena>            |
 | Versi aplikasi   | Laravel 13.43.0, PHP 8.4.28                                                                                                          |
 | Versi dokumen    | 1.1                                                                                                                                  |
@@ -27,7 +27,7 @@
 | Tanggal verifikasi | 25 Nov 2026 (tahap 06); 26 Nov 2026 (migrasi Firestore) |
 
 Aplikasi berjalan dan terverifikasi secara lokal, serta dapat diakses publik di
-<http://event-battle-arena.infinityfreeapp.com/>. Kode sumber tersedia di
+<https://event-battle-arena.infinityfreeapp.com/>. Kode sumber tersedia di
 <https://github.com/si-oss08/EventBattleArena> (branch `main`),
 <https://github.com/ferdimuhammed777-ux/EventBattleArena> (branch `main`).
 
